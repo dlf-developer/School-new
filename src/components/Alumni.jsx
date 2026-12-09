@@ -288,7 +288,7 @@ export default function Alumni() {
               </button>
 
               <a
-                href="/Alumni Connect 2nd Edition_cropped.pdf"
+                href="/media/Alumni Connect 2nd Edition_cropped.pdf"
                 download="Alumni Connect 2nd Edition.pdf"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider border border-white/25 transition-all duration-300 backdrop-blur-md cursor-pointer"
               >
@@ -480,7 +480,7 @@ export default function Alumni() {
             </div>
 
             <a
-              href="/Alumni Connect 2nd Edition_cropped.pdf"
+              href="/media/Alumni Connect 2nd Edition_cropped.pdf"
               download="Alumni Connect 2nd Edition.pdf"
               className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-brand-greenDeep hover:bg-brand-greenVibrant text-white text-xs font-bold uppercase tracking-wider transition-all shadow-md cursor-pointer"
             >

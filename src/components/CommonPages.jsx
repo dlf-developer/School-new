@@ -84,7 +84,7 @@ export default function CommonPages() {
               {/* Campus thumbnail */}
               <div className="h-44 overflow-hidden relative bg-brand-greenDeep">
                 <img
-                  src="/images/home-hero.jpg"
+                  src="/media/images/home-hero.webp"
                   alt="DLF Public School Sahibabad Campus"
                   className="w-full h-full object-cover  opacity-80"
                 />
@@ -126,7 +126,7 @@ export default function CommonPages() {
               {/* Campus thumbnail */}
               <div className="h-44 overflow-hidden relative bg-brand-purpleDeep">
                 <img
-                  src="/dlws.jpeg"
+                  src="/media/dlws.webp"
                   alt="DLF World School Greater Noida Campus"
                   className="w-full h-full object-cover  opacity-80"
                 />

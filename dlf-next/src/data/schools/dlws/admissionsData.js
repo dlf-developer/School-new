@@ -8,7 +8,7 @@ export const dlwsAdmissionDocuments = [
     desc: 'Age eligibility matrix (Foundation 2.5+ to Grade I 6+), assessment guidelines, CBSE transfer criteria for Grades X & XII, and fee payment terms.',
     type: 'Official PDF',
     size: '176 KB',
-    file: '/documents/dlws-admission-procedure-and-guidelines.pdf',
+    file: '/media/documents/dlws-admission-procedure-and-guidelines.pdf',
     downloadName: 'DLWS_Admission_Guidelines.pdf',
   },
   {
@@ -16,7 +16,7 @@ export const dlwsAdmissionDocuments = [
     desc: 'Step-by-step registration flow, class-wise admission process (Foundation to XII), and required document checklist.',
     type: 'Official PDF',
     size: '157 KB',
-    file: '/documents/dlws-registration-procedure-and-guidelines.pdf',
+    file: '/media/documents/dlws-registration-procedure-and-guidelines.pdf',
     downloadName: 'DLWS_Registration_Procedure_and_Guidelines.pdf',
   },
   {
@@ -24,7 +24,7 @@ export const dlwsAdmissionDocuments = [
     desc: 'Official 3-month written notice policy, clearance formalities, caution money refund guidelines, and TC issuance protocol.',
     type: 'Official PDF',
     size: '252 KB',
-    file: '/documents/dlws-student-withdrawal-and-tc-policy.pdf',
+    file: '/media/documents/dlws-student-withdrawal-and-tc-policy.pdf',
     downloadName: 'DLWS_Student_Withdrawal_and_TC_Policy.pdf',
   },
 ]

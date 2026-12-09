@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react'
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import { Routes, Route, useLocation, useParams, Navigate } from 'react-router-dom'
 import Header from './components/Header'
+import RouteSeoHead from './components/RouteSeoHead'
 import Hero from './components/Hero'
 
 const AdminApp = lazy(() => import('./admin/AdminApp'))
 const AdminLogin = lazy(() => import('./admin/AdminLogin'))
+const MediaVault = lazy(() => import('./admin/sections/MediaVault'))
 import Ticker from './components/Ticker'
 import Vision from './components/Vision'
 import Stats from './components/Stats'
@@ -50,6 +52,12 @@ import VideoTestimonials from './components/VideoTestimonials'
 import SchoolVirtualTour from './components/SchoolVirtualTour'
 import SchoolBlogListing from './components/school/blogs/SchoolBlogListing'
 import SchoolBlogDetail from './components/school/blogs/SchoolBlogDetail'
+import SchoolKnowledgeCentre from './components/school/knowledge-centre/SchoolKnowledgeCentre'
+import FaqAccordionSection from './components/school/shared/FaqAccordionSection'
+import { useSiteData } from './hooks/useSiteData'
+import { dlpsHomeFaqs } from './data/schools/dlps/homeSeoContent'
+import { dlwsHomeFaqs } from './data/schools/dlws/homeSeoContent'
+import { masterHomeFaqs } from './data/masterHomeSeoContent'
 
 // Premium Section Separator Component
 function SectionSeparator() {
@@ -114,12 +122,39 @@ function MasterHome() {
 
       {/* Contact Us */}
       <ContactHome />
+
+      <SectionSeparator />
+
+      {/* Frequently Asked Questions (Final Section Before Footer) */}
+      <FaqAccordionSection
+        faqs={masterHomeFaqs}
+        eyebrow="Frequently Asked Questions"
+        title="Frequently Asked Questions About Darbari Lal Foundation"
+        subtitle="Key answers about Darbari Lal Foundation, its schools, and the admission enquiry process."
+        theme={{
+          primary: 'brand-masterDeep',
+          vibrant: 'brand-gold',
+          accent: 'brand-gold',
+        }}
+        schemaId="master-home-faqs"
+      />
     </>
   )
 }
 
 // Home page sections aggregator for dynamic individual school branches
 function Home() {
+  const { schoolId } = useParams()
+  const { schools } = useSiteData()
+  const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
+  const isDLWS = activeBranch === 'dlf-greater-noida'
+  const currentSchool = schools[activeBranch]
+  const theme = currentSchool?.theme || {
+    primary: isDLWS ? 'brand-purpleDeep' : 'brand-greenDeep',
+    vibrant: isDLWS ? 'brand-purpleVibrant' : 'brand-greenVibrant',
+    accent: 'brand-gold',
+  }
+
   return (
     <>
       <Hero />
@@ -132,6 +167,18 @@ function Home() {
       <Holistic />
       <VirtualTour />
       <Admissions />
+      <FaqAccordionSection
+        faqs={isDLWS ? dlwsHomeFaqs : dlpsHomeFaqs}
+        eyebrow="Frequently Asked Questions"
+        title={`Questions Parents Ask About ${currentSchool?.name || 'Our School'}`}
+        subtitle={
+          isDLWS
+            ? 'Helpful answers for families evaluating schools in Greater Noida and Noida.'
+            : 'Helpful answers for families exploring schools in Ghaziabad and Rajendra Nagar.'
+        }
+        theme={theme}
+        schemaId={`${activeBranch}-home-faqs`}
+      />
     </>
   )
 }
@@ -143,7 +190,9 @@ export default function App() {
   const [isTransitioning, setIsTransitioning] = useState(false)
 
   const displayLocationRef = useRef(displayLocation)
-  const isAdminRoute = displayLocation.pathname.startsWith('/admin')
+  const isAdminRoute =
+    displayLocation.pathname.startsWith('/admin') ||
+    displayLocation.pathname.startsWith('/media-vault')
 
   useEffect(() => {
     const prevPath = displayLocationRef.current.pathname
@@ -210,6 +259,7 @@ export default function App() {
       )}
       
       <div className="isolate relative z-10">
+        <RouteSeoHead />
         <ScrollToTop displayLocation={displayLocation} />
         {!isAdminRoute && <Header />}
         <Routes location={displayLocation}>
@@ -222,6 +272,11 @@ export default function App() {
           <Route path="/admin/*" element={
             <Suspense fallback={<div className="min-h-screen bg-[#06060a]"/>}>
               <AdminApp />
+            </Suspense>
+          } />
+          <Route path="/media-vault" element={
+            <Suspense fallback={<div className="min-h-screen bg-slate-950"/>}>
+              <MediaVault standalone={true} />
             </Suspense>
           } />
 
@@ -268,6 +323,8 @@ export default function App() {
           <Route path="/school/:schoolId/editorials" element={<SchoolEditorials />} />
           <Route path="/school/:schoolId/blogs" element={<SchoolBlogListing />} />
           <Route path="/school/:schoolId/blogs/:slug" element={<SchoolBlogDetail />} />
+          <Route path="/school/:schoolId/knowledge-centre" element={<SchoolKnowledgeCentre />} />
+          <Route path="/school/:schoolId/knowledge-centre/:topicSlug" element={<SchoolKnowledgeCentre />} />
           <Route path="/school/:schoolId/disclosures" element={<Disclosures />} />
           <Route path="/school/:schoolId/useful-links" element={<UsefulLinks />} />
           <Route path="/school/:schoolId/contact" element={<CommonPages />} />

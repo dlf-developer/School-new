@@ -72,7 +72,7 @@ export default function OurCampus() {
           {/* Main Hero Photo (Image 1: 5-Acre Campus) */}
           <div className={`md:col-span-8 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-md aspect-[16/10] relative`}>
             <ImageWithLoader 
-              src={!isDLWS ? '/dlps-campus/7C1A1527.jpg' : (campusData.images?.[0] || '/campus/campus1.jpg')} 
+              src={!isDLWS ? '/media/dlps-campus/7C1A1527.webp' : (campusData.images?.[0] || '/media/campus/campus1.webp')} 
               alt={`${currentSchool.name} campus exterior`} 
               imgClassName=""
               loading="lazy"
@@ -87,7 +87,7 @@ export default function OurCampus() {
           {/* Side Photo 1 (Image 2: Learning Spaces) */}
           <div className={`md:col-span-4 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-sm relative min-h-[260px] md:min-h-0`}>
             <ImageWithLoader 
-              src={!isDLWS ? '/dlps-campus/7C1A1634.jpg' : (campusData.images?.[1] || '/campus/campus2.jpg')} 
+              src={!isDLWS ? '/media/dlps-campus/7C1A1634.webp' : (campusData.images?.[1] || '/media/campus/campus2.webp')} 
               alt={`${currentSchool.name} corridors and classrooms`} 
               className="md:absolute md:inset-0 w-full h-full"
               imgClassName=""
@@ -103,7 +103,7 @@ export default function OurCampus() {
           {/* Lower Photo 2 (Image 3: Innovation) */}
           <div className={`md:col-span-4 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-sm relative min-h-[260px] md:min-h-0`}>
             <ImageWithLoader 
-              src={!isDLWS ? '/dlps-campus/7C1A1782.jpg' : (campusData.images?.[2] || '/campus/campus3.jpg')} 
+              src={!isDLWS ? '/media/dlps-campus/7C1A1782.webp' : (campusData.images?.[2] || '/media/campus/campus3.webp')} 
               alt={`${currentSchool.name} labs and innovation spaces`} 
               className="md:absolute md:inset-0 w-full h-full"
               imgClassName=""
@@ -119,7 +119,7 @@ export default function OurCampus() {
           {/* Lower Hero Photo 3 (Image 4: Sports Infrastructure - untouched) */}
           <div className={`md:col-span-8 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-md aspect-[16/10] relative`}>
             <ImageWithLoader 
-              src={campusData.images?.[3] || '/campus/campus5.jpg'} 
+              src={campusData.images?.[3] || '/media/campus/campus5.webp'} 
               alt={`${currentSchool.name} sports and outdoor spaces`} 
               imgClassName=""
               loading="lazy"
@@ -134,7 +134,7 @@ export default function OurCampus() {
           {/* Extra Photo 4 (Image 5: Shared Spaces) */}
           <div className={`md:col-span-6 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-sm relative`} style={{minHeight:'240px'}}>
             <ImageWithLoader 
-              src={!isDLWS ? '/dlps-campus/7C1A1486.jpg' : '/campus/campus6.jpg'} 
+              src={!isDLWS ? '/media/dlps-campus/7C1A1486.webp' : '/media/campus/campus6.webp'} 
               alt="School common areas and hallways" 
               imgClassName=""
               loading="lazy"
@@ -149,7 +149,7 @@ export default function OurCampus() {
           {/* Extra Photo 5 (Image 6: Competitive Ready Swimming Pool) */}
           <div className={`md:col-span-6 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-sm relative`} style={{minHeight:'240px'}}>
             <ImageWithLoader 
-              src="/campus/campus7.jpg" 
+              src="/media/campus/campus7.webp" 
               alt="Campus swimming pool" 
               imgClassName=""
               loading="lazy"

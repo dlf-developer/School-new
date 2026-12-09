@@ -316,7 +316,7 @@ export default function SchoolLeadership() {
         <div className="bg-white rounded-3xl border border-gray-150 shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
           <div className="md:col-span-6 h-64 sm:h-80 md:h-full relative overflow-hidden bg-gray-100">
             <img
-              src="/images/home-assembly.jpg"
+              src="/media/images/home-assembly.webp"
               alt="DLF Public School Staff and Faculty Assembly"
               className="w-full h-full object-cover"
             />

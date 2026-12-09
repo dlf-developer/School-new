@@ -22,50 +22,50 @@ export default function SchoolWinning({ isHomePage = false }) {
       category: 'Innovation & Science',
       color: theme.primary,
       items: [
-        { img: '/achievements/Pendulum Pump.png', caption: 'Mechanical Pendulum Pump — Amongst TOP 3 Projects at CBSE National Science Exhibition out of 447 projects from 377 schools.' },
-        { img: '/achievements/CSIR Innovation Award -2012.png', caption: 'CSIR Innovation Award 2012 — Won the National CSIR Innovation Award and ₹50,000 for ADIA-COOL eco air conditioner.' },
-        { img: '/achievements/CSIR Jigyasa Epic Hackathon 2024.jpg', caption: 'CSIR Jigyasa Epic Hackathon 2024 — Silver and ₹30,000 for DRISHYAMITRAM assisting visually impaired navigate public spaces.' },
-        { img: '/achievements/CREO.png', caption: 'Project Therophonobot — Earned national recognition at INSPIRE MANAK and a USD 7,500 innovation grant from Emergent Ventures, USA.' },
-        { img: '/achievements/Mission Talaash.png', caption: 'Mission Talaash — Ranked among India\'s Top 20 innovations out of 2,512 entries for developing a Lost & Found mobile app.' },
-        { img: '/achievements/Unique Hospital Bed.jpg', caption: 'Unique Hospital Bed — 1st Position at Crossroads 2015 for creating a patient-centric bed with automated hygiene features.' },
-        { img: '/achievements/Project Hornbill.jpg', caption: 'Project Hornbill — 2nd at World Robot Olympiad (competing against 500 teams, bagging Gold) and Top 3 at Eurekathon ($619 USD).' }
+        { img: '/media/achievements/Pendulum Pump.webp', caption: 'Mechanical Pendulum Pump — Amongst TOP 3 Projects at CBSE National Science Exhibition out of 447 projects from 377 schools.' },
+        { img: '/media/achievements/CSIR Innovation Award -2012.webp', caption: 'CSIR Innovation Award 2012 — Won the National CSIR Innovation Award and ₹50,000 for ADIA-COOL eco air conditioner.' },
+        { img: '/media/achievements/CSIR Jigyasa Epic Hackathon 2024.webp', caption: 'CSIR Jigyasa Epic Hackathon 2024 — Silver and ₹30,000 for DRISHYAMITRAM assisting visually impaired navigate public spaces.' },
+        { img: '/media/achievements/CREO.webp', caption: 'Project Therophonobot — Earned national recognition at INSPIRE MANAK and a USD 7,500 innovation grant from Emergent Ventures, USA.' },
+        { img: '/media/achievements/Mission Talaash.webp', caption: 'Mission Talaash — Ranked among India\'s Top 20 innovations out of 2,512 entries for developing a Lost & Found mobile app.' },
+        { img: '/media/achievements/Unique Hospital Bed.webp', caption: 'Unique Hospital Bed — 1st Position at Crossroads 2015 for creating a patient-centric bed with automated hygiene features.' },
+        { img: '/media/achievements/Project Hornbill.webp', caption: 'Project Hornbill — 2nd at World Robot Olympiad (competing against 500 teams, bagging Gold) and Top 3 at Eurekathon ($619 USD).' }
       ]
     },
     {
       category: 'Sports Excellence',
       color: theme.vibrant,
       items: [
-        { img: '/achievements/Shreeja Singh at UP State Championship.jpg', caption: 'Shreeja Singh — Won 5 Gold Medals, created 5 New State Records, and earned the title of Best Swimmer at UP State Championship.' },
-        { img: '/achievements/Ishika Singh cricket.jpg', caption: 'Ishika Singh — Selected for Delhi Premier League (DPL) as an all-rounder representing South Delhi Superstarz.' },
-        { img: '/achievements/Priyanandini Thakur at CBSE North Zone.jpg', caption: 'Priyanandini Thakur — Bagged 4 Gold Medals at CBSE North Zone Swimming Championship.' },
-        { img: '/achievements/Nandini Kansal.jpg', caption: 'Nandini Kansal — Represented India @ ITF Nepal and Africa; AITA Ranking #21 in UP, #184 (U-18) in India.' },
-        { img: '/achievements/Uday Kaul.jpg', caption: 'Uday Kaul — Represented India at ITF Tournament in Kazakhstan; AITA Men\'s Ranking 262.' },
-        { img: '/achievements/Suryansh Kalkande.jpg', caption: 'Suryansh Kalkande — Won AITA National Ranking Tennis Tournaments in the Category of U-18 Doubles.' },
-        { img: '/achievements/Anirudh MM.jpeg', caption: 'Anirudh MM — Gold Medal at State Yogasana Sports Championship 2025.' },
-        { img: '/achievements/District Yogasana North East Championship.jpg', caption: 'District Yogasana Championship — 1st and 2nd position in various categories at 5th District Yogasana North East Championship.' },
-        { img: '/achievements/2nd position at  Ghaziabad District Roll BAll Championship (1).jpg', caption: 'Roll Ball Championship — Bagged 2nd position at Ghaziabad District Roll Ball Championship.' },
-        { img: '/achievements/District Tennis Championship 2025.jpg', caption: 'District Tennis — Silver and Gold in various categories at District Tennis Championship 2025.' },
-        { img: '/achievements/CBSE NORTH ZONE-1 TENNIS CHAMPIONSHIP.jpg', caption: 'CBSE Tennis — Bronze at CBSE North Zone-1 Tennis Championship in various categories.' },
-        { img: '/achievements/SHO for a day.jpg', caption: 'Anushka Dhama (Class XII) — Became SHO for a day at Shalimar Garden Police Station, showcasing Nari Shakti.' }
+        { img: '/media/achievements/Shreeja Singh at UP State Championship.webp', caption: 'Shreeja Singh — Won 5 Gold Medals, created 5 New State Records, and earned the title of Best Swimmer at UP State Championship.' },
+        { img: '/media/achievements/Ishika Singh cricket.webp', caption: 'Ishika Singh — Selected for Delhi Premier League (DPL) as an all-rounder representing South Delhi Superstarz.' },
+        { img: '/media/achievements/Priyanandini Thakur at CBSE North Zone.webp', caption: 'Priyanandini Thakur — Bagged 4 Gold Medals at CBSE North Zone Swimming Championship.' },
+        { img: '/media/achievements/Nandini Kansal.webp', caption: 'Nandini Kansal — Represented India @ ITF Nepal and Africa; AITA Ranking #21 in UP, #184 (U-18) in India.' },
+        { img: '/media/achievements/Uday Kaul.webp', caption: 'Uday Kaul — Represented India at ITF Tournament in Kazakhstan; AITA Men\'s Ranking 262.' },
+        { img: '/media/achievements/Suryansh Kalkande.webp', caption: 'Suryansh Kalkande — Won AITA National Ranking Tennis Tournaments in the Category of U-18 Doubles.' },
+        { img: '/media/achievements/Anirudh MM.webp', caption: 'Anirudh MM — Gold Medal at State Yogasana Sports Championship 2025.' },
+        { img: '/media/achievements/District Yogasana North East Championship.webp', caption: 'District Yogasana Championship — 1st and 2nd position in various categories at 5th District Yogasana North East Championship.' },
+        { img: '/media/achievements/2nd position at  Ghaziabad District Roll BAll Championship (1).webp', caption: 'Roll Ball Championship — Bagged 2nd position at Ghaziabad District Roll Ball Championship.' },
+        { img: '/media/achievements/District Tennis Championship 2025.webp', caption: 'District Tennis — Silver and Gold in various categories at District Tennis Championship 2025.' },
+        { img: '/media/achievements/CBSE NORTH ZONE-1 TENNIS CHAMPIONSHIP.webp', caption: 'CBSE Tennis — Bronze at CBSE North Zone-1 Tennis Championship in various categories.' },
+        { img: '/media/achievements/SHO for a day.webp', caption: 'Anushka Dhama (Class XII) — Became SHO for a day at Shalimar Garden Police Station, showcasing Nari Shakti.' }
       ]
     },
     {
       category: 'Commerce & Academics',
       color: theme.primary,
       items: [
-        { img: '/achievements/University of Melbourne India Case Competition 2025.jpg', caption: 'University of Melbourne Case Competition 2025 — Ranked 2nd, earned AUD 1,000 competing against 350+ teams.' },
-        { img: '/achievements/Intl Commerce Olympiad 2025.jpg', caption: 'International Commerce Olympiad — Gaurangi Mittal (2025) became 1st runner up; Ananya Trivedi (2024) became 2nd runner up.' },
-        { img: '/achievements/Kritika Shukla in Germany.jpg', caption: 'Kritika Shukla — Selected to represent India at an international student event in Germany.' }
+        { img: '/media/achievements/University of Melbourne India Case Competition 2025.webp', caption: 'University of Melbourne Case Competition 2025 — Ranked 2nd, earned AUD 1,000 competing against 350+ teams.' },
+        { img: '/media/achievements/Intl Commerce Olympiad 2025.webp', caption: 'International Commerce Olympiad — Gaurangi Mittal (2025) became 1st runner up; Ananya Trivedi (2024) became 2nd runner up.' },
+        { img: '/media/achievements/Kritika Shukla in Germany.webp', caption: 'Kritika Shukla — Selected to represent India at an international student event in Germany.' }
       ]
     },
     {
       category: 'Performing Arts & Literary',
       color: theme.vibrant,
       items: [
-        { img: '/achievements/NCERT.jpeg', caption: 'NCERT Educational Videos — 90+ Delfites acted in 35+ NCERT Educational Videos.' },
-        { img: '/achievements/Nrityanjali.jpeg', caption: 'Nrityanjali — 1st position, showcasing classical dance excellence on stage.' },
-        { img: '/achievements/Ramjas Extempore.png', caption: 'Ramjas Extempore — Overall Winning Trophy at Ramjas Inter-School Extempore Competition.' },
-        { img: '/achievements/TOI Winners.jpeg', caption: 'TOI School Rankings — Conferred for outstanding co-curricular and academic excellence.' }
+        { img: '/media/achievements/NCERT.webp', caption: 'NCERT Educational Videos — 90+ Delfites acted in 35+ NCERT Educational Videos.' },
+        { img: '/media/achievements/Nrityanjali.webp', caption: 'Nrityanjali — 1st position, showcasing classical dance excellence on stage.' },
+        { img: '/media/achievements/Ramjas Extempore.webp', caption: 'Ramjas Extempore — Overall Winning Trophy at Ramjas Inter-School Extempore Competition.' },
+        { img: '/media/achievements/TOI Winners.webp', caption: 'TOI School Rankings — Conferred for outstanding co-curricular and academic excellence.' }
       ]
     }
   ]
@@ -75,29 +75,29 @@ export default function SchoolWinning({ isHomePage = false }) {
       category: 'School Accolades & Awards',
       color: theme.primary,
       items: [
-        { img: '/images/dlws/dlws-school-achievements-dlws-1.jpg', caption: 'Kalamanjusha Overall Rolling Trophy — DLF World School won the Overall Rolling Trophy at KC International School with 36 medalists across 15 out of 17 events.' },
-        { img: '/images/dlws/dlws-hollistic-learning-educational-excursions-1.jpg', caption: 'Sustainability Superstar Award (2024 & 2025) — Conferred by Go Sharpener for 2 consecutive years for UN SDG leadership.' },
-        { img: '/images/dlws/dlws-curriculum-1.jpg', caption: 'First in Math Annual Global Ranking 2025–26 — Global recognition for outstanding mathematical skills and critical thinking.' },
-        { img: '/images/dlws/dlws-curriculum-2.jpg', caption: 'Project S.O.R.T. Certificate of Appreciation — Awarded by IPCA for leading waste segregation at source in the school community.' }
+        { img: '/media/images/dlws/dlws-school-achievements-dlws-1.webp', caption: 'Kalamanjusha Overall Rolling Trophy — DLF World School won the Overall Rolling Trophy at KC International School with 36 medalists across 15 out of 17 events.' },
+        { img: '/media/images/dlws/dlws-hollistic-learning-educational-excursions-1.webp', caption: 'Sustainability Superstar Award (2024 & 2025) — Conferred by Go Sharpener for 2 consecutive years for UN SDG leadership.' },
+        { img: '/media/images/dlws/dlws-curriculum-1.webp', caption: 'First in Math Annual Global Ranking 2025–26 — Global recognition for outstanding mathematical skills and critical thinking.' },
+        { img: '/media/images/dlws/dlws-curriculum-2.webp', caption: 'Project S.O.R.T. Certificate of Appreciation — Awarded by IPCA for leading waste segregation at source in the school community.' }
       ]
     },
     {
       category: 'Innovation, Robotics & STEM',
       color: theme.vibrant,
       items: [
-        { img: '/images/dlws/dlws-hollistic-learning-educational-excursions-4.jpg', caption: 'World Skill Challenge National Champions (2026) — Overall Winner Title & ₹16,000 Cash Prize in Drone X Big (Faridabad Nationals).' },
-        { img: '/images/dlws/dlws-hollistic-learning-educational-excursions-5.jpg', caption: 'World Skill Challenge Mystery Makers (2026) — National Overall Winner Title & ₹5,000 Cash Prize.' },
-        { img: '/images/dlws/dlws-hollistic-learning-educational-excursions-6.jpg', caption: 'Manak Inspire Awards — 1st Position & ₹10,000 Cash Prize for Smart Ambulance, Fake Plate Buster, Smart Dustbin & Smart Watch innovations.' },
-        { img: '/images/dlws/dlws-hollistic-learning-educational-excursions-7.jpg', caption: 'SOARFEST 2025 Aero-modelling — 1st Position in Unique Rocketeer, Youngest Innovator, and RC Flying at Sikarpur Airport, Udaipur.' }
+        { img: '/media/images/dlws/dlws-hollistic-learning-educational-excursions-4.webp', caption: 'World Skill Challenge National Champions (2026) — Overall Winner Title & ₹16,000 Cash Prize in Drone X Big (Faridabad Nationals).' },
+        { img: '/media/images/dlws/dlws-hollistic-learning-educational-excursions-5.webp', caption: 'World Skill Challenge Mystery Makers (2026) — National Overall Winner Title & ₹5,000 Cash Prize.' },
+        { img: '/media/images/dlws/dlws-hollistic-learning-educational-excursions-6.webp', caption: 'Manak Inspire Awards — 1st Position & ₹10,000 Cash Prize for Smart Ambulance, Fake Plate Buster, Smart Dustbin & Smart Watch innovations.' },
+        { img: '/media/images/dlws/dlws-hollistic-learning-educational-excursions-7.webp', caption: 'SOARFEST 2025 Aero-modelling — 1st Position in Unique Rocketeer, Youngest Innovator, and RC Flying at Sikarpur Airport, Udaipur.' }
       ]
     },
     {
       category: 'Sports & Cultural Excellence',
       color: theme.primary,
       items: [
-        { img: '/images/dlws/dlws-hollistic-learning-educational-excursions-8.jpg', caption: 'UP State Swimming Championship — Amaris Patel (Class 7) won 2 Gold & 1 Silver Medal in 100m, 200m & 50m Butterfly.' },
-        { img: '/images/dlws/dlws-hollistic-learning-educational-excursions-9.jpg', caption: 'Krida Bharti District Skating Championship — Gayatri Ganjoo (1st), Jayditya Sharma (2nd), Hitanshi Bhati (3rd) at YMCA Greater Noida.' },
-        { img: '/images/dlws/dlws-hollistic-learning-educational-excursions-10.jpg', caption: 'WSC State E-Sports Champions — 1st Position in State Level E-Sports competition at Greater Noida.' }
+        { img: '/media/images/dlws/dlws-hollistic-learning-educational-excursions-8.webp', caption: 'UP State Swimming Championship — Amaris Patel (Class 7) won 2 Gold & 1 Silver Medal in 100m, 200m & 50m Butterfly.' },
+        { img: '/media/images/dlws/dlws-hollistic-learning-educational-excursions-9.webp', caption: 'Krida Bharti District Skating Championship — Gayatri Ganjoo (1st), Jayditya Sharma (2nd), Hitanshi Bhati (3rd) at YMCA Greater Noida.' },
+        { img: '/media/images/dlws/dlws-hollistic-learning-educational-excursions-10.webp', caption: 'WSC State E-Sports Champions — 1st Position in State Level E-Sports competition at Greater Noida.' }
       ]
     }
   ]
@@ -152,7 +152,7 @@ export default function SchoolWinning({ isHomePage = false }) {
               <div className="lg:col-span-5">
                 <div className="rounded-2xl overflow-hidden aspect-[16/10] border border-brand-masterDeep/5 bg-brand-bg relative shadow-sm group">
                   <img
-                    src="/achievements/TOI Winners.jpeg"
+                    src="/media/achievements/TOI Winners.webp"
                     alt="School Accolades & Awards"
                     className="w-full h-full object-cover "
                     loading="lazy"

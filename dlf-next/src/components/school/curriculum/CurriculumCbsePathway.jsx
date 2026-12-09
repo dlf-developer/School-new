@@ -77,7 +77,7 @@ export default function CurriculumCbsePathway({ theme, currentSchool, curriculum
             </div>
             <div className="rounded-2xl overflow-hidden aspect-video shadow-md relative">
               <ImageWithLoader
-                src="/campus/campus2.jpg"
+                src="/media/campus/campus2.webp"
                 alt="DLF Skill Education Studio"
                 loading="lazy"
                 imgClassName="object-center"
@@ -107,7 +107,7 @@ export default function CurriculumCbsePathway({ theme, currentSchool, curriculum
               </div>
               <div className="rounded-2xl overflow-hidden aspect-video shadow-md relative">
                 <ImageWithLoader
-                  src="/campus/campus3.jpg"
+                  src="/media/campus/campus3.webp"
                   alt="Middle School Robotics Studio"
                   loading="lazy"
                   imgClassName="object-center"
@@ -201,7 +201,7 @@ export default function CurriculumCbsePathway({ theme, currentSchool, curriculum
               </div>
               <div className="rounded-2xl overflow-hidden aspect-video shadow-md relative">
                 <ImageWithLoader
-                  src="/campus/campus4.jpg"
+                  src="/media/campus/campus4.webp"
                   alt="High School Skill Studio"
                   loading="lazy"
                   imgClassName="object-center"

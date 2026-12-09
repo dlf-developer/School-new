@@ -46,7 +46,7 @@ export default function Footer() {
           <div className="flex items-center gap-3 pb-2 border-b border-white/10">
             <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-md p-1 shrink-0 overflow-hidden">
               <img
-                src="/images/dlf-crest.png"
+                src="/media/images/dlf-crest.webp"
                 alt="Darbari Lal Foundation Crest"
                 className="w-full h-full object-contain"
               />

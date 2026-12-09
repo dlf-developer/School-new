@@ -6,6 +6,9 @@ import AdmissionsEnquiryForm from './school/admissions/AdmissionsEnquiryForm'
 import AdmissionsFeeStructure from './school/admissions/AdmissionsFeeStructure'
 import AdmissionsProcedure from './school/admissions/AdmissionsProcedure'
 import AdmissionsScholarships from './school/admissions/AdmissionsScholarships'
+import FaqAccordionSection from './school/shared/FaqAccordionSection'
+import { dlpsAdmissionsIntro, dlpsAdmissionsFaqs } from '../data/schools/dlps/admissionsData'
+import { dlwsAdmissionsIntro, dlwsAdmissionsFaqs } from '../data/schools/dlws/admissionsData'
 
 export default function SchoolAdmissions() {
   const { schoolId } = useParams()
@@ -13,6 +16,9 @@ export default function SchoolAdmissions() {
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schools[activeBranch]
+  const isDLWS = activeBranch === 'dlf-greater-noida'
+  const admissionsIntro = isDLWS ? dlwsAdmissionsIntro : dlpsAdmissionsIntro
+  const admissionsFaqs = isDLWS ? dlwsAdmissionsFaqs : dlpsAdmissionsFaqs
 
   const theme = currentSchool?.theme || {
     primary: 'brand-greenDeep',
@@ -41,8 +47,8 @@ export default function SchoolAdmissions() {
               Enrolment
             </span>
             <h2 className={`font-serif text-3xl sm:text-4xl font-bold text-${theme.primary}`}>Admissions</h2>
-            <p className="text-xs sm:text-sm text-brand-muted mt-1 font-inter font-medium">
-              Simple, structured, transparent, and digital admission process at {currentSchool?.name}.
+            <p className="text-xs sm:text-sm text-brand-muted mt-1.5 font-inter font-medium max-w-3xl leading-relaxed">
+              {admissionsIntro}
             </p>
           </div>
           <Link
@@ -88,6 +94,20 @@ export default function SchoolAdmissions() {
         {activeTab === 'procedure' && <AdmissionsProcedure theme={theme} currentSchool={currentSchool} />}
         {activeTab === 'scholarships' && <AdmissionsScholarships theme={theme} currentSchool={currentSchool} />}
       </div>
+
+      {/* Branch-Isolated Admissions FAQ Section + JSON-LD */}
+      <FaqAccordionSection
+        faqs={admissionsFaqs}
+        eyebrow="Admissions FAQs"
+        title={`Frequently Asked Questions — ${currentSchool?.name || 'Admissions'}`}
+        subtitle={
+          isDLWS
+            ? 'Common parent queries about admission in Noida and Greater Noida at DLF World School.'
+            : 'Common parent queries about admission in Ghaziabad schools at DLF Public School.'
+        }
+        theme={theme}
+        schemaId={`${activeBranch}-admissions-faqs`}
+      />
     </div>
   )
 }

@@ -74,7 +74,7 @@ export default function Management() {
                 <div className="aspect-[3/4] bg-brand-masterDeep/10 rounded-2xl flex flex-col items-center justify-center text-center p-4 border border-brand-masterDeep/5 overflow-hidden relative group">
                   <div className="absolute inset-0 bg-brand-masterDeep/5 transition-opacity group-hover:opacity-0"></div>
                   <img 
-                    src="/7C1A1641.jpg" 
+                    src="/media/7C1A1641.webp" 
                     alt="Late Shri Darbari Lal Ji" 
                     className="w-full h-full object-cover rounded-xl"
                     onError={(e) => {

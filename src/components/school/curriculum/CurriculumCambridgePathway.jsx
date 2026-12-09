@@ -43,7 +43,7 @@ export default function CurriculumCambridgePathway({ theme, currentSchool }) {
 
         <div className="bg-white p-6 rounded-2xl border border-gray-150 shadow-sm shrink-0 flex items-center justify-center">
           <img
-            src="/cambridge/image1.png"
+            src="/media/cambridge/image1.webp"
             alt="Cambridge Assessment International Education - Cambridge International School"
             className="h-16 sm:h-22 object-contain"
           />
@@ -431,7 +431,7 @@ export default function CurriculumCambridgePathway({ theme, currentSchool }) {
           </div>
           <div className="lg:col-span-7 rounded-2xl overflow-hidden shadow-sm border border-gray-150 p-2 bg-gray-50">
             <img
-              src="/cambridge/image2.png"
+              src="/media/cambridge/image2.webp"
               alt="Ei ASSET Management Year-on-Year Growth Maths"
               className="w-full h-auto rounded-xl object-contain"
             />

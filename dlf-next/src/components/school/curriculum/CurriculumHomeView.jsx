@@ -16,7 +16,7 @@ export default function CurriculumHomeView({
   const currentHomeCbse = homeCbsePointerData[activeTab] || homeCbsePointerData['skill-overview']
 
   const cbsePathwayImage = {
-    src: isDLWS ? '/dlws.jpeg' : '/campus/campus2.jpg',
+    src: isDLWS ? '/media/dlws.webp' : '/media/campus/campus2.webp',
     alt: isDLWS ? 'DLF World School CBSE & Skill Innovation' : 'CBSE & NEP 2020 Academic & Skill Core',
     tag: isDLWS ? 'DLWS CBSE' : 'CBSE Pathway',
   }
@@ -173,7 +173,7 @@ export default function CurriculumHomeView({
         <div className="w-full sm:w-3/5 md:w-1/2 max-w-2xl mx-auto pt-2">
           <div className="relative rounded-3xl overflow-hidden shadow-xl border border-gray-100 bg-gray-50 aspect-[16/10]">
             <ImageWithLoader
-              src="/7C1A1493.jpg"
+              src="/media/7C1A1493.webp"
               alt="DLF Public School Academic Pathways"
               imgClassName="w-full h-full object-cover"
             />

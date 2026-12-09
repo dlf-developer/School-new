@@ -111,7 +111,7 @@ export default function AwardsEditor() {
           onUpdate={handleUpdateHallOfFame}
           title="Hall of Fame Featured Cards"
           itemName="Hall of Fame Card"
-          newItemTemplate={{ title: 'Award Title', by: 'Awarding Body', img: '/RIDS.JPG', year: '2025-26', desc: 'Brief description details of the achievement...' }}
+          newItemTemplate={{ title: 'Award Title', by: 'Awarding Body', img: '/media/RIDS.webp', year: '2025-26', desc: 'Brief description details of the achievement...' }}
           renderItemForm={(item, index, updateField) => (
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

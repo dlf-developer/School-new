@@ -12,6 +12,16 @@ const __dirname = path.dirname(__filename)
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
+    proxy: {
+      '/media': {
+        target: 'http://148.135.136.129:3012',
+        changeOrigin: true,
+      },
+      '/api/media': {
+        target: 'http://148.135.136.129:3012',
+        changeOrigin: true,
+      },
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         if (req.url === '/api/upload' && req.method === 'POST') {

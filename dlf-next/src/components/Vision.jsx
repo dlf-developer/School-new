@@ -20,7 +20,7 @@ export default function Vision() {
 
   const isDLWS = activeBranch === 'dlf-greater-noida'
   const schoolName = currentSchool?.name || 'DLF Public School'
-  const leadershipImg = isDLWS ? '/dlws.jpeg' : '/images/home-welcome.jpg'
+  const leadershipImg = isDLWS ? '/media/dlws.webp' : '/media/images/home-welcome.webp'
 
   const visionImageRef = useRef(null)
   const visionContentRef = useRef(null)

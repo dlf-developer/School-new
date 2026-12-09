@@ -71,7 +71,7 @@ export default function Admissions() {
         <div className="lg:col-span-6 relative">
           <div className="rounded-3xl overflow-hidden aspect-[4/5] sm:aspect-[3/4] border border-brand-greenDeep/5 shadow-2xl relative group">
             <img
-              src="/baby_girl.jpeg"
+              src="/media/baby_girl.webp"
               alt="DLF Student"
               className="w-full h-full object-cover "
               style={{ objectPosition: 'center 20%' }}

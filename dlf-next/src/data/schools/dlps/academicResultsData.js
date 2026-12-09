@@ -12,7 +12,7 @@ export const dlpsBoardResults2026 = [
     tag: 'CBSE GRADE XII BOARD RESULT 2026',
     headline: 'Powered By Consistency. Defined By Excellence.',
     description: 'DLF Public School sets another historic benchmark in the CBSE Senior School Certificate Examinations, demonstrating unprecedented mastery across Science, Commerce & Humanities.',
-    image: '/images/dlps-grade-xii-result-2026.jpg',
+    image: '/media/images/dlps-grade-xii-result-2026.webp',
     downloadName: 'DLPS-CBSE-Grade-XII-Result-2026.jpg',
     topper: {
       name: 'Riddhima Tyagi',
@@ -46,7 +46,7 @@ export const dlpsBoardResults2026 = [
     tag: 'CBSE GRADE X BOARD RESULT 2026',
     headline: 'Powered By Consistency. Defined By Excellence.',
     description: 'DLF Public School sets another historic benchmark in the CBSE Secondary School Board Examinations, demonstrating unprecedented mastery across all subjects.',
-    image: '/images/dlps-grade-x-result-2026.jpg',
+    image: '/media/images/dlps-grade-x-result-2026.webp',
     downloadName: 'DLPS-CBSE-Grade-X-Result-2026.jpg',
     topper: {
       name: 'Kavya Bhardwaj',

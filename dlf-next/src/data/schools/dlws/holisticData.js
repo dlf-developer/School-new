@@ -59,121 +59,121 @@ export const dlwsSubsectionFeatures = {
 export const dlwsSubsectionPhotos = {
   performingArts: [
     {
-      src: "/images/dlws/student-life/performing-arts/dance.jpg",
+      src: "/media/images/dlws/student-life/performing-arts/dance.webp",
       caption: "Dance & Movement Studio — Classical, contemporary & folk stagecraft",
     },
     {
-      src: "/images/dlws/student-life/performing-arts/vocal-music.jpg",
+      src: "/media/images/dlws/student-life/performing-arts/vocal-music.webp",
       caption: "Vocal Music Training — Hindustani classical, light vocal & choir ensemble",
     },
     {
-      src: "/images/dlws/student-life/performing-arts/instrumental-music.jpg",
+      src: "/media/images/dlws/student-life/performing-arts/instrumental-music.webp",
       caption: "Instrumental Music Suite — Keyboards, drums, guitar, harmonium & tabla",
     },
     {
-      src: "/images/dlws/student-life/performing-arts/stagecraft.jpg",
+      src: "/media/images/dlws/student-life/performing-arts/stagecraft.webp",
       caption: "Stagecraft & Public Speaking — Assembly presentations & theatrical drama",
     },
   ],
   sports: [
     {
-      src: "/images/dlws/student-life/sports/football-turf.jpg",
+      src: "/media/images/dlws/student-life/sports/football-turf.webp",
       caption: "Synthetic Football Turf — Professional-grade arena for competitive matches",
     },
     {
-      src: "/images/dlws/student-life/sports/skating.jpg",
+      src: "/media/images/dlws/student-life/sports/skating.webp",
       caption: "Olympic-Size Skating Rink — Developing balance, speed & competitive edge",
     },
     {
-      src: "/images/dlws/student-life/sports/pickleball.jpg",
+      src: "/media/images/dlws/student-life/sports/pickleball.webp",
       caption: "Exclusive Pickleball Court — Fast-paced modern racket sports arena",
     },
     {
-      src: "/images/dlws/student-life/sports/tennis.jpg",
+      src: "/media/images/dlws/student-life/sports/tennis.webp",
       caption: "Lawn Tennis Court & Outdoor Arena — Endurance, tactical agility & sportsmanship",
     },
     {
-      src: "/images/dlws/student-life/sports/discovery-den.jpg",
+      src: "/media/images/dlws/student-life/sports/discovery-den.webp",
       caption: "Discovery Den Indoor Play Zone — Early years sensory kinetic equipment",
     },
   ],
   visualArts: [
     {
-      src: "/images/dlws/student-life/visual-arts/art-design-studio.jpg",
+      src: "/media/images/dlws/student-life/visual-arts/art-design-studio.webp",
       caption: "Art & Design Studio — Student painting canvas with fine art techniques",
     },
     {
-      src: "/images/dlws/student-life/visual-arts/clay-modelling.jpg",
+      src: "/media/images/dlws/student-life/visual-arts/clay-modelling.webp",
       caption: "Clay Modeling & Sculpting — Tactile 3D pottery, relief modeling & ceramics",
     },
     {
-      src: "/images/dlws/student-life/visual-arts/mixed-media-craft.jpg",
+      src: "/media/images/dlws/student-life/visual-arts/mixed-media-craft.webp",
       caption: "Mixed Media & Craft Studio — Upcycled art installations & paper-mâché",
     },
     {
-      src: "/images/dlws/student-life/visual-arts/digital-graphic-design.jpg",
+      src: "/media/images/dlws/student-life/visual-arts/digital-graphic-design.webp",
       caption: "Digital Graphic Design — Visual storytelling, creative software & poster art",
     },
   ],
   scholastic: [
     {
-      src: "/images/dlws/student-life/scholastic/thots-lab.jpg",
+      src: "/media/images/dlws/student-life/scholastic/thots-lab.webp",
       caption: "THOTS & Mindspark Labs — Structured cognitive thinking & adaptive learning",
     },
     {
-      src: "/images/dlws/student-life/scholastic/steam-lab.jpg",
+      src: "/media/images/dlws/student-life/scholastic/steam-lab.webp",
       caption: "STEAM & Science Laboratories — Advanced Physics, Chemistry & Biology research",
     },
     {
-      src: "/images/dlws/student-life/scholastic/ict-computer-lab.jpg",
+      src: "/media/images/dlws/student-life/scholastic/ict-computer-lab.webp",
       caption: "ICT & Computer Labs — Smart digital workstations & coding platforms",
     },
     {
-      src: "/images/dlws/student-life/scholastic/library.jpg",
+      src: "/media/images/dlws/student-life/scholastic/library.webp",
       caption: "3000+ Book Central Library — Curated literature & class reading collections",
     },
   ],
   schoolExcursions: [
     {
-      src: "/images/dlws/student-life/excursions/historical-heritage.jpg",
+      src: "/media/images/dlws/student-life/excursions/historical-heritage.webp",
       caption: "Historical & Heritage Tours — Guided exploration of national heritage sites",
     },
     {
-      src: "/images/dlws/student-life/excursions/institutional-visits.jpg",
+      src: "/media/images/dlws/student-life/excursions/institutional-visits.webp",
       caption: "Institutional Expeditions — Scientific research centers & planetariums",
     },
     {
-      src: "/images/dlws/student-life/excursions/adventure-camping.jpg",
+      src: "/media/images/dlws/student-life/excursions/adventure-camping.webp",
       caption: "Adventure & Camping Expeditions — Outstation camps fostering grit & teamwork",
     },
     {
-      src: "/images/dlws/student-life/excursions/environmental-outreach.jpg",
+      src: "/media/images/dlws/student-life/excursions/environmental-outreach.webp",
       caption: "Environmental Outreach — Project S.O.R.T. eco-sustainability drives",
     },
   ],
   studentAchievements: [
     {
-      src: "/images/dlws/dlws-school-achievements-dlws-1.jpg",
+      src: "/media/images/dlws/dlws-school-achievements-dlws-1.webp",
       caption: "Kalamanjusha Overall Rolling Trophy Winners — DLF World School (36 Medalists)",
     },
     {
-      src: "/images/dlws/dlws-hollistic-learning-educational-excursions-1.jpg",
+      src: "/media/images/dlws/dlws-hollistic-learning-educational-excursions-1.webp",
       caption: "Sustainability Superstar Award (2024 & 2025) by Go Sharpener",
     },
     {
-      src: "/images/dlws/dlws-hollistic-learning-educational-excursions-4.jpg",
+      src: "/media/images/dlws/dlws-hollistic-learning-educational-excursions-4.webp",
       caption: "World Skill Challenge Drone X Big National Overall Champions",
     },
   ],
 };
 
 export const dlwsCategoryThumbnails = {
-  performingArts: "/images/dlws/student-life/performing-arts/dance.jpg",
-  sports: "/images/dlws/student-life/sports/skating.jpg",
-  visualArts: "/images/dlws/student-life/visual-arts/art-design-studio.jpg",
-  scholastic: "/images/dlws/student-life/scholastic/thots-lab.jpg",
-  schoolExcursions: "/images/dlws/student-life/excursions/adventure-camping.jpg",
-  studentAchievements: "/images/dlws/dlws-school-achievements-dlws-1.jpg",
+  performingArts: "/media/images/dlws/student-life/performing-arts/dance.webp",
+  sports: "/media/images/dlws/student-life/sports/skating.webp",
+  visualArts: "/media/images/dlws/student-life/visual-arts/art-design-studio.webp",
+  scholastic: "/media/images/dlws/student-life/scholastic/thots-lab.webp",
+  schoolExcursions: "/media/images/dlws/student-life/excursions/adventure-camping.webp",
+  studentAchievements: "/media/images/dlws/dlws-school-achievements-dlws-1.webp",
 };
 
 export const dlwsAchievementsList = [
@@ -181,109 +181,109 @@ export const dlwsAchievementsList = [
     name: "DLWS Kalamanjusha Team",
     achievement: "Overall Rolling Trophy Winners",
     desc: "36 students won Gold, Silver & Bronze medals across 15 out of 17 events at KC International School.",
-    img: "/images/dlws/dlws-school-achievements-dlws-1.jpg",
+    img: "/media/images/dlws/dlws-school-achievements-dlws-1.webp",
   },
   {
     name: "Drone X Big Team",
     achievement: "WSC National Champions (2026)",
     desc: "National Overall Winner title & ₹16,000 cash prize at World Skill Challenge Faridabad Nationals.",
-    img: "/images/dlws/dlws-hollistic-learning-educational-excursions-4.jpg",
+    img: "/media/images/dlws/dlws-hollistic-learning-educational-excursions-4.webp",
   },
   {
     name: "Amaris Patel (Class VII)",
     achievement: "UP State Swimming Medalist",
     desc: "Won 2 Gold Medals and 1 Silver Medal in 100m, 200m & 50m Butterfly events at UP State Swimming Championship.",
-    img: "/images/dlws/dlws-hollistic-learning-educational-excursions-8.jpg",
+    img: "/media/images/dlws/dlws-hollistic-learning-educational-excursions-8.webp",
   },
   {
     name: "Gayatri Ganjoo & Jayditya Sharma",
     achievement: "District Skating Champions",
     desc: "1st & 2nd positions at Krida Bharti District Skating Championship at YMCA Greater Noida.",
-    img: "/images/dlws/dlws-hollistic-learning-educational-excursions-9.jpg",
+    img: "/media/images/dlws/dlws-hollistic-learning-educational-excursions-9.webp",
   },
   {
     name: "Manak Inspire Innovators",
     achievement: "National STEM Innovators",
     desc: "1st Position & ₹10,000 grant for Smart Ambulance, Fake Plate Buster & Smart Dustbin innovations.",
-    img: "/images/dlws/dlws-hollistic-learning-educational-excursions-6.jpg",
+    img: "/media/images/dlws/dlws-hollistic-learning-educational-excursions-6.webp",
   },
 ];
 
 export const getDlwsCardPhoto = (subKey, title, idx) => {
   const t = (title || "").toLowerCase();
-  const prefix = "/images/dlws/student-life";
+  const prefix = "/media/images/dlws/student-life";
 
   // Visual Arts
   if (t.includes("art & design")) {
-    return { src: `${prefix}/visual-arts/art-design-studio.jpg`, caption: "Art & Design Studio" };
+    return { src: `${prefix}/visual-arts/art-design-studio.webp`, caption: "Art & Design Studio" };
   }
   if (t.includes("clay") || t.includes("pottery") || t.includes("sculpting")) {
-    return { src: `${prefix}/visual-arts/clay-modelling.jpg`, caption: "Clay Modeling & Sculpting" };
+    return { src: `${prefix}/visual-arts/clay-modelling.webp`, caption: "Clay Modeling & Sculpting" };
   }
   if (t.includes("craft") || t.includes("mixed media") || t.includes("sculpture")) {
-    return { src: `${prefix}/visual-arts/mixed-media-craft.jpg`, caption: "Mixed Media & Craft Studio" };
+    return { src: `${prefix}/visual-arts/mixed-media-craft.webp`, caption: "Mixed Media & Craft Studio" };
   }
   if (t.includes("digital") || t.includes("graphic")) {
-    return { src: `${prefix}/visual-arts/digital-graphic-design.jpg`, caption: "Digital Graphic Design" };
+    return { src: `${prefix}/visual-arts/digital-graphic-design.webp`, caption: "Digital Graphic Design" };
   }
 
   // Performing Arts
   if (t.includes("dance") || t.includes("movement")) {
-    return { src: `${prefix}/performing-arts/dance.jpg`, caption: "Dance & Movement Studio" };
+    return { src: `${prefix}/performing-arts/dance.webp`, caption: "Dance & Movement Studio" };
   }
   if (t.includes("vocal")) {
-    return { src: `${prefix}/performing-arts/vocal-music.jpg`, caption: "Vocal Music Training" };
+    return { src: `${prefix}/performing-arts/vocal-music.webp`, caption: "Vocal Music Training" };
   }
   if (t.includes("instrumental")) {
-    return { src: `${prefix}/performing-arts/instrumental-music.jpg`, caption: "Instrumental Music Suite" };
+    return { src: `${prefix}/performing-arts/instrumental-music.webp`, caption: "Instrumental Music Suite" };
   }
   if (t.includes("stagecraft") || t.includes("theatre") || t.includes("drama") || t.includes("public speaking") || t.includes("speaking")) {
-    return { src: `${prefix}/performing-arts/stagecraft.jpg`, caption: "Stagecraft & Public Speaking" };
+    return { src: `${prefix}/performing-arts/stagecraft.webp`, caption: "Stagecraft & Public Speaking" };
   }
 
   // Sports Development
   if (t.includes("football") || t.includes("turf")) {
-    return { src: `${prefix}/sports/football-turf.jpg`, caption: "Synthetic Football Turf Arena" };
+    return { src: `${prefix}/sports/football-turf.webp`, caption: "Synthetic Football Turf Arena" };
   }
   if (t.includes("skating") || t.includes("rink")) {
-    return { src: `${prefix}/sports/skating.jpg`, caption: "Olympic-Size Skating Rink" };
+    return { src: `${prefix}/sports/skating.webp`, caption: "Olympic-Size Skating Rink" };
   }
   if (t.includes("pickleball")) {
-    return { src: `${prefix}/sports/pickleball.jpg`, caption: "Exclusive Pickleball Court" };
+    return { src: `${prefix}/sports/pickleball.webp`, caption: "Exclusive Pickleball Court" };
   }
   if (t.includes("tennis") || t.includes("volleyball")) {
-    return { src: `${prefix}/sports/tennis.jpg`, caption: "Lawn Tennis Court & Outdoor Arena" };
+    return { src: `${prefix}/sports/tennis.webp`, caption: "Lawn Tennis Court & Outdoor Arena" };
   }
   if (t.includes("discovery den") || t.includes("kindergarten")) {
-    return { src: `${prefix}/sports/discovery-den.jpg`, caption: "Discovery Den Indoor Play Zone" };
+    return { src: `${prefix}/sports/discovery-den.webp`, caption: "Discovery Den Indoor Play Zone" };
   }
 
   // Scholastic
   if (t.includes("thot") || t.includes("mindspark")) {
-    return { src: `${prefix}/scholastic/thots-lab.jpg`, caption: "THOTS & Mindspark Labs" };
+    return { src: `${prefix}/scholastic/thots-lab.webp`, caption: "THOTS & Mindspark Labs" };
   }
   if (t.includes("steam") || t.includes("science")) {
-    return { src: `${prefix}/scholastic/steam-lab.jpg`, caption: "STEAM & Science Laboratories" };
+    return { src: `${prefix}/scholastic/steam-lab.webp`, caption: "STEAM & Science Laboratories" };
   }
   if (t.includes("ict") || t.includes("computer")) {
-    return { src: `${prefix}/scholastic/ict-computer-lab.jpg`, caption: "ICT & Computer Labs" };
+    return { src: `${prefix}/scholastic/ict-computer-lab.webp`, caption: "ICT & Computer Labs" };
   }
   if (t.includes("library") || t.includes("book")) {
-    return { src: `${prefix}/scholastic/library.jpg`, caption: "3000+ Book Central Library" };
+    return { src: `${prefix}/scholastic/library.webp`, caption: "3000+ Book Central Library" };
   }
 
   // School Excursions
   if (t.includes("heritage") || t.includes("historical")) {
-    return { src: `${prefix}/excursions/historical-heritage.jpg`, caption: "Historical & Heritage Tours" };
+    return { src: `${prefix}/excursions/historical-heritage.webp`, caption: "Historical & Heritage Tours" };
   }
   if (t.includes("institutional")) {
-    return { src: `${prefix}/excursions/institutional-visits.jpg`, caption: "Institutional Expeditions" };
+    return { src: `${prefix}/excursions/institutional-visits.webp`, caption: "Institutional Expeditions" };
   }
   if (t.includes("ecological") || t.includes("environmental")) {
-    return { src: `${prefix}/excursions/environmental-outreach.jpg`, caption: "Environmental Outreach" };
+    return { src: `${prefix}/excursions/environmental-outreach.webp`, caption: "Environmental Outreach" };
   }
   if (t.includes("adventure") || t.includes("camp")) {
-    return { src: `${prefix}/excursions/adventure-camping.jpg`, caption: "Adventure & Camping Expeditions" };
+    return { src: `${prefix}/excursions/adventure-camping.webp`, caption: "Adventure & Camping Expeditions" };
   }
 
   return dlwsSubsectionPhotos[subKey]?.[idx % (dlwsSubsectionPhotos[subKey]?.length || 1)] || {

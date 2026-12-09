@@ -6,8 +6,8 @@ export const metadata = {
   description:
     'DLF Public School – 30 years of shaping minds, empowering futures. Ranked #1 in Ghaziabad. Admissions Open 2026-27.',
   icons: {
-    icon: '/images/dlf-crest.png',
-    apple: '/images/dlf-crest.png',
+    icon: '/media/images/dlf-crest.webp',
+    apple: '/media/images/dlf-crest.webp',
   },
 }
 

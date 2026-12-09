@@ -12,7 +12,7 @@ export const dlwsBoardResults2026 = [
     tag: 'CBSE GRADE X BOARD RESULT 2026',
     headline: 'Powered By Consistency. Defined By Excellence.',
     description: 'DLF World School, Greater Noida celebrates stellar academic triumph in the CBSE Secondary School Examinations with 100% pass result and multiple perfect centums in Artificial Intelligence.',
-    image: '/images/dlws/dlws-grade-x-result-2026.jpg',
+    image: '/media/images/dlws/dlws-grade-x-result-2026.webp',
     downloadName: 'DLWS-CBSE-Grade-X-Result-2026.jpg',
     topper: {
       name: 'Jayant Kumar Singh',
@@ -42,7 +42,7 @@ export const dlwsBoardResults2026 = [
     tag: 'CBSE GRADE XII BOARD RESULT 2026',
     headline: 'Powered By Consistency. Defined By Excellence.',
     description: 'DLF World School, Greater Noida marks exceptional distinction in the CBSE Senior School Certificate Examinations, inspiring future leaders through relentless commitment and academic mastery.',
-    image: '/images/dlws/dlws-grade-xii-result-2026.jpg',
+    image: '/media/images/dlws/dlws-grade-xii-result-2026.webp',
     downloadName: 'DLWS-CBSE-Grade-XII-Result-2026.jpg',
     topper: {
       name: 'Karishma Chaunan',

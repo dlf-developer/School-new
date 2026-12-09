@@ -21,9 +21,24 @@ export default function AdminLogin() {
     setIsSubmitting(true)
 
     // Simulate small network delay for premium feel
-    setTimeout(() => {
+    setTimeout(async () => {
       if (password === 'd') {
         sessionStorage.setItem('dlf_admin_auth', 'true')
+        try {
+          const authRes = await fetch('/api/media/auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password }),
+          })
+          if (authRes.ok) {
+            const authData = await authRes.json()
+            if (authData.token) {
+              sessionStorage.setItem('dlf_media_token', authData.token)
+            }
+          }
+        } catch {
+          // Non-blocking: MediaVault falls back to prompt if server auth is separate
+        }
         navigate('/admin')
       } else {
         setError('Incorrect password. Please verify credentials.')

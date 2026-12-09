@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Aperture, Play } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import SmartVideo from './SmartVideo'
 
 export default function VirtualTour() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false)
@@ -21,7 +22,7 @@ export default function VirtualTour() {
   const schoolName = currentSchool?.name || (isDLWS ? 'DLF World School' : 'DLF Public School')
   const videoId = isDLWS ? 'ZH1-SnSJRac' : 'Gj3QXoCh9y8'
   const videoTitle = isDLWS ? 'DLF World School — Campus Life' : 'DLF Public School — School Life'
-  const posterImg = isDLWS ? '/dlws.jpeg' : '/images/home-assembly.jpg'
+  const posterImg = isDLWS ? '/media/dlws.webp' : '/media/images/home-assembly.webp'
 
   return (
     <section id="virtual-tour" className="py-12 sm:py-16 bg-transparent relative overflow-hidden font-sans">
@@ -51,15 +52,13 @@ export default function VirtualTour() {
             <div className={`relative bg-black rounded-2xl overflow-hidden aspect-video shadow-2xl border-4 border-${theme.primary}/30`}>
               {isVideoPlaying ? (
                 isDLWS ? (
-                  <video
+                  <SmartVideo
+                    src="/media/videos/school-dlws/master.m3u8"
                     controls
                     autoPlay
                     playsInline
                     className="w-full h-full object-cover"
-                  >
-                    <source src="/School_dlws.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
+                  />
                 ) : (
                   <iframe 
                     className="w-full h-full" 

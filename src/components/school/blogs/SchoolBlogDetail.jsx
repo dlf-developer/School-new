@@ -240,7 +240,7 @@ export default function SchoolBlogDetail() {
         {/* Featured Hero Banner Image */}
         <div className="rounded-3xl overflow-hidden shadow-xl border border-gray-150 bg-gray-100 max-h-[500px] relative">
           <img
-            src={blog.image || (isDLWS ? '/dlws.jpeg' : '/DJI_0044.JPG')}
+            src={blog.image || (isDLWS ? '/media/dlws.webp' : '/media/DJI_0044.webp')}
             alt={blog.title}
             className="w-full h-full object-cover max-h-[500px]"
           />
@@ -408,7 +408,7 @@ export default function SchoolBlogDetail() {
                 >
                   <div className="aspect-[16/10] overflow-hidden bg-gray-100">
                     <img
-                      src={item.image || (isDLWS ? '/dlws.jpeg' : '/DJI_0044.JPG')}
+                      src={item.image || (isDLWS ? '/media/dlws.webp' : '/media/DJI_0044.webp')}
                       alt={item.title}
                       className="w-full h-full object-cover "
                       loading="lazy"

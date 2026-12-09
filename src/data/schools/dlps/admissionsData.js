@@ -8,7 +8,7 @@ export const dlpsAdmissionDocuments = [
     desc: 'Age eligibility matrix, learning continuum evaluation, CBSE transfer clauses for Classes X & XII, and fee payment guidelines.',
     type: 'Official PDF',
     size: '104 KB',
-    file: '/documents/admission-procedure-and-guidelines.pdf',
+    file: '/media/documents/admission-procedure-and-guidelines.pdf',
     downloadName: 'Admission_Procedure_and_Guidelines.pdf',
   },
   {
@@ -16,7 +16,7 @@ export const dlpsAdmissionDocuments = [
     desc: 'Step-by-step registration flow, document upload checklist, and interaction schedule generation.',
     type: 'Official PDF',
     size: '93 KB',
-    file: '/documents/registration-procedure-and-guidelines.pdf',
+    file: '/media/documents/registration-procedure-and-guidelines.pdf',
     downloadName: 'Registration_Procedure_and_Guidelines.pdf',
   },
   {
@@ -24,7 +24,7 @@ export const dlpsAdmissionDocuments = [
     desc: 'Official 3-month written notice rules, security deposit refund terms, and Transfer Certificate procedures.',
     type: 'Official PDF',
     size: '66 KB',
-    file: '/documents/student-withdrawal-and-tc-policy.pdf',
+    file: '/media/documents/student-withdrawal-and-tc-policy.pdf',
     downloadName: 'Student_Withdrawal_and_TC_Policy.pdf',
   },
 ]
@@ -83,5 +83,36 @@ export const dlpsConcessionsList = [
     title: '4. Staff Ward Concession',
     badge: 'Employee Support',
     eligibility: 'Children of all staff members, applicable till the time the parent is employed with any branch of Darbari Lal Foundation.',
+  },
+]
+
+export const dlpsAdmissionsIntro =
+  'Looking for admission in Ghaziabad schools? DLF Public School, Sahibabad, welcomes parents to enquire about admission eligibility, fees, required documents, and the application process. Contact our admissions team to learn more.'
+
+export const dlpsAdmissionsFaqs = [
+  {
+    question: 'What should parents consider before choosing a school for admission in Ghaziabad schools?',
+    answer:
+      'Parents should compare teaching methods, fees, facilities, safety, location, and extracurricular activities before making a decision.',
+  },
+  {
+    question: 'What documents are required for school admission?',
+    answer:
+      'Generally, parents need a birth certificate, photographs, previous report card, and transfer certificate, if applicable.',
+  },
+  {
+    question: 'When should I start looking for admission in Ghaziabad schools?',
+    answer:
+      'It is better to start early so you have enough time to compare schools, check availability, and complete the application process.',
+  },
+  {
+    question: 'How can I check the fee structure before applying?',
+    answer:
+      "You can contact the school's admission office to understand tuition fees, admission charges, transport fees, and other expenses.",
+  },
+  {
+    question: 'Can I visit DLF Public School before applying?',
+    answer:
+      'Yes, parents can contact the school to enquire about a campus visit and learn more about its facilities and learning environment.',
   },
 ]

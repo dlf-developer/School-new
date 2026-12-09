@@ -8,7 +8,7 @@ export const dlpsAdmissionDocuments = [
     desc: 'Age eligibility matrix, learning continuum evaluation, CBSE transfer clauses for Classes X & XII, and fee payment guidelines.',
     type: 'Official PDF',
     size: '104 KB',
-    file: '/documents/admission-procedure-and-guidelines.pdf',
+    file: '/media/documents/admission-procedure-and-guidelines.pdf',
     downloadName: 'Admission_Procedure_and_Guidelines.pdf',
   },
   {
@@ -16,7 +16,7 @@ export const dlpsAdmissionDocuments = [
     desc: 'Step-by-step registration flow, document upload checklist, and interaction schedule generation.',
     type: 'Official PDF',
     size: '93 KB',
-    file: '/documents/registration-procedure-and-guidelines.pdf',
+    file: '/media/documents/registration-procedure-and-guidelines.pdf',
     downloadName: 'Registration_Procedure_and_Guidelines.pdf',
   },
   {
@@ -24,7 +24,7 @@ export const dlpsAdmissionDocuments = [
     desc: 'Official 3-month written notice rules, security deposit refund terms, and Transfer Certificate procedures.',
     type: 'Official PDF',
     size: '66 KB',
-    file: '/documents/student-withdrawal-and-tc-policy.pdf',
+    file: '/media/documents/student-withdrawal-and-tc-policy.pdf',
     downloadName: 'Student_Withdrawal_and_TC_Policy.pdf',
   },
 ]

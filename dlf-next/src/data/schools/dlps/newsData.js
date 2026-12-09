@@ -23,7 +23,7 @@ export const newsArticles = [
     sourceBadge: 'Times School Survey',
     date: 'January 2026',
     category: 'rankings',
-    image: '/C Fore Ranking.jpg',
+    image: '/media/C Fore Ranking.webp',
     excerpt:
       'DLF Public School, Sahibabad has secured the top rank in Ghaziabad in the annual Times School Survey, evaluated across academic rigour, individual attention, co-curricular infrastructure, and futuristic pedagogy.',
     fullText: `In the comprehensive Times School Survey 2026, DLF Public School (DLPS), Sahibabad emerged as the undisputed Number 1 School in Ghaziabad. The institutional audit comprehensively assessed over 150 schools across Delhi-NCR based on rigorous benchmarks including CBSE academic outcomes, experiential learning practices, faculty qualifications, sports infrastructure, mental wellness systems, and global citizenship curricula.
@@ -39,7 +39,7 @@ Principal Seema Jerath remarked: "This recognition reflects our 30-year steadfas
     sourceBadge: 'National STEM Spotlight',
     date: 'November 2025',
     category: 'stem',
-    image: '/achievements/CSIR 2024 -1.jpeg',
+    image: '/media/achievements/CSIR 2024 -1.webp',
     excerpt:
       'Students of DLF Public School were conferred the prestigious CSIR Innovation Award for School Children for their automated sustainable tech project, presented by Union Ministers in New Delhi.',
     fullText: `The Council of Scientific and Industrial Research (CSIR), Ministry of Science and Technology, Government of India, presented its prestigious CSIR Innovation Award to students of DLF Public School. The students designed an automated water conservation and energy recapture mechanism tested under rigorous laboratory simulations.
@@ -55,7 +55,7 @@ The jury singled out DLF learners for their scientific temperament, design-think
     sourceBadge: 'National Education Survey',
     date: 'October 2025',
     category: 'rankings',
-    image: '/images/home-hero.jpg',
+    image: '/media/images/home-hero.webp',
     excerpt:
       'Recognized for pedagogical innovation, teacher development, and inclusive value systems, DLF Group of Schools earned high honors among India’s top progressive co-ed institutions.',
     fullText: `In the EducationWorld India School Rankings (EWISR) — the world’s most extensive survey of primary-secondary schools — DLF Public School maintained its standing within the coveted National Top 100 Co-Ed Day Schools of India.
@@ -71,7 +71,7 @@ Over 14 parameters of educational excellence were evaluated by a sample responde
     sourceBadge: 'Environmental Leadership',
     date: 'December 2025',
     category: 'sustainability',
-    image: '/Wipro Earthian Award for Sustainability.jpeg',
+    image: '/media/Wipro Earthian Award for Sustainability.webp',
     excerpt:
       'Honoring exceptional community-driven environmental stewardship, zero-waste campus management, and biodiversity preservation initiatives lead by DLF eco-warriors.',
     fullText: `DLF Public School has once again been crowned a national winner of the prestigious Wipro Earthian Sustainability Award. The school’s student-led Green Brigade implemented an exhaustive campus-wide waste segregation audit, solar thermal energy harvesting, rainwater recharge wells, and native biodiversity conservation zones.
@@ -87,7 +87,7 @@ The national citation lauded DLF for seamlessly infusing climate education and S
     sourceBadge: 'Inter-School Championship',
     date: 'September 2025',
     category: 'sports',
-    image: '/dlws.jpeg',
+    image: '/media/dlws.webp',
     excerpt:
       'DLF World School students clinched the Overall Champion Rolling Trophy at Kalamanjusha, securing Gold, Silver, and Bronze across 15 out of 17 artistic and literary categories.',
     fullText: `At the inter-school cultural and academic festival Kalamanjusha hosted by KC International School, DLF World School bagged the prestigious Overall Rolling Trophy. Over 36 students won top honors across debating, Sanskrit shloka recitation, digital art design, robotics, and classical dance competitions, highlighting the rich multi-disciplinary learning fabric of DLF schools.`,
@@ -101,7 +101,7 @@ The national citation lauded DLF for seamlessly infusing climate education and S
     sourceBadge: 'Sports Excellence',
     date: 'August 2025',
     category: 'sports',
-    image: '/achievements/gold-yogasana.jpg',
+    image: '/media/achievements/gold-yogasana.webp',
     excerpt:
       'DLF Public School athletes demonstrated supremacy at the CBSE North Zone and National Tournaments, clinching multiple gold medals and qualifying for Khelo India Games.',
     fullText: `Demonstrating sportsmanship of the highest calibre, DLF student-athletes dominated the CBSE North Zone-1 Championships in both Yogasana and Lawn Tennis. The school’s dedicated athletic infrastructure, professional turf fields, and national-level coaches have consistently nurtured state and national sports champions who maintain parallel academic distinction.`,

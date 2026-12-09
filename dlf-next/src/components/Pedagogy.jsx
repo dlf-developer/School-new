@@ -7,6 +7,7 @@ import {
   FileText, Play, X, ZoomIn, GraduationCap, ArrowRight, Briefcase 
 } from 'lucide-react'
 import ImageWithLoader from './ImageWithLoader'
+import SmartVideo from './SmartVideo'
 
 export default function Pedagogy({ isPreview = false }) {
   const { stageId } = useParams()
@@ -28,19 +29,19 @@ export default function Pedagogy({ isPreview = false }) {
           title: 'Play as the medium',
           desc: 'Learning is driven through free, guided, and structured play hunts, exploration corners, and experiential classroom games lays the foundation of joyful and active learning experiences.',
           caption: 'Specially curated exploration spaces that ignite curiosity, encourage inquiry, and inspire young minds to wonder and discover. (Discovery Den/ Thots lab)',
-          img: '/pedagogy/pictures/Discovery Den.jpg'
+          img: '/media/pedagogy/pictures/Discovery Den.webp'
         },
         {
           title: 'Storytelling Pedagogy',
           desc: 'Stories, rhymes, puppetry, picture talk, role play and conversations strengthen language, imagination, listening, and communication skills.',
           caption: 'Stories that inspire imagination, language, and expression.',
-          img: '/pedagogy/pictures/Show and Tell.jpg'
+          img: '/media/pedagogy/pictures/Show and Tell.webp'
         },
         {
           title: 'Toy-Based Pedagogy',
           desc: 'Children learn through hands-on exploration using puzzles, building blocks, pretend play kits.',
           caption: 'Hands-on toys that build thinking and problem-solving and enhances cognitive development.',
-          img: '/pedagogy/pictures/Play Based.jpg'
+          img: '/media/pedagogy/pictures/Play Based.webp'
         },
         {
           title: 'Art Integrated Learning',
@@ -85,12 +86,12 @@ export default function Pedagogy({ isPreview = false }) {
       },
       media: {
         images: [
-          '/pedagogy/early-years/7C1A0386.jpg',
-          '/pedagogy/early-years/7C1A0668.jpg',
-          '/pedagogy/early-years/7C1A1699.jpg',
-          '/pedagogy/early-years/7C1A1724.jpg',
-          '/pedagogy/early-years/7C1A1751.jpg',
-          '/pedagogy/early-years/7C1A1911.jpg'
+          '/media/pedagogy/early-years/7C1A0386.webp',
+          '/media/pedagogy/early-years/7C1A0668.webp',
+          '/media/pedagogy/early-years/7C1A1699.webp',
+          '/media/pedagogy/early-years/7C1A1724.webp',
+          '/media/pedagogy/early-years/7C1A1751.webp',
+          '/media/pedagogy/early-years/7C1A1911.webp'
         ],
         exemplars: [],
         videos: []
@@ -145,23 +146,23 @@ export default function Pedagogy({ isPreview = false }) {
       },
       media: {
         images: [
-          '/pedagogy/primary-years/7C1A0167.jpg',
-          '/pedagogy/primary-years/7C1A1179.jpg',
-          '/pedagogy/primary-years/7C1A1244.jpg',
-          '/pedagogy/primary-years/7C1A1337.jpg',
-          '/pedagogy/primary-years/7C1A1398.jpg',
-          '/pedagogy/primary-years/7C1A1819.jpg',
-          '/pedagogy/primary-years/7C1A2094.jpg',
-          '/pedagogy/primary-years/7C1A2166.jpg'
+          '/media/pedagogy/primary-years/7C1A0167.webp',
+          '/media/pedagogy/primary-years/7C1A1179.webp',
+          '/media/pedagogy/primary-years/7C1A1244.webp',
+          '/media/pedagogy/primary-years/7C1A1337.webp',
+          '/media/pedagogy/primary-years/7C1A1398.webp',
+          '/media/pedagogy/primary-years/7C1A1819.webp',
+          '/media/pedagogy/primary-years/7C1A2094.webp',
+          '/media/pedagogy/primary-years/7C1A2166.webp'
         ],
         exemplars: [],
         videos: [
           {
-            src: '/pedagogy/primary-years/Junior DIML.mp4',
+            src: '/media/videos/pedagogy-junior-diml/master.m3u8',
             title: 'Junior DIML'
           },
           {
-            src: '/pedagogy/primary-years/Sneh Bhoj.mp4',
+            src: '/media/videos/pedagogy-sneh-bhoj/master.m3u8',
             title: 'Sneh Bhoj'
           }
         ]
@@ -245,35 +246,35 @@ export default function Pedagogy({ isPreview = false }) {
       },
       media: {
         images: [
-          '/pedagogy/middle-years/7C1A1314.jpg',
-          '/pedagogy/middle-years/7C1A1730.jpg',
-          '/pedagogy/middle-years/7C1A1782.jpg',
-          '/pedagogy/middle-years/7C1A1808.jpg',
-          '/pedagogy/middle-years/7C1A2013.jpg',
-          '/pedagogy/middle-years/7C1A2131.jpg',
-          '/pedagogy/middle-years/DSC00584.jpg'
+          '/media/pedagogy/middle-years/7C1A1314.webp',
+          '/media/pedagogy/middle-years/7C1A1730.webp',
+          '/media/pedagogy/middle-years/7C1A1782.webp',
+          '/media/pedagogy/middle-years/7C1A1808.webp',
+          '/media/pedagogy/middle-years/7C1A2013.webp',
+          '/media/pedagogy/middle-years/7C1A2131.webp',
+          '/media/pedagogy/middle-years/DSC00584.webp'
         ],
         exemplars: [
           {
-            src: '/pedagogy/middle-years/Middle level Pedagogy.png',
+            src: '/media/pedagogy/middle-years/Middle level Pedagogy.webp',
             title: 'Middle Level Pedagogy Framework'
           },
           {
-            src: '/pedagogy/middle-years/Middle stage examplar 1.png',
+            src: '/media/pedagogy/middle-years/Middle stage examplar 1.webp',
             title: 'Middle Stage Exemplar'
           }
         ],
         videos: [
           {
-            src: '/pedagogy/middle-years/Class X Results.mp4',
+            src: '/media/videos/pedagogy-class-x-results/master.m3u8',
             title: 'Class X Results'
           },
           {
-            src: '/pedagogy/middle-years/Martyr’s Day.mp4',
+            src: '/media/videos/pedagogy-martyrs-day/master.m3u8',
             title: 'Martyr’s Day'
           },
           {
-            src: '/pedagogy/middle-years/Russian Delegation.mp4',
+            src: '/media/videos/pedagogy-russian-delegation/master.m3u8',
             title: 'Russian Delegation'
           }
         ]
@@ -360,27 +361,27 @@ export default function Pedagogy({ isPreview = false }) {
       },
       media: {
         images: [
-          '/pedagogy/senior-years/7C1A0335.jpg',
-          '/pedagogy/senior-years/7C1A1361.jpg',
-          '/pedagogy/senior-years/7C1A1481.jpg',
-          '/pedagogy/senior-years/7C1A1493.jpg',
-          '/pedagogy/senior-years/7C1A1791.jpg',
-          '/pedagogy/senior-years/7C1A2005.jpg',
-          '/pedagogy/senior-years/7C1A2025.jpg'
+          '/media/pedagogy/senior-years/7C1A0335.webp',
+          '/media/pedagogy/senior-years/7C1A1361.webp',
+          '/media/pedagogy/senior-years/7C1A1481.webp',
+          '/media/pedagogy/senior-years/7C1A1493.webp',
+          '/media/pedagogy/senior-years/7C1A1791.webp',
+          '/media/pedagogy/senior-years/7C1A2005.webp',
+          '/media/pedagogy/senior-years/7C1A2025.webp'
         ],
         exemplars: [
           {
-            src: '/pedagogy/senior-years/Secondary stage.png',
+            src: '/media/pedagogy/senior-years/Secondary stage.webp',
             title: 'Secondary Stage Pedagogy Framework'
           }
         ],
         videos: [
           {
-            src: '/pedagogy/senior-years/Senior DIML.mp4',
+            src: '/media/videos/pedagogy-senior-diml/master.m3u8',
             title: 'Senior DIML'
           },
           {
-            src: '/pedagogy/senior-years/Voices of Achievement.mp4',
+            src: '/media/videos/pedagogy-voices-of-achievement/master.m3u8',
             title: 'Voices of Achievement'
           }
         ]
@@ -540,11 +541,20 @@ export default function Pedagogy({ isPreview = false }) {
                   className="relative rounded-2xl overflow-hidden cursor-pointer group/hero bg-black border-2 border-brand-gold/30 shadow-2xl shrink-0"
                   style={{ width: '200px', aspectRatio: '9/16' }}
                 >
-                  <video
-                    src={activeStage.media.videos[0].src}
-                    preload="metadata"
-                    className="w-full h-full object-cover pointer-events-none transition-transform duration-700 "
-                  />
+                  {activeStage.media.videos[0].src.endsWith('/master.m3u8') ? (
+                    <img
+                      src={activeStage.media.videos[0].src.replace(/\/master\.m3u8$/, '/poster.webp')}
+                      alt={activeStage.media.videos[0].title}
+                      loading="lazy"
+                      className="w-full h-full object-cover pointer-events-none transition-transform duration-700"
+                    />
+                  ) : (
+                    <SmartVideo
+                      src={activeStage.media.videos[0].src}
+                      preload="metadata"
+                      className="w-full h-full object-cover pointer-events-none transition-transform duration-700"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center transition-all duration-300 group-hover/hero:bg-black/55">
                     <div className="w-14 h-14 rounded-full bg-white/90 text-brand-greenDeep flex items-center justify-center shadow-xl transform transition-transform duration-300 group-hover/hero:scale-110">
                       <Play className="w-6 h-6 fill-current translate-x-0.5" />
@@ -643,11 +653,20 @@ export default function Pedagogy({ isPreview = false }) {
                       className="relative rounded-2xl overflow-hidden cursor-pointer group/vid bg-black border border-brand-masterDeep/10 shrink-0 shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.02]"
                       style={{ width: '140px', aspectRatio: '9/16' }}
                     >
-                      <video
-                        src={video.src}
-                        preload="metadata"
-                        className="w-full h-full object-cover pointer-events-none"
-                      />
+                      {video.src.endsWith('/master.m3u8') ? (
+                        <img
+                          src={video.src.replace(/\/master\.m3u8$/, '/poster.webp')}
+                          alt={video.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover pointer-events-none"
+                        />
+                      ) : (
+                        <SmartVideo
+                          src={video.src}
+                          preload="metadata"
+                          className="w-full h-full object-cover pointer-events-none"
+                        />
+                      )}
                       <div className="absolute inset-0 bg-black/40 flex flex-col justify-end p-3 transition-all duration-300 group-hover/vid:bg-black/55">
                         <div className="space-y-2">
                           <div className="w-9 h-9 rounded-full bg-white/90 text-brand-greenDeep flex items-center justify-center shadow-md mx-auto transform transition-transform duration-300 group-hover/vid:scale-110">
@@ -740,9 +759,9 @@ export default function Pedagogy({ isPreview = false }) {
                 className="max-h-[75vh] max-w-full object-contain rounded-lg shadow-2xl border border-white/10 animate-scaleIn"
               />
             ) : (
-              <video 
-                src={lightboxMedia.src} 
-                controls 
+              <SmartVideo
+                src={lightboxMedia.src}
+                controls
                 autoPlay
                 playsInline
                 className="max-h-[80vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl border border-white/10 animate-scaleIn"

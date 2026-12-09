@@ -11,7 +11,7 @@ export default function MasterPedagogy() {
       title: 'Early Years',
       label: 'Foundational Stage',
       Icon: Sun,
-      image: '/pedagogy/early-years/7C1A1724.jpg',
+      image: '/media/pedagogy/early-years/7C1A1724.webp',
       imageCaption: 'Discovery Den, Toy-Based & Experiential Play',
       summary: 'Aligned with NEP 2020 & NCF-FS, our Foundation Stage pedagogy is child-centric, play-based, inclusive, and experiential. Learning is designed around exploration, imagination, and joyful discovery, nurturing language, socio-emotional wellbeing, and foundational literacy in a safe, caring space.',
       pillars: [
@@ -34,7 +34,7 @@ export default function MasterPedagogy() {
       title: 'Primary Years',
       label: 'Primary Stage',
       Icon: Puzzle,
-      image: '/pedagogy/primary-years/7C1A1819.jpg',
+      image: '/media/pedagogy/primary-years/7C1A1819.webp',
       imageCaption: 'THOTS Lab & Higher-Order Thinking Inquiry',
       summary: 'The Primary Years mark the transition from guided exploration to structured inquiry and independent thinking. Through collaborative projects, higher-order thinking (THOTS) labs, and hands-on discovery, learners build deep conceptual clarity, creativity, and problem-solving skills.',
       pillars: [
@@ -57,7 +57,7 @@ export default function MasterPedagogy() {
       title: 'Middle Years',
       label: 'Middle Stage',
       Icon: Cpu,
-      image: '/pedagogy/middle-years/7C1A1782.jpg',
+      image: '/media/pedagogy/middle-years/7C1A1782.webp',
       imageCaption: 'Problem-Based Projects & Science Laboratories',
       summary: 'Middle Years foster rigorous intellectual exploration, scientific inquiry, robotics, and social innovation. Students tackle real-world sustainability challenges, flipped classrooms, and design-thinking problem solving, connecting academic learning with meaningful societal impact.',
       pillars: [
@@ -80,7 +80,7 @@ export default function MasterPedagogy() {
       title: 'Senior Years',
       label: 'Secondary Stage',
       Icon: Award,
-      image: '/pedagogy/senior-years/7C1A2005.jpg',
+      image: '/media/pedagogy/senior-years/7C1A2005.webp',
       imageCaption: 'Multidisciplinary Research & Scholastic Leadership',
       summary: 'The Secondary Stage delivers multidisciplinary academic rigor and future readiness. Students explore flexible combinations integrating Artificial Intelligence, Design Thinking, and Entrepreneurship, developing the leadership, critical thinking, and ethics needed for global excellence.',
       pillars: [

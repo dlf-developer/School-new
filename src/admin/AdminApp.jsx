@@ -17,7 +17,8 @@ import {
   ChevronRight,
   Newspaper,
   Image as ImageIcon,
-  Video
+  Video,
+  UploadCloud
 } from 'lucide-react'
 
 // Import all editors
@@ -34,6 +35,7 @@ import ParentPartnersEditor from './sections/ParentPartnersEditor'
 import AwardsEditor from './sections/AwardsEditor'
 import NewsEditor from './sections/NewsEditor'
 import MediaLibraryEditor from './sections/MediaLibraryEditor'
+import MediaVault from './sections/MediaVault'
 
 export default function AdminApp() {
   const navigate = useNavigate()
@@ -64,6 +66,7 @@ export default function AdminApp() {
     { id: 'ticker', label: 'Marquee Ticker', icon: Megaphone, component: TickerEditor, category: 'Shared Sections' },
     { id: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote, component: TestimonialsEditor, category: 'Shared Sections' },
     { id: 'videoTestimonials', label: 'Video Testimonials', icon: Video, component: VideoTestimonialsEditor, category: 'Shared Sections' },
+    { id: 'mediaVault', label: 'Media Vault (Server)', icon: UploadCloud, component: MediaVault, category: 'Assets' },
     { id: 'mediaLibrary', label: 'Media Library', icon: ImageIcon, component: MediaLibraryEditor, category: 'Assets' }
   ]
 

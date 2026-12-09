@@ -252,7 +252,7 @@ export default function WhatSetsUsApart({
               <div className="lg:col-span-5">
                 <div className="rounded-2xl overflow-hidden aspect-[16/10] border border-brand-masterDeep/5 bg-brand-bg relative shadow-sm group">
                   <img
-                    src="/WMARS.jpeg"
+                    src="/media/WMARS.webp"
                     alt="WMARS Sustainability Award"
                     className="w-full h-full object-cover "
                     loading="lazy"
@@ -430,7 +430,7 @@ export default function WhatSetsUsApart({
                   {/* Main Featured Image */}
                   <div className="group overflow-hidden rounded-3xl border border-brand-masterDeep/5 bg-brand-bg relative aspect-video shadow-sm">
                     <img
-                      src="/images/what-sets-us-apart/gt-bharat-internship.jpg"
+                      src="/media/images/what-sets-us-apart/gt-bharat-internship.webp"
                       alt="GT Bharat Boardroom"
                       className="w-full h-full object-cover "
                       loading="lazy"
@@ -452,7 +452,7 @@ export default function WhatSetsUsApart({
                   <div className="grid grid-cols-2 gap-4">
                     <div className="group overflow-hidden rounded-2xl border border-brand-masterDeep/5 bg-brand-bg relative aspect-square shadow-sm">
                       <img
-                        src="/images/what-sets-us-apart/student-portrait.jpg"
+                        src="/media/images/what-sets-us-apart/student-portrait.webp"
                         alt="Fortis Psychology Internship"
                         className="w-full h-full object-cover "
                         loading="lazy"
@@ -470,7 +470,7 @@ export default function WhatSetsUsApart({
 
                     <div className="group overflow-hidden rounded-2xl border border-brand-masterDeep/5 bg-brand-bg relative aspect-square shadow-sm">
                       <img
-                        src="/images/what-sets-us-apart/iit-delhi-visit.jpg"
+                        src="/media/images/what-sets-us-apart/iit-delhi-visit.webp"
                         alt="IIT Delhi visit"
                         className="w-full h-full object-cover "
                         loading="lazy"
@@ -489,7 +489,7 @@ export default function WhatSetsUsApart({
 
                     <div className="group overflow-hidden rounded-2xl border border-brand-masterDeep/5 bg-brand-bg relative aspect-square shadow-sm">
                       <img
-                        src="/images/what-sets-us-apart/kruu-summit-certificate.jpg"
+                        src="/media/images/what-sets-us-apart/kruu-summit-certificate.webp"
                         alt="KRUU Summit"
                         className="w-full h-full object-cover "
                         loading="lazy"
@@ -508,7 +508,7 @@ export default function WhatSetsUsApart({
 
                     <div className="group overflow-hidden rounded-2xl border border-brand-masterDeep/5 bg-brand-bg relative aspect-square shadow-sm">
                       <img
-                        src="/images/what-sets-us-apart/consumer-india-internship.jpg"
+                        src="/media/images/what-sets-us-apart/consumer-india-internship.webp"
                         alt="Consumer India"
                         className="w-full h-full object-cover "
                         loading="lazy"
@@ -558,7 +558,7 @@ export default function WhatSetsUsApart({
                 <div className="lg:col-span-5 space-y-4 order-last lg:order-first">
                   <div className="group overflow-hidden rounded-3xl border border-brand-masterDeep/5 bg-brand-bg relative aspect-[4/3] shadow-sm">
                     <img
-                      src="/images/what-sets-us-apart/global-exchange-group.jpg"
+                      src="/media/images/what-sets-us-apart/global-exchange-group.webp"
                       alt="Global Exchange Gathering"
                       className="w-full h-full object-cover "
                       loading="lazy"
@@ -638,7 +638,7 @@ export default function WhatSetsUsApart({
                       <div className="flex gap-2.5">
                         <div className="w-14 h-14 rounded-xl overflow-hidden border border-brand-masterDeep/5 shrink-0 bg-white">
                           <img
-                            src="/images/what-sets-us-apart/brazil-afs-flag.png"
+                            src="/media/images/what-sets-us-apart/brazil-afs-flag.webp"
                             alt="Anwesha Sharma flag"
                             className="w-full h-full object-cover"
                             loading="lazy"
@@ -655,7 +655,7 @@ export default function WhatSetsUsApart({
                       </div>
                       <div className="aspect-[1.8/1] overflow-hidden rounded-xl border border-brand-masterDeep/5 relative group shadow-sm">
                         <img
-                          src="/images/what-sets-us-apart/brazil-presentation.png"
+                          src="/media/images/what-sets-us-apart/brazil-presentation.webp"
                           alt="Anwesha Presentation"
                           className="w-full h-full object-cover "
                           loading="lazy"
@@ -673,7 +673,7 @@ export default function WhatSetsUsApart({
                       <div className="flex gap-2.5">
                         <div className="w-14 h-14 rounded-xl overflow-hidden border border-brand-masterDeep/5 shrink-0 bg-white">
                           <img
-                            src="/images/what-sets-us-apart/kritika-germany-portrait.jpg"
+                            src="/media/images/what-sets-us-apart/kritika-germany-portrait.webp"
                             alt="Kritika Shukla"
                             className="w-full h-full object-cover object-top"
                             loading="lazy"
@@ -690,7 +690,7 @@ export default function WhatSetsUsApart({
                       </div>
                       <div className="aspect-[1.8/1] overflow-hidden rounded-xl border border-brand-masterDeep/5 relative group shadow-sm">
                         <img
-                          src="/images/what-sets-us-apart/germany-group.jpg"
+                          src="/media/images/what-sets-us-apart/germany-group.webp"
                           alt="Germany Group"
                           className="w-full h-full object-cover "
                           loading="lazy"
@@ -887,7 +887,7 @@ export default function WhatSetsUsApart({
                     <div className="group rounded-3xl border border-brand-masterDeep/5 bg-brand-bg/30 overflow-hidden shadow-sm hover:shadow-md relative transition-all duration-300">
                       <div className="h-44 sm:h-52 w-full overflow-hidden bg-brand-bg flex items-center justify-center">
                         <img
-                          src="/WMARS.jpeg"
+                          src="/media/WMARS.webp"
                           alt="WMARS Award Certificate"
                           className="w-full h-full object-cover "
                           loading="lazy"
@@ -910,7 +910,7 @@ export default function WhatSetsUsApart({
                     <div className="group rounded-3xl border border-brand-masterDeep/5 bg-brand-bg/30 overflow-hidden shadow-sm hover:shadow-md relative transition-all duration-300">
                       <div className="h-44 sm:h-52 w-full overflow-hidden bg-brand-bg flex items-center justify-center">
                         <img
-                          src="/Sustainability Superstar Award.jpg"
+                          src="/media/Sustainability Superstar Award.webp"
                           alt="Sustainability Superstar Award Certificate"
                           className="w-full h-full object-cover "
                           loading="lazy"
@@ -962,7 +962,7 @@ export default function WhatSetsUsApart({
                   {/* Money Plant Photo */}
                   <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-brand-gold/20 bg-white shadow-sm aspect-[4/3] group relative">
                     <img
-                      src="/money-plant-stall.jpg"
+                      src="/media/money-plant-stall.webp"
                       alt=""
                       className="w-full h-full object-cover "
                       loading="lazy"
@@ -1053,7 +1053,7 @@ export default function WhatSetsUsApart({
                   <div className="lg:col-span-5">
                     <div className="rounded-2xl overflow-hidden border border-brand-masterDeep/5 bg-brand-bg shadow-sm aspect-[4/3] group relative">
                       <img
-                        src="/social-responsibility.jpg"
+                        src="/media/social-responsibility.webp"
                         alt=""
                         className="w-full h-full object-cover "
                         loading="lazy"

@@ -62,7 +62,17 @@ export function detectVideoType(url = '') {
   const lower = url.toLowerCase()
   if (lower.includes('youtube.com') || lower.includes('youtu.be')) return 'youtube'
   if (lower.includes('instagram.com')) return 'instagram'
-  if (lower.endsWith('.mp4') || lower.endsWith('.webm') || lower.endsWith('.mov') || lower.startsWith('data:video') || lower.startsWith('blob:')) return 'upload'
+  if (
+    lower.includes('.m3u8') ||
+    lower.includes('/media/') ||
+    lower.endsWith('.mp4') ||
+    lower.endsWith('.webm') ||
+    lower.endsWith('.mov') ||
+    lower.startsWith('data:video') ||
+    lower.startsWith('blob:')
+  ) {
+    return 'upload'
+  }
   return 'youtube'
 }
 

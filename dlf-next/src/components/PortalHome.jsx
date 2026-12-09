@@ -36,7 +36,7 @@ export default function PortalHome() {
           >
             <div className="h-52 sm:h-60 w-full overflow-hidden relative bg-brand-greenDeep">
               <img 
-                src="/DJI_0044.JPG" 
+                src="/media/DJI_0044.webp" 
                 alt="DLF Public School Sahibabad Campus" 
                 className="w-full h-full object-cover "
               />
@@ -76,7 +76,7 @@ export default function PortalHome() {
           >
             <div className="h-52 sm:h-60 w-full overflow-hidden relative bg-brand-purpleDeep">
               <img 
-                src="/dlws.jpeg" 
+                src="/media/dlws.webp" 
                 alt="DLF World School Greater Noida Campus" 
                 className="w-full h-full object-cover "
               />

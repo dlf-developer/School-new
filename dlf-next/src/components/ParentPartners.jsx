@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import ImageWithLoader from "./ImageWithLoader";
+import SmartVideo from "./SmartVideo";
 import { useSiteData } from "../hooks/useSiteData";
 
 const ICON_MAP = {
@@ -103,11 +104,20 @@ export default function ParentPartners() {
                   onClick={() => setLightboxVideo(playlist[currentVideoIdx])}
                   className="relative rounded-2xl overflow-hidden bg-brand-charcoal group w-[200px] max-w-full aspect-[9/16] shadow-xl cursor-pointer shrink-0 border-2 border-brand-gold/30"
                 >
-                  <video
-                    src={playlist[currentVideoIdx].filename}
-                    preload="metadata"
-                    className="w-full h-full object-cover pointer-events-none "
-                  />
+                  {playlist[currentVideoIdx].filename?.endsWith('/master.m3u8') ? (
+                    <img
+                      src={playlist[currentVideoIdx].filename.replace(/\/master\.m3u8$/, '/poster.webp')}
+                      alt={playlist[currentVideoIdx].title}
+                      loading="lazy"
+                      className="w-full h-full object-cover pointer-events-none"
+                    />
+                  ) : (
+                    <SmartVideo
+                      src={playlist[currentVideoIdx].filename}
+                      preload="metadata"
+                      className="w-full h-full object-cover pointer-events-none"
+                    />
+                  )}
 
                   <div className="absolute inset-0 bg-brand-charcoal/40 flex items-center justify-center transition-all duration-300 group-hover:bg-brand-charcoal/50">
                     <div className="w-14 h-14 rounded-full bg-white/90 backdrop-blur-sm text-brand-greenDeep flex items-center justify-center shadow-lg transform transition-transform duration-300 group-hover:scale-110">
@@ -282,9 +292,9 @@ export default function ParentPartners() {
             className="relative max-w-5xl max-h-[85vh] flex flex-col items-center justify-center space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <video 
-              src={lightboxVideo.filename} 
-              controls 
+            <SmartVideo
+              src={lightboxVideo.filename}
+              controls
               autoPlay
               playsInline
               className="max-h-[80vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl border border-white/10 animate-scaleIn"

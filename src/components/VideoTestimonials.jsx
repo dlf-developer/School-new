@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { Play, Quote, Star, X, Video as VideoIcon } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import SmartVideo from './SmartVideo'
 import {
   parseYouTubeId,
   getYouTubeThumbnail,
@@ -288,15 +289,14 @@ export default function VideoTestimonials({ theme: propTheme, schoolName: propSc
 
                 if (activeVideo.videoUrl) {
                   return (
-                    <video
+                    <SmartVideo
                       controls
                       autoPlay
                       playsInline
                       className="w-full h-full object-cover sm:object-contain"
                       src={activeVideo.videoUrl}
-                    >
-                      Your browser does not support the video tag.
-                    </video>
+                      poster={activeVideo.thumbnail || undefined}
+                    />
                   )
                 }
 

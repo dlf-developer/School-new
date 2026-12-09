@@ -1,6 +1,7 @@
 import React from 'react'
 import { useParams } from 'react-router-dom'
 import { useSiteData } from '../hooks/useSiteData'
+import SmartVideo from './SmartVideo'
 
 export default function SchoolVirtualTour() {
   const { schoolId } = useParams()
@@ -19,15 +20,13 @@ export default function SchoolVirtualTour() {
         <div className="bg-brand-charcoal p-2 sm:p-4 rounded-3xl shadow-2xl border-2 border-brand-gold/40 relative overflow-hidden">
           <div className="relative aspect-video rounded-2xl overflow-hidden bg-black shadow-inner">
             {isDLWS ? (
-              <video
+              <SmartVideo
+                src="/media/videos/school-dlws/master.m3u8"
                 controls
                 autoPlay
                 playsInline
                 className="w-full h-full object-contain"
-              >
-                <source src="/School_dlws.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+              />
             ) : (
               <iframe 
                 className="w-full h-full"

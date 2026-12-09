@@ -181,7 +181,7 @@ export default function VideoTestimonialsEditor() {
             title: "New Video Testimonial",
             speaker: "Parent / Student Name",
             quote: "A transformative school experience that nurtured my child's curious mind.",
-            thumbnail: "/images/home-hero.jpg",
+            thumbnail: "/media/images/home-hero.webp",
             duration: "02:00",
             videoType: "youtube",
             videoUrl: "https://www.youtube.com/watch?v=L_LUpnjgPso",

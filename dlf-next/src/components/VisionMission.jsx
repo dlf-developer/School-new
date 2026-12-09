@@ -55,7 +55,7 @@ export default function VisionMission() {
           <div className="bg-white rounded-3xl border border-brand-masterDeep/5 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col md:flex-row overflow-hidden group">
             <div className="w-full md:w-1/2 aspect-[16/10] md:aspect-auto bg-brand-bg relative overflow-hidden md:order-1">
               <ImageWithLoader 
-                src="/7C1A1603.jpg" 
+                src="/media/7C1A1603.webp" 
                 alt="Our Vision Illustration" 
                 className="absolute inset-0"
                 imgClassName="w-full h-full object-cover " 
@@ -86,7 +86,7 @@ export default function VisionMission() {
           <div className="bg-white rounded-3xl border border-brand-masterDeep/5 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col md:flex-row overflow-hidden group">
             <div className="w-full md:w-1/2 aspect-[16/10] md:aspect-auto bg-brand-bg relative overflow-hidden md:order-2">
               <ImageWithLoader 
-                src="/7C1A1764.jpg" 
+                src="/media/7C1A1764.webp" 
                 alt="Our Mission Illustration" 
                 className="absolute inset-0"
                 imgClassName="w-full h-full object-cover " 

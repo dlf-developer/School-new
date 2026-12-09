@@ -134,7 +134,7 @@ export default function ParentPartnersEditor() {
           onUpdate={handleUpdateInitiatives}
           title="Parent-School Initiatives"
           itemName="Initiative"
-          newItemTemplate={{ title: 'New Initiative', icon: 'Calendar', desc: 'Initiative details description...', img: '/7C1A1951-Enhanced-NR.jpg', caption: 'Image caption info...' }}
+          newItemTemplate={{ title: 'New Initiative', icon: 'Calendar', desc: 'Initiative details description...', img: '/media/7C1A1951-Enhanced-NR.webp', caption: 'Image caption info...' }}
           renderItemForm={(item, index, updateField) => (
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

@@ -4,6 +4,8 @@ import { Quote, ArrowRight, Award, ShieldCheck, Heart } from 'lucide-react'
 import gsap from 'gsap'
 import { useSiteData } from '../hooks/useSiteData'
 import ImageWithLoader from './ImageWithLoader'
+import { dlpsHomeIntroParagraph } from '../data/schools/dlps/homeSeoContent'
+import { dlwsHomeIntroParagraph } from '../data/schools/dlws/homeSeoContent'
 
 export default function Vision() {
   const { schoolId } = useParams()
@@ -20,7 +22,7 @@ export default function Vision() {
 
   const isDLWS = activeBranch === 'dlf-greater-noida'
   const schoolName = currentSchool?.name || 'DLF Public School'
-  const leadershipImg = isDLWS ? '/dlws.jpeg' : '/images/home-welcome.jpg'
+  const leadershipImg = isDLWS ? '/media/dlws.webp' : '/media/images/home-welcome.webp'
 
   const visionImageRef = useRef(null)
   const visionContentRef = useRef(null)
@@ -97,9 +99,9 @@ export default function Vision() {
             <div className={`w-12 h-[2.5px] bg-${theme.accent} mt-3`}></div>
           </div>
 
-          {/* Concise Leadership Summary */}
+          {/* Concise SEO/AEO Leadership & School Intro Summary */}
           <p className="font-inter text-brand-muted text-xs sm:text-sm leading-relaxed font-medium">
-            At {schoolName}, education is a transformative journey guided by three decades of educational vision. Under the stewardship of distinguished educationists and researchers, we foster an environment where intellectual rigour and compassionate character develop hand-in-hand.
+            {isDLWS ? dlwsHomeIntroParagraph : dlpsHomeIntroParagraph}
           </p>
 
           {/* Key Summary Highlights */}

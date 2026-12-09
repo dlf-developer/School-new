@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowRight, Play, Pause, Volume2, VolumeX } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import SmartVideo from './SmartVideo'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -21,7 +22,7 @@ export default function Hero() {
   }
 
   const heroData = currentSchool ? currentSchool.hero : {
-    image: '/images/home-hero.jpg',
+    image: '/media/images/home-hero.webp',
     legacy: '30+ Years of Educational Legacy',
     titleLine1: 'DLF Group',
     italicWord1: 'of Schools',
@@ -108,32 +109,27 @@ export default function Hero() {
       {/* Background Video (Master Video, DLWS Video, or DLPS YouTube loop) */}
       <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
         {!schoolId ? (
-          <video
+          <SmartVideo
             ref={videoRef}
+            src="/media/videos/master-hero/master.m3u8"
             autoPlay
             loop
             muted={isMuted}
             playsInline
             preload="auto"
             className="w-full h-full object-cover transition-opacity duration-1000"
-          >
-            <source src="/1786617107481119.mov" type="video/mp4" />
-            <source src="/1786617107481119.mov" type="video/quicktime" />
-            Your browser does not support the video tag.
-          </video>
+          />
         ) : schoolId === 'dlf-greater-noida' ? (
-          <video
+          <SmartVideo
             ref={videoRef}
+            src="/media/videos/school-dlws/master.m3u8"
             autoPlay
             loop
             muted={isMuted}
             playsInline
             preload="auto"
             className="w-full h-full object-cover transition-opacity duration-1000"
-          >
-            <source src="/School_dlws.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          />
         ) : (
           <iframe 
             className="w-[300%] h-[300%] -translate-x-[33%] -translate-y-[33%] object-cover opacity-85 scale-125 transition-opacity duration-1000 pointer-events-none" 
@@ -181,7 +177,7 @@ export default function Hero() {
             <div ref={statsRef} className="flex items-center gap-3.5 sm:gap-4">
               <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-lg overflow-hidden border border-white/20 shrink-0">
                 <img 
-                  src="/images/dlf-crest.png" 
+                  src="/media/images/dlf-crest.webp" 
                   alt={`${currentSchool?.name} Crest`} 
                   className="w-full h-full object-contain p-1"
                 />
@@ -189,7 +185,7 @@ export default function Hero() {
               <div className="text-left space-y-1">
                 <div className="h-6 sm:h-7.5 flex items-center">
                   <img
-                    src={schoolId === 'dlf-greater-noida' ? '/dlws-logo.png' : '/images/dlps-logo.png'}
+                    src={schoolId === 'dlf-greater-noida' ? '/media/dlws-logo.webp' : '/media/images/dlps-logo.webp'}
                     alt={currentSchool?.name || 'DLF School'}
                     className="h-full w-auto object-contain max-h-6 sm:max-h-7.5 brightness-0 invert drop-shadow-md"
                   />

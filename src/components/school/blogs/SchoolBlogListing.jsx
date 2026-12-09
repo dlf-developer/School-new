@@ -216,7 +216,7 @@ export default function SchoolBlogListing() {
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-7 h-64 sm:h-80 lg:h-auto overflow-hidden relative bg-gray-100">
                   <img
-                    src={spotlightBlog.image || (isDLWS ? '/dlws.jpeg' : '/DJI_0044.JPG')}
+                    src={spotlightBlog.image || (isDLWS ? '/media/dlws.webp' : '/media/DJI_0044.webp')}
                     alt={spotlightBlog.title}
                     className="w-full h-full object-cover "
                   />
@@ -295,7 +295,7 @@ export default function SchoolBlogListing() {
                   {/* Article Thumbnail */}
                   <div className="aspect-[16/10] overflow-hidden relative bg-gray-100">
                     <img
-                      src={blog.image || (isDLWS ? '/dlws.jpeg' : '/DJI_0044.JPG')}
+                      src={blog.image || (isDLWS ? '/media/dlws.webp' : '/media/DJI_0044.webp')}
                       alt={blog.title}
                       className="w-full h-full object-cover "
                       loading="lazy"

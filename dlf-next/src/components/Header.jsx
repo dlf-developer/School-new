@@ -222,7 +222,7 @@ export default function Header() {
             >
               <div className="h-28 w-full overflow-hidden relative bg-brand-greenDeep">
                 <img
-                  src="/DJI_0044.JPG"
+                  src="/media/DJI_0044.webp"
                   alt="DLF Public School Sahibabad Campus"
                   className="w-full h-full object-cover "
                 />
@@ -250,7 +250,7 @@ export default function Header() {
             >
               <div className="h-28 w-full overflow-hidden relative bg-brand-purpleDeep">
                 <img
-                  src="/dlws.jpeg"
+                  src="/media/dlws.webp"
                   alt="DLF World School Greater Noida Campus"
                   className="w-full h-full object-cover "
                 />
@@ -308,7 +308,7 @@ export default function Header() {
                 >
                   <div className="h-20 w-full overflow-hidden relative bg-brand-greenDeep">
                     <img
-                      src="/DJI_0044.JPG"
+                      src="/media/DJI_0044.webp"
                       alt="DLF Public School Sahibabad Campus"
                       className="w-full h-full object-cover "
                     />
@@ -360,7 +360,7 @@ export default function Header() {
                 >
                   <div className="h-20 w-full overflow-hidden relative bg-brand-purpleDeep">
                     <img
-                      src="/dlws.jpeg"
+                      src="/media/dlws.webp"
                       alt="DLF World School Greater Noida Campus"
                       className="w-full h-full object-cover "
                     />
@@ -659,7 +659,7 @@ export default function Header() {
                   {/* DLF Crest logo */}
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-xl flex items-center justify-center shadow-md overflow-hidden shrink-0 border border-gray-100 p-0.5">
                     <img
-                      src="/images/dlf-crest.png"
+                      src="/media/images/dlf-crest.webp"
                       alt="DLF Crest"
                       className="w-full h-full object-contain p-0.5"
                     />
@@ -667,7 +667,7 @@ export default function Header() {
                   {/* Master Logo Text */}
                   <div className="h-6.5 sm:h-8 flex items-center justify-center">
                     <img
-                      src="/name_in _the_picture.png"
+                      src="/media/name_in _the_picture.webp"
                       alt="Darbari Lal Foundation"
                       className="h-full w-auto object-contain max-h-6.5 sm:max-h-8 rounded-lg"
                     />
@@ -677,7 +677,7 @@ export default function Header() {
                 <>
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-xl flex items-center justify-center shadow-md overflow-hidden shrink-0 border border-gray-100">
                     <img
-                      src="/images/dlf-crest.png"
+                      src="/media/images/dlf-crest.webp"
                       alt="DLF Crest"
                       className="w-full h-full object-contain p-0.5"
                     />
@@ -685,7 +685,7 @@ export default function Header() {
                   {schoolId === "dlf-sahibabad" ? (
                     <div className="h-6 sm:h-[29px] flex items-center justify-center">
                       <img
-                        src="/images/dlps-logo.png"
+                        src="/media/images/dlps-logo.webp"
                         alt="DLF Public School"
                         className="h-full w-auto object-contain max-h-6 sm:max-h-[29px]"
                       />
@@ -693,7 +693,7 @@ export default function Header() {
                   ) : schoolId === "dlf-greater-noida" ? (
                     <div className="h-6.5 sm:h-8 flex items-center justify-center">
                       <img
-                        src="/dlws-logo.png"
+                        src="/media/dlws-logo.webp"
                         alt="DLF World School"
                         className="h-full w-auto object-contain max-h-6.5 sm:max-h-8"
                       />
@@ -737,7 +737,7 @@ export default function Header() {
                     }`}
                   >
                     <img
-                      src="/images/dlf-crest.png"
+                      src="/media/images/dlf-crest.webp"
                       alt={schoolId === "dlf-sahibabad" ? "DLPS" : "DLWS"}
                       className="w-full h-full object-contain"
                     />
@@ -793,7 +793,7 @@ export default function Header() {
                         >
                           <div className="h-20 w-full overflow-hidden relative bg-brand-greenDeep">
                             <img
-                              src="/images/home-hero.jpg"
+                              src="/media/images/home-hero.webp"
                               alt="DLF Public School Sahibabad Campus"
                               className="w-full h-full object-cover "
                             />
@@ -827,7 +827,7 @@ export default function Header() {
                         >
                           <div className="h-20 w-full overflow-hidden relative bg-brand-purpleDeep">
                             <img
-                              src="/dlws.jpeg"
+                              src="/media/dlws.webp"
                               alt="DLF World School Greater Noida Campus"
                               className="w-full h-full object-cover "
                             />
@@ -1419,7 +1419,7 @@ export default function Header() {
               {schoolId === "dlf-sahibabad" ? (
                 <div className="h-7 flex items-center">
                   <img
-                    src="/images/dlps-logo.png"
+                    src="/media/images/dlps-logo.webp"
                     alt="DLF Public School"
                     className="h-full w-auto object-contain max-h-7"
                   />
@@ -1427,7 +1427,7 @@ export default function Header() {
               ) : schoolId === "dlf-greater-noida" ? (
                 <div className="h-7 flex items-center">
                   <img
-                    src="/dlws-logo.png"
+                    src="/media/dlws-logo.webp"
                     alt="DLF World School"
                     className="h-full w-auto object-contain max-h-7"
                   />

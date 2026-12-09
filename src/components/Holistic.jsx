@@ -190,8 +190,8 @@ export default function Holistic() {
             <ImageWithLoader
               src={
                 isDLWS
-                  ? "/dlws.jpeg"
-                  : "/images/home-stem.jpg"
+                  ? "/media/dlws.webp"
+                  : "/media/images/home-stem.webp"
               }
               alt={
                 isDLWS

@@ -79,56 +79,56 @@ export default function Awards() {
     {
       title: 'International Dimension in Schools (2025-2028)',
       by: 'British Council',
-      img: '/RIDS.JPG',
+      img: '/media/RIDS.webp',
       year: '2025-26',
       desc: 'Awarded for outstanding integration of international learning experiences and global citizenship in the curriculum.'
     },
     {
       title: 'Wipro Earthian Award for Sustainability',
       by: 'Wipro',
-      img: '/Wipro Earthian Award for Sustainability.jpeg',
+      img: '/media/Wipro Earthian Award for Sustainability.webp',
       year: '2025-26',
       desc: 'National recognition for institutional leadership and student initiatives in ecological conservation.'
     },
     {
       title: 'Go Sharpener Sustainability Superstar',
       by: 'Go Sharpener',
-      img: '/Sustainability Superstar Award.jpg',
+      img: '/media/Sustainability Superstar Award.webp',
       year: '2025-26',
       desc: 'Recognized for consecutive years of outstanding contributions to environment conservation and climate action.'
     },
     {
       title: 'First Plastic Neutral School in Delhi-NCR',
       by: 'WMARS',
-      img: '/WMARS.jpeg',
+      img: '/media/WMARS.webp',
       year: '2024-25',
       desc: 'Pioneering environmental milestone awarded by the Waste Management and Recycling Society.'
     },
     {
       title: 'Top 2 Day Co-Ed School in Ghaziabad',
       by: 'Education World',
-      img: '/Consistently number 2.jpeg',
+      img: '/media/Consistently number 2.webp',
       year: '2025-26',
       desc: 'Consistently ranked among the city\'s absolute best day co-ed schools for decades.'
     },
     {
       title: 'Top Rankings for Leadership & Academic Rigour',
       by: 'CFORE',
-      img: '/C Fore Ranking.jpg',
+      img: '/media/C Fore Ranking.webp',
       year: '2025-26',
       desc: 'Ranked #5 in India for Leadership & Governance and #8 in India for Academic Rigour.'
     },
     {
       title: 'Skill Builder Silver Award Certificate',
       by: 'Go Sharpener',
-      img: '/the Silver Award.jpeg',
+      img: '/media/the Silver Award.webp',
       year: '2024-25',
       desc: 'Conferred for outstanding success and leadership in student-led skill acquisition programs.'
     },
     {
       title: 'Skill Builder Institutional Merit Certificate',
       by: 'Go Sharpener',
-      img: '/Skillbuilder Certificate.jpeg',
+      img: '/media/Skillbuilder Certificate.webp',
       year: '2024-25',
       desc: 'Recognizing excellence in collaborative design thinking, innovation, and sustainability.'
     }
@@ -231,14 +231,14 @@ export default function Awards() {
   }, [searchTerm, activeCategory])
 
   const AWARD_IMAGES = [
-    '/RIDS.JPG',
-    '/Wipro Earthian Award for Sustainability.jpeg',
-    '/Sustainability Superstar Award.jpg',
-    '/WMARS.jpeg',
-    '/Consistently number 2.jpeg',
-    '/C Fore Ranking.jpg',
-    '/the Silver Award.jpeg',
-    '/Skillbuilder Certificate.jpeg',
+    '/media/RIDS.webp',
+    '/media/Wipro Earthian Award for Sustainability.webp',
+    '/media/Sustainability Superstar Award.webp',
+    '/media/WMARS.webp',
+    '/media/Consistently number 2.webp',
+    '/media/C Fore Ranking.webp',
+    '/media/the Silver Award.webp',
+    '/media/Skillbuilder Certificate.webp',
   ]
 
   // Group filtered awards by year and ensure each picture is used ONLY ONCE (no repeats)
