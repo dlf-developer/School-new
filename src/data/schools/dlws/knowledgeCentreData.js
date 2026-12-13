@@ -169,7 +169,7 @@ export const dlwsKnowledgeCentrePages = [
     slug: 'child-development',
     menuLabel: 'Child Development',
     iconName: 'Heart',
-    metaTitle: 'Child Development Guide for Parents',
+    metaTitle: 'Child Development Guide for Parents | DLF World School',
     metaDescription:
       'Explore child development, confidence, communication, creativity, emotional intelligence and practical parenting guidance.',
     heroTitle: 'Child Development: Supporting Learning Beyond Academics',
@@ -338,7 +338,7 @@ export const dlwsKnowledgeCentrePages = [
     slug: 'research-insights',
     menuLabel: 'Research & Insights',
     iconName: 'Microscope',
-    metaTitle: 'Education Research and Insights | DLWS',
+    metaTitle: 'Education Research and Insights | DLF World School',
     metaDescription:
       'Explore education research, teaching trends, student learning, parent perspectives, AI in education and future skills.',
     heroTitle: 'Research & Insights: Understanding Changes in Education',
@@ -401,7 +401,7 @@ export const dlwsKnowledgeCentrePages = [
     slug: 'education-statistics',
     menuLabel: 'Education Statistics',
     iconName: 'BarChart3',
-    metaTitle: 'Education Statistics and Data in India',
+    metaTitle: 'Education Statistics in India | DLF World School',
     metaDescription:
       'Explore education statistics, CBSE data, digital learning, STEM education and student learning indicators from reliable sources.',
     heroTitle: 'Education Statistics: Understanding the Data Behind Learning',

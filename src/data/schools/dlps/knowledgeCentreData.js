@@ -152,7 +152,7 @@ export const dlpsKnowledgeCentrePages = [
     slug: 'child-development',
     menuLabel: 'Child Development',
     iconName: 'Heart',
-    metaTitle: 'Child Development Guide for Parents',
+    metaTitle: 'Child Development Guide for Parents | DLF Public School',
     metaDescription:
       'Explore child development, confidence, communication, emotional intelligence, creativity and practical ways to support healthy growth.',
     heroTitle: "Child Development: Supporting Every Child's Growth",
@@ -353,7 +353,7 @@ export const dlpsKnowledgeCentrePages = [
     slug: 'research-insights',
     menuLabel: 'Research & Insights',
     iconName: 'Microscope',
-    metaTitle: 'Education Research and Insights | DLPS',
+    metaTitle: 'Education Research and Insights | DLF Public School',
     metaDescription:
       'Explore education research, learning trends, parent surveys, student perspectives, future skills and evidence-based educational insights.',
     heroTitle: 'Research & Insights: Exploring the Future of Education',
@@ -424,7 +424,7 @@ export const dlpsKnowledgeCentrePages = [
     slug: 'education-statistics',
     menuLabel: 'Education Statistics',
     iconName: 'BarChart3',
-    metaTitle: 'Education Statistics and Data in India',
+    metaTitle: 'Education Statistics in India | DLF Public School',
     metaDescription:
       'Explore education statistics, CBSE data, digital learning trends, STEM education and student learning indicators with reliable sources.',
     heroTitle: 'Education Statistics: Understanding the Numbers Behind Learning',
@@ -568,7 +568,7 @@ export const dlpsKnowledgeCentrePages = [
     slug: 'school-comparisons',
     menuLabel: 'School Comparisons',
     iconName: 'Scale',
-    metaTitle: 'School Comparison Guide for Parents',
+    metaTitle: 'School Comparison Guide for Parents | DLF Public School',
     metaDescription:
       'Compare school curricula, teaching approaches, school types and learning environments to make informed education decisions for your child.',
     heroTitle: 'School Comparisons: A Practical Guide for Parents',

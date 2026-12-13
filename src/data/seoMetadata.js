@@ -27,14 +27,14 @@ export const masterRouteMetadata = {
       'dlf vision and mission, school vision, darbari lal foundation, school values, scientific temperament, ethical leadership',
   },
   '/management': {
-    title: 'Our Management | Darbari Lal Foundation',
+    title: 'Our Management | Darbari Lal Foundation School',
     description:
       'Meet the leadership of Darbari Lal Foundation and read the genesis and legacy behind DLF Public School and DLF World School since 1996.',
     keywords:
       'dlf school management, darbari lal foundation leadership, dlf school legacy, dlf school history, school management team',
   },
   '/parent-partners': {
-    title: 'Parents as Partners | DLF Schools',
+    title: 'Why Parents as Partners Matters Most | DLF School',
     description:
       'At DLF, parents are partners in learning. Explore Cambridge Day, induction sessions and the ways families stay connected with the school.',
     keywords:
@@ -62,14 +62,14 @@ export const masterRouteMetadata = {
       'early years school, foundational stage, play based learning, nep 2020 foundational stage, nursery admission, preschool Ghaziabad, preschool greater noida',
   },
   '/pedagogy/primary-years': {
-    title: 'Primary Years Education | DLF Schools',
+    title: 'Primary Years Education: Building Foundations | DLF School',
     description:
       "DLF's Primary Years pedagogy builds literacy, numeracy and curiosity through experiential, activity-based learning in the primary stage.",
     keywords:
       'primary school, primary years, activity based learning, primary stage nep 2020, primary school ghaziabad, primary school greater noida',
   },
   '/pedagogy/middle-years': {
-    title: 'Middle Years Education | DLF Schools',
+    title: 'Middle Years Education for Young Minds | DLF School',
     description:
       'The Middle Years stage at DLF builds critical thinking, projects and subject depth, preparing students for Class X in line with NEP 2020.',
     keywords:
@@ -118,7 +118,7 @@ export const masterRouteMetadata = {
       'dlf alumni, alumni network, delfites, school alumni association, dlf public school alumni, dlf world school alumni',
   },
   '/counselling': {
-    title: 'Counselling and Wellness | DLF Schools',
+    title: 'Best Counselling and Wellness at DLF School',
     description:
       'Student counselling, emotional wellness and career navigation resources at DLF Schools. Reach the counselling desk for guidance and support.',
     keywords:
@@ -139,7 +139,7 @@ export const masterRouteMetadata = {
       'dlf careers, teaching jobs ghaziabad, teaching jobs greater noida, school jobs delhi ncr, teacher vacancy, school careers',
   },
   '/useful-links': {
-    title: 'Useful Links | DLF Schools',
+    title: 'Useful Links & School Portals | DLF School',
     description:
       'Quick links for DLF families and staff: alumni network, careers, mandatory disclosures, admissions and campus resources in one place.',
     keywords:
@@ -156,11 +156,18 @@ export const dlpsRouteMetadata = {
       'best schools in ghaziabad, schools in ghaziabad, top schools in ghaziabad, best schools of ghaziabad, schools in rajendra nagar ghaziabad, best school of ghaziabad',
   },
   '/school/dlf-sahibabad/campus': {
-    title: 'Campus | DLF Public School Sahibabad',
+    title: 'Our Campus | DLF Public School Sahibabad',
     description:
       'Tour the DLF Public School campus in Sahibabad, Ghaziabad: inspiring learning spaces, facilities and a visual portfolio of school life.',
     keywords:
       'dlf public school campus, school campus sahibabad, school infrastructure ghaziabad, campus tour, school facilities',
+  },
+  '/school/dlf-sahibabad/leadership': {
+    title: 'Leadership and Faculty | DLF Public School Sahibabad',
+    description:
+      'Meet the leadership of DLF Public School, Sahibabad and the faculty behind it, backed by 160 hours of teacher training every year.',
+    keywords:
+      'dlf public school leadership, school principal Sahibabad, faculty excellence, teacher training, school faculty ghaziabad',
   },
   '/school/dlf-sahibabad/admissions': {
     title: 'Admission in Ghaziabad Schools | Enquire Now',
@@ -175,12 +182,82 @@ export const dlpsRouteMetadata = {
     keywords:
       'cbse curriculum, dlf public school curriculum, cbse school, academic progression, skill based learning',
   },
+  '/school/dlf-sahibabad/curriculum/cambridge': {
+    title: 'Cambridge Pathway | DLF Public School Sahibabad',
+    description:
+      'DLF Public School, Sahibabad offers the Cambridge Pathway, an internationally recognised curriculum for future-ready global leaders.',
+    keywords:
+      'cambridge curriculum, cambridge pathway school, cambridge school ghaziabad, international curriculum, cambridge international',
+  },
+  '/school/dlf-sahibabad/curriculum/academic-results': {
+    title: 'Academic Results | DLF Public School Sahibabad',
+    description:
+      'See the board exam toppers and results of DLF Public School, Sahibabad, a record of consistent academic excellence year after year.',
+    keywords:
+      'dlf public school results, cbse board results, board toppers, academic results ghaziabad, school toppers, class 10 and 12 results',
+  },
   '/school/dlf-sahibabad/holistic-learning': {
     title: 'Student Life | DLF Public School Sahibabad',
     description:
       'Performing arts, sports and scholastic inquiry at DLF Public School, Sahibabad shape confident, well-rounded students beyond the classroom.',
     keywords:
       'student life, holistic learning, performing arts school, school sports, co-curricular activities, dlf public school sahibabad',
+  },
+  '/school/dlf-sahibabad/holistic-learning/performing-arts': {
+    title: 'Performing Arts | DLF Public School Sahibabad',
+    description:
+      'Dance, music, theatre and stagecraft at DLF Public School, Sahibabad help students build confidence, creativity and artistic expression.',
+    keywords:
+      'performing arts school, dance and music classes, school theatre, stagecraft, arts education, dlf public school sahibabad',
+  },
+  '/school/dlf-sahibabad/holistic-learning/sports-development': {
+    title: 'Sports Development | DLF Public School Sahibabad',
+    description:
+      'Athletic facilities and structured sports training at DLF Public School, Sahibabad build stamina, teamwork and champions on and off the field.',
+    keywords:
+      'school sports, sports development, athletic facilities, sports school ghaziabad, school sports training',
+  },
+  '/school/dlf-sahibabad/holistic-learning/visual-arts': {
+    title: 'Visual Arts and Design Studio | DLF Public School',
+    description:
+      'Visual arts, clay modelling and a design studio at DLF Public School, Sahibabad give students room to create, experiment and express ideas.',
+    keywords:
+      'visual arts school, clay modelling, design studio, art education, school art programme',
+  },
+  '/school/dlf-sahibabad/holistic-learning/scholastic': {
+    title: 'Labs and Library | DLF Public School Sahibabad',
+    description:
+      'Scholastic learning spaces, labs and a library at DLF Public School, Sahibabad support inquiry, research and a love of reading.',
+    keywords:
+      'school labs, school library, scholastic learning, science labs, learning spaces',
+  },
+  '/school/dlf-sahibabad/holistic-learning/school-excursions': {
+    title: 'School Excursions | DLF Public School Sahibabad',
+    description:
+      'Experiential excursions and learning journeys from DLF Public School, Sahibabad take students beyond classrooms into real-world discovery.',
+    keywords:
+      'school excursions, school trips, educational tours, experiential learning journeys',
+  },
+  '/school/dlf-sahibabad/holistic-learning/student-achievements': {
+    title: 'Student Achievements | DLF Public School Sahibabad',
+    description:
+      'Celebrate the Delfite trailblazers of DLF Public School, Sahibabad: sports podiums, scholastic wins and national and global recognition.',
+    keywords:
+      'student achievements, delfite trailblazers, school sports medals, student awards, dlf public school achievements',
+  },
+  '/school/dlf-sahibabad/virtual-tour': {
+    title: 'Virtual Tour | DLF Public School Sahibabad',
+    description:
+      'Take a virtual tour of DLF Public School, Sahibabad, Ghaziabad and explore the campus and facilities from home before you visit.',
+    keywords:
+      'school virtual tour, dlf public school virtual tour, campus tour online, school tour ghaziabad, 360 campus tour',
+  },
+  '/school/dlf-sahibabad/useful-links': {
+    title: 'Useful Links | DLF Public School Sahibabad',
+    description:
+      'Quick access for DLF Public School families: Edunext parent and student portal, Office 365 email login, assessments and school resources.',
+    keywords:
+      'edunext parent portal, student portal login, school email login, dlf public school links, parent resources',
   },
   '/school/dlf-sahibabad/blogs': {
     title: 'Blogs and Insights | DLF Public School Sahibabad',
@@ -214,11 +291,18 @@ export const dlwsRouteMetadata = {
       'best school in greater noida, best school in noida, best schools in greater noida, greater noida best school, best school in greater noida west, school in greater noida, good schools in greater noida, top cbse schools in noida',
   },
   '/school/dlf-greater-noida/campus': {
-    title: 'Campus | DLF World School Greater Noida',
+    title: 'Our Campus | DLF World School Greater Noida',
     description:
       'Explore the 5-acre eco-campus of DLF World School, Greater Noida, built for design thinking, creativity and future-ready learning.',
     keywords:
       'dlf world school campus, eco campus school, school campus greater noida, school infrastructure, campus tour',
+  },
+  '/school/dlf-greater-noida/leadership': {
+    title: 'Leadership and Faculty | DLF World School',
+    description:
+      'Meet the leadership and mentors of DLF World School, Greater Noida, supported by 160 hours of teacher training every year.',
+    keywords:
+      'dlf world school leadership, school principal greater noida, faculty excellence, teacher training, school mentors',
   },
   '/school/dlf-greater-noida/admissions': {
     title: 'School Admission in Noida – Darbari Lal Foundation World School',
@@ -233,12 +317,75 @@ export const dlwsRouteMetadata = {
     keywords:
       'dlf world school curriculum, thots cognitive labs, design thinking, robotics school, school curriculum greater noida',
   },
+  '/school/dlf-greater-noida/curriculum/academic-results': {
+    title: 'Academic Results | DLF World School Greater Noida',
+    description:
+      'See the board exam toppers and results of DLF World School, Greater Noida, a record of consistent academic excellence year after year.',
+    keywords:
+      'dlf world school results, board results, board toppers, academic results greater noida',
+  },
   '/school/dlf-greater-noida/holistic-learning': {
     title: 'Student Life | DLF World School Greater Noida',
     description:
       'Arts, sports and leadership programmes at DLF World School, Greater Noida nurture creative, confident and future-ready students.',
     keywords:
       'student life, holistic learning, school sports, leadership programmes, co-curricular activities, dlf world school',
+  },
+  '/school/dlf-greater-noida/holistic-learning/performing-arts': {
+    title: 'Performing Arts | DLF World School Greater Noida',
+    description:
+      'Dance, music, theatre and stagecraft at DLF World School, Greater Noida help students build confidence, creativity and expression.',
+    keywords:
+      'performing arts school, dance and music classes, school theatre, stagecraft, arts education',
+  },
+  '/school/dlf-greater-noida/holistic-learning/sports-development': {
+    title: 'Sports Development | DLF World School Greater Noida',
+    description:
+      'Athletic facilities and structured sports training at DLF World School, Greater Noida build stamina, teamwork and champions.',
+    keywords:
+      'school sports, sports development, athletic facilities, sports school greater noida, school sports training',
+  },
+  '/school/dlf-greater-noida/holistic-learning/visual-arts': {
+    title: 'Visual Arts and Design Studio | DLF World School',
+    description:
+      'Visual arts, clay modelling and a design studio at DLF World School, Greater Noida give students room to create and experiment.',
+    keywords:
+      'visual arts school, clay modelling, design studio, art education, school art programme',
+  },
+  '/school/dlf-greater-noida/holistic-learning/scholastic': {
+    title: 'Labs and Library | DLF World School Greater Noida',
+    description:
+      'Scholastic learning spaces, labs and a library at DLF World School, Greater Noida support inquiry, research and a love of reading.',
+    keywords:
+      'school labs, school library, scholastic learning, science labs, learning spaces',
+  },
+  '/school/dlf-greater-noida/holistic-learning/school-excursions': {
+    title: 'School Excursions | DLF World School Greater Noida',
+    description:
+      'Experiential excursions and learning journeys from DLF World School, Greater Noida take students beyond classrooms into discovery.',
+    keywords:
+      'school excursions, school trips, educational tours, experiential learning journeys',
+  },
+  '/school/dlf-greater-noida/holistic-learning/student-achievements': {
+    title: 'Student Achievements | DLF World School Greater Noida',
+    description:
+      'Celebrate the Delfite trailblazers of DLF World School, Greater Noida: sports podiums, scholastic wins and national and global recognition.',
+    keywords:
+      'student achievements, delfite trailblazers, school sports medals, student awards, dlf world school achievements',
+  },
+  '/school/dlf-greater-noida/virtual-tour': {
+    title: 'Virtual Tour | DLF World School Greater Noida',
+    description:
+      'Take a virtual tour of DLF World School, Greater Noida and explore the eco-campus and facilities from home before you visit.',
+    keywords:
+      'school virtual tour, dlf world school virtual tour, campus tour online, school tour greater noida, 360 campus tour',
+  },
+  '/school/dlf-greater-noida/useful-links': {
+    title: 'Useful Links | DLF World School Greater Noida',
+    description:
+      'Quick access for DLF World School families: Edunext parent and student login, Office 365 email login, assessments and school resources.',
+    keywords:
+      'edunext parent login, student portal login, school email login, dlf world school links, parent resources',
   },
   '/school/dlf-greater-noida/blogs': {
     title: 'Blogs and Insights | DLF World School',
