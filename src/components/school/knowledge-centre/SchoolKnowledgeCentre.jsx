@@ -138,14 +138,16 @@ export default function SchoolKnowledgeCentre() {
                   }`}
                 >
                   <div className="space-y-2.5">
-                    <div
-                      className={`w-10 h-10 rounded-xl bg-${theme.primary}/10 text-${theme.primary} flex items-center justify-center`}
-                    >
-                      <CardIcon className="w-5 h-5" />
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-10 h-10 shrink-0 rounded-xl bg-${theme.primary}/10 text-${theme.primary} flex items-center justify-center`}
+                      >
+                        <CardIcon className="w-5 h-5" />
+                      </div>
+                      <h2 className={`font-serif text-base font-bold text-${theme.primary} group-hover:text-${theme.vibrant} transition-colors leading-snug`}>
+                        {item.menuLabel}
+                      </h2>
                     </div>
-                    <h2 className={`font-serif text-base font-bold text-${theme.primary} group-hover:text-${theme.vibrant} transition-colors`}>
-                      {item.menuLabel}
-                    </h2>
                     <p className="text-xs text-brand-muted font-inter leading-relaxed line-clamp-3">
                       {item.metaDescription}
                     </p>

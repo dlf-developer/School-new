@@ -150,19 +150,19 @@ export default function AdmissionsProcedure({ theme, currentSchool }) {
               className={`group bg-gray-50/70 hover:bg-white rounded-2xl border border-gray-150 hover:border-brand-gold/50 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-5`}
             >
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0 shadow-xs">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0 shadow-xs">
+                    <FileText className="w-5 h-5" />
+                  </div>
                   <h4
-                    className={`font-serif text-base font-bold text-brand-charcoal group-hover:text-${theme.primary} transition-colors`}
+                    className={`font-serif text-base font-bold text-brand-charcoal group-hover:text-${theme.primary} transition-colors leading-snug`}
                   >
                     {doc.title}
                   </h4>
-                  <p className="text-xs text-brand-muted font-inter mt-1.5 leading-relaxed">
-                    {doc.desc}
-                  </p>
                 </div>
+                <p className="text-xs text-brand-muted font-inter leading-relaxed">
+                  {doc.desc}
+                </p>
               </div>
 
               <div className="pt-3.5 border-t border-gray-150/70 flex items-center justify-between gap-3">

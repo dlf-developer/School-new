@@ -55,14 +55,16 @@ export default function Pillars() {
             return (
               <div
                 key={card.id}
-                className={`${cardBgClass} border border-white/10 rounded-2xl p-6 sm:p-8 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group min-h-[320px] relative overflow-hidden shadow-lg`}
+                className={`${cardBgClass} border border-white/10 rounded-2xl p-6 sm:p-8 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group min-h-[260px] relative overflow-hidden shadow-lg`}
               >
                 <div>
-                  <div className={`w-10 h-10 ${iconColorClass} rounded-xl flex items-center justify-center mb-5`}>
-                    <Icon className="w-5 h-5" />
+                  <div className="flex items-center gap-3.5">
+                    <div className={`w-10 h-10 shrink-0 ${iconColorClass} rounded-xl flex items-center justify-center`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h4 className="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">{card.title}</h4>
                   </div>
-                  <h4 className="font-serif text-xl sm:text-2xl font-bold text-white">{card.title}</h4>
-                  <p className="text-xs sm:text-sm text-brand-bg/75 mt-3 leading-relaxed font-inter">
+                  <p className="text-xs sm:text-sm text-brand-bg/75 mt-3.5 leading-relaxed font-inter">
                     {card.desc}
                   </p>
                 </div>

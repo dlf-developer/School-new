@@ -46,17 +46,17 @@ export default function PortalHome() {
               </div>
             </div>
 
-            <div className="p-8 lg:p-10 flex flex-col justify-between flex-1 relative z-10">
-              <div className="space-y-4">
-                <div className="w-10 h-10 rounded-xl bg-brand-greenDeep/10 text-brand-greenDeep flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                  <Award className="w-5 h-5" />
+            <div className="p-6 sm:p-8 lg:p-9 flex flex-col justify-between flex-1 relative z-10">
+              <div className="space-y-3.5">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 shrink-0 rounded-xl bg-brand-greenDeep/10 text-brand-greenDeep flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                    <Award className="w-5 h-5" />
+                  </div>
+                  <h2 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-brand-greenDeep leading-tight">DLF Public School, Sahibabad</h2>
                 </div>
-                <div className="space-y-2">
-                  <h2 className="font-serif text-2xl lg:text-3xl font-bold text-brand-greenDeep leading-tight">DLF Public School, Sahibabad</h2>
-                  <p className="text-xs sm:text-sm text-brand-muted leading-relaxed font-inter font-medium">
-                    Our flagship institution where progressive pedagogy meets dynamic child-centric learning, fostering scientific temperament and zero-waste ideals.
-                  </p>
-                </div>
+                <p className="text-xs sm:text-sm text-brand-muted leading-relaxed font-inter font-medium">
+                  Our flagship institution where progressive pedagogy meets dynamic child-centric learning, fostering scientific temperament and zero-waste ideals.
+                </p>
               </div>
               
               <div className="flex items-center justify-between pt-6 border-t border-brand-greenDeep/5 mt-6">
@@ -86,17 +86,17 @@ export default function PortalHome() {
               </div>
             </div>
 
-            <div className="p-8 lg:p-10 flex flex-col justify-between flex-1 relative z-10">
-              <div className="space-y-4">
-                <div className="w-10 h-10 rounded-xl bg-brand-purpleDeep/10 text-brand-purpleDeep flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                  <Globe className="w-5 h-5" />
+            <div className="p-6 sm:p-8 lg:p-9 flex flex-col justify-between flex-1 relative z-10">
+              <div className="space-y-3.5">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 shrink-0 rounded-xl bg-brand-purpleDeep/10 text-brand-purpleDeep flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                    <Globe className="w-5 h-5" />
+                  </div>
+                  <h2 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-brand-purpleDeep leading-tight">DLF World School, Greater Noida</h2>
                 </div>
-                <div className="space-y-2">
-                  <h2 className="font-serif text-2xl lg:text-3xl font-bold text-brand-purpleDeep leading-tight">DLF World School, Greater Noida</h2>
-                  <p className="text-xs sm:text-sm text-brand-muted leading-relaxed font-inter font-medium">
-                    A high-performance modern campus built to foster digital-age design thinking, creative intelligence, and future leadership capabilities.
-                  </p>
-                </div>
+                <p className="text-xs sm:text-sm text-brand-muted leading-relaxed font-inter font-medium">
+                  A high-performance modern campus built to foster digital-age design thinking, creative intelligence, and future leadership capabilities.
+                </p>
               </div>
               
               <div className="flex items-center justify-between pt-6 border-t border-brand-purpleDeep/5 mt-6">

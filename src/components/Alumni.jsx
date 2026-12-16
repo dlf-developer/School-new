@@ -440,15 +440,17 @@ export default function Alumni() {
               const Icon = prog.icon
               return (
                 <div key={idx} className="bg-white rounded-2xl p-6 border border-gray-200 shadow-2xs space-y-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-brand-greenDeep/10 flex items-center justify-center text-brand-greenDeep shrink-0">
-                      <Icon className="w-5 h-5 text-brand-greenDeep" />
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-xl bg-brand-greenDeep/10 flex items-center justify-center text-brand-greenDeep shrink-0">
+                        <Icon className="w-5 h-5 text-brand-greenDeep" />
+                      </div>
+                      <h3 className="font-serif text-lg font-bold text-brand-charcoal leading-snug">{prog.title}</h3>
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
                       {prog.tag}
                     </span>
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-brand-charcoal">{prog.title}</h3>
                   <p className="text-xs text-brand-muted font-inter leading-relaxed">{prog.desc}</p>
                 </div>
               )

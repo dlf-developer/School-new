@@ -115,7 +115,7 @@ export default function ThinkingSchool() {
                   <div className={`w-full md:w-1/2 p-6 md:p-8 lg:p-10 flex flex-col justify-center space-y-6 ${isEven ? 'md:order-2' : 'md:order-1'}`}>
                     <div className="space-y-4">
                       {/* Header */}
-                      <div className="flex items-center gap-3.5 md:flex-col md:items-start md:gap-3">
+                      <div className="flex items-center gap-3.5">
                         <div className={`w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br ${pillar.color} flex items-center justify-center shadow-sm ${pillar.iconColor}`}>
                           <Icon className="w-6 h-6" />
                         </div>

@@ -183,11 +183,13 @@ export default function OurCampus() {
             {safetyFeatures.map((feat, idx) => {
               const IconComp = feat.icon
               return (
-                <div key={idx} className={`bg-${activeBranch === 'dlf-sahibabad' ? '[#1b3518]' : '[#2c204d]'} border border-white/10 rounded-3xl p-8 hover:border-white/20 transition-all duration-300 shadow-md`}>
-                  <div className={`w-12 h-12 rounded-2xl bg-${theme.accent}/15 flex items-center justify-center text-${theme.accent} mb-6`}>
-                    <IconComp className="w-6 h-6" />
+                <div key={idx} className={`bg-${activeBranch === 'dlf-sahibabad' ? '[#1b3518]' : '[#2c204d]'} border border-white/10 rounded-3xl p-6 sm:p-8 hover:border-white/20 transition-all duration-300 shadow-md`}>
+                  <div className="flex items-center gap-3.5 mb-3">
+                    <div className={`w-11 h-11 shrink-0 rounded-2xl bg-${theme.accent}/15 flex items-center justify-center text-${theme.accent}`}>
+                      <IconComp className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-serif text-xl font-bold leading-snug">{feat.title}</h3>
                   </div>
-                  <h3 className="font-serif text-xl font-bold mb-3">{feat.title}</h3>
                   <p className="text-white/70 text-sm leading-relaxed font-sans">{feat.text}</p>
                 </div>
               )
@@ -219,12 +221,14 @@ export default function OurCampus() {
             return (
               <div 
                 key={idx} 
-                className={`bg-white border border-${theme.primary}/5 hover:border-${theme.primary}/15 hover:shadow-lg transition-all duration-300 rounded-3xl p-8 group`}
+                className={`bg-white border border-${theme.primary}/5 hover:border-${theme.primary}/15 hover:shadow-lg transition-all duration-300 rounded-3xl p-6 sm:p-7 group`}
               >
-                <div className={`w-12 h-12 rounded-2xl bg-${theme.primary}/5 group-hover:bg-${theme.primary}/10 flex items-center justify-center text-${theme.primary} mb-6 transition-colors duration-300`}>
-                  <IconComp className="w-5 h-5" />
+                <div className="flex items-center gap-3.5 mb-3">
+                  <div className={`w-11 h-11 shrink-0 rounded-2xl bg-${theme.primary}/5 group-hover:bg-${theme.primary}/10 flex items-center justify-center text-${theme.primary} transition-colors duration-300`}>
+                    <IconComp className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-brand-charcoal leading-snug">{fac.name}</h3>
                 </div>
-                <h3 className="font-serif text-lg font-bold text-brand-charcoal mb-2">{fac.name}</h3>
                 <p className="text-brand-muted text-xs leading-relaxed font-sans">{fac.desc}</p>
               </div>
             )

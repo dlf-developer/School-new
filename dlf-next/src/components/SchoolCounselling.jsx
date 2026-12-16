@@ -29,7 +29,7 @@ export default function SchoolCounselling() {
   }
 
   return (
-    <div className="pt-28 pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
+    <div className="pt-36 pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
       <div className="w-[96%] max-w-[1600px] mx-auto px-4 md:px-12 space-y-12">
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-6">

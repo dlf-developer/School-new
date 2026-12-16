@@ -219,12 +219,14 @@ export default function ParentPartners() {
                 <div
                   className={`lg:col-span-6 space-y-6 ${!isEven ? "lg:order-last" : ""}`}
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-brand-greenDeep/5 flex items-center justify-center text-brand-greenDeep">
-                    <Icon className="w-5 h-5" />
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 shrink-0 rounded-2xl bg-brand-greenDeep/5 flex items-center justify-center text-brand-greenDeep">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-brand-greenDeep leading-snug">
+                      {item.title}
+                    </h3>
                   </div>
-                  <h3 className="font-serif text-3xl font-bold text-brand-greenDeep">
-                    {item.title}
-                  </h3>
                   <p className="text-brand-muted text-sm leading-relaxed font-sans">
                     {item.desc}
                   </p>

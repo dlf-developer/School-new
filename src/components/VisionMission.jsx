@@ -64,7 +64,7 @@ export default function VisionMission() {
             </div>
             
             <div className="w-full md:w-1/2 p-6 md:p-8 lg:p-10 flex flex-col justify-center space-y-3 md:order-2">
-              <div className="flex items-center gap-3.5 md:flex-col md:items-start md:gap-3">
+              <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-brand-gold/10 to-brand-gold/25 flex items-center justify-center shadow-sm text-brand-gold">
                   <Eye className="w-6 h-6" />
                 </div>
@@ -95,7 +95,7 @@ export default function VisionMission() {
             </div>
             
             <div className="w-full md:w-1/2 p-6 md:p-8 lg:p-10 flex flex-col justify-center space-y-3 md:order-1">
-              <div className="flex items-center gap-3.5 md:flex-col md:items-start md:gap-3">
+              <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-brand-greenDeep/10 to-brand-greenVibrant/20 flex items-center justify-center shadow-sm text-brand-greenDeep">
                   <Target className="w-6 h-6" />
                 </div>

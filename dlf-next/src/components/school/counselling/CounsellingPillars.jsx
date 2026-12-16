@@ -108,15 +108,17 @@ export default function CounsellingPillars({ theme, onSelectImage }) {
               className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-100 shadow-md space-y-5 hover:shadow-lg transition-shadow relative overflow-hidden group flex flex-col justify-between"
             >
               <div className={`absolute top-0 left-0 w-full h-1 bg-${theme.primary}`} />
-              <div className="space-y-4">
-                <div
-                  className={`w-10 h-10 bg-${theme.primary}/10 text-${theme.primary} rounded-2xl flex items-center justify-center shrink-0`}
-                >
-                  <PillarIcon className="w-5 h-5" />
+              <div className="space-y-3">
+                <div className="flex items-center gap-3.5">
+                  <div
+                    className={`w-10 h-10 bg-${theme.primary}/10 text-${theme.primary} rounded-2xl flex items-center justify-center shrink-0`}
+                  >
+                    <PillarIcon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-brand-charcoal leading-snug">
+                    {pillar.title}
+                  </h3>
                 </div>
-                <h3 className="font-serif text-base sm:text-lg font-bold text-brand-charcoal leading-snug">
-                  {pillar.title}
-                </h3>
                 <p className="text-[11px] text-brand-muted leading-relaxed font-inter font-medium">
                   {pillar.desc}
                 </p>

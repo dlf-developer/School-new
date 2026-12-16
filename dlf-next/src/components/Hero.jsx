@@ -105,9 +105,16 @@ export default function Hero() {
   }, [activeBranch])
 
   return (
-    <section id="hero-trigger" className={`relative min-h-[92vh] sm:min-h-screen flex items-center pt-16 sm:pt-20 pb-16 overflow-hidden bg-black`}>
+    <section
+      id="hero-trigger"
+      className={`relative flex items-center overflow-hidden bg-black ${
+        !schoolId
+          ? 'h-[340px] sm:h-[480px] md:h-auto md:min-h-screen pt-24 sm:pt-24 md:pt-20 pb-4 md:pb-16'
+          : 'min-h-[92vh] sm:min-h-screen pt-16 sm:pt-20 pb-16'
+      }`}
+    >
       {/* Background Video (Master Video, DLWS Video, or DLPS YouTube loop) */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
+      <div className={`absolute inset-0 w-full h-full overflow-hidden z-0 ${!schoolId ? 'pt-24 sm:pt-24 md:pt-0' : ''}`}>
         {!schoolId ? (
           <SmartVideo
             ref={videoRef}
@@ -117,7 +124,7 @@ export default function Hero() {
             muted={isMuted}
             playsInline
             preload="auto"
-            className="w-full h-full object-cover transition-opacity duration-1000"
+            className="w-full h-full object-contain object-center md:object-cover transition-opacity duration-1000"
           />
         ) : schoolId === 'dlf-greater-noida' ? (
           <SmartVideo
@@ -144,11 +151,11 @@ export default function Hero() {
 
       {/* Floating Audio & Playback Controls on Master and DLWS Video */}
       {(!schoolId || schoolId === 'dlf-greater-noida') && (
-        <div className="absolute bottom-6 right-6 sm:right-10 z-30 flex items-center gap-2.5">
+        <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 md:right-10 z-30 flex items-center gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={togglePlay}
-            className="p-3 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-md border border-white/20 text-white transition-all duration-300 shadow-xl cursor-pointer hover:scale-110 active:scale-95"
+            className="p-2.5 sm:p-3 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-md border border-white/20 text-white transition-all duration-300 shadow-xl cursor-pointer hover:scale-110 active:scale-95"
             aria-label={isPlaying ? 'Pause Video' : 'Play Video'}
             title={isPlaying ? 'Pause Video' : 'Play Video'}
           >
@@ -157,7 +164,7 @@ export default function Hero() {
           <button
             type="button"
             onClick={toggleMute}
-            className="p-3 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-md border border-white/20 text-white transition-all duration-300 shadow-xl cursor-pointer hover:scale-110 active:scale-95"
+            className="p-2.5 sm:p-3 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-md border border-white/20 text-white transition-all duration-300 shadow-xl cursor-pointer hover:scale-110 active:scale-95"
             aria-label={isMuted ? 'Unmute Audio' : 'Mute Audio'}
             title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
           >

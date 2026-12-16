@@ -4,7 +4,7 @@ import { Heart, Mail } from 'lucide-react'
 
 export default function CounsellingUnderProgress({ schoolId }) {
   return (
-    <div className="pt-28 pb-20 min-h-[85vh] flex items-center justify-center text-brand-charcoal selection:bg-brand-gold/30">
+    <div className="pt-36 pb-20 min-h-[85vh] flex items-center justify-center text-brand-charcoal selection:bg-brand-gold/30">
       <div className="w-[96%] max-w-xl mx-auto px-4">
         <div className="bg-white rounded-3xl border border-gray-150 p-8 sm:p-12 shadow-xl text-center space-y-6 relative overflow-hidden">
           {/* Top decorative gradient bar */}
