@@ -200,7 +200,7 @@ export default function SchoolWinning({ isHomePage = false }) {
   }
 
   return (
-    <div className="pt-28 pb-20 min-h-screen text-brand-charcoal selection:bg-brand-gold/30 relative overflow-hidden font-sans">
+    <div className="pt-40 sm:pt-44 pb-20 min-h-screen text-brand-charcoal selection:bg-brand-gold/30 relative overflow-hidden font-sans">
       <style>{`
         @keyframes fadeIn {
           from { opacity: 0; }

@@ -23,9 +23,11 @@
 /* Native smooth scrolling configuration styles */
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 body {
   background-color: var(--color-brand-bg);
+  overflow-x: clip;
 }
 
 /* Premium custom scrollbar styling */

@@ -28,7 +28,7 @@ export default function OurCampus() {
   ]
 
   return (
-    <div className="pt-24 bg-transparent min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
+    <div className="pt-28 sm:pt-32 bg-transparent min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
       {/* Editorial Page Hero Section */}
       <section className="max-w-7xl mx-auto px-4 md:px-12 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

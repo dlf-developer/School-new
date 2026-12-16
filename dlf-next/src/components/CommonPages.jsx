@@ -333,7 +333,7 @@ export default function CommonPages() {
   const sideColor = isGreaterNoida ? 'bg-brand-purpleDeep' : 'bg-brand-greenDeep'
 
   return (
-    <div className="pt-28 pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30 relative overflow-hidden">
+    <div className={`${(isSahibabad || isGreaterNoida) ? 'pt-40 sm:pt-44' : 'pt-28'} pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30 relative overflow-hidden`}>
       {/* Ambient glows */}
       <div className={`absolute top-1/4 left-[-10%] w-[350px] h-[350px] ${isGreaterNoida ? 'bg-brand-purpleDeep/5' : 'bg-brand-greenDeep/5'} rounded-full blur-3xl pointer-events-none`}></div>
       <div className="absolute bottom-1/4 right-[-10%] w-[350px] h-[350px] bg-brand-gold/5 rounded-full blur-3xl pointer-events-none"></div>

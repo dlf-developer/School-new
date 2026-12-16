@@ -66,7 +66,7 @@ export default function SchoolKnowledgeCentre() {
 
   if (!activePage) {
     return (
-      <div className="pt-32 pb-20 min-h-screen text-brand-charcoal">
+      <div className="pt-40 sm:pt-44 pb-20 min-h-screen text-brand-charcoal">
         <div className="w-[96%] max-w-[1100px] mx-auto px-4 text-center space-y-5">
           <BookOpen className={`w-10 h-10 mx-auto text-${theme.vibrant}`} />
           <h1 className={`font-serif text-3xl font-bold text-${theme.primary}`}>
@@ -90,7 +90,7 @@ export default function SchoolKnowledgeCentre() {
   const ActiveIcon = ICON_MAP[activePage.iconName] || BookOpen
 
   return (
-    <div className="pt-28 pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
+    <div className="pt-40 sm:pt-44 pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
       <div className="w-[96%] max-w-[1600px] mx-auto px-4 md:px-12 space-y-10">
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200/80 pb-6">
@@ -165,7 +165,7 @@ export default function SchoolKnowledgeCentre() {
         {/* Main 2-Column Editorial Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Sticky Topic Navigation */}
-          <aside className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-28">
+          <aside className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-36">
             <div className="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-4 sm:p-5 space-y-3">
               <p className={`text-[11px] uppercase tracking-widest font-extrabold text-${theme.primary} px-2`}>
                 Knowledge Centre ({allPages.length} Guides)

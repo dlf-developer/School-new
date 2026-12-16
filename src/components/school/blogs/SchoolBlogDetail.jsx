@@ -112,7 +112,7 @@ export default function SchoolBlogDetail() {
   // If blog is not found
   if (!blog) {
     return (
-      <div className="pt-32 pb-24 min-h-screen bg-brand-bg flex items-center justify-center">
+      <div className="pt-40 sm:pt-44 pb-24 min-h-screen bg-brand-bg flex items-center justify-center">
         <div className="text-center bg-white p-10 rounded-3xl border border-gray-150 max-w-lg shadow-lg space-y-4">
           <BookOpen className="w-12 h-12 text-gray-300 mx-auto" />
           <h2 className="font-serif text-2xl font-bold text-brand-charcoal">
@@ -134,7 +134,7 @@ export default function SchoolBlogDetail() {
   }
 
   return (
-    <div className="relative pt-24 pb-24 bg-brand-bg min-h-screen text-brand-charcoal selection:bg-brand-gold/30 font-sans">
+    <div className="relative pt-40 sm:pt-44 pb-24 bg-brand-bg min-h-screen text-brand-charcoal selection:bg-brand-gold/30 font-sans">
       {/* Scroll Reading Progress Bar Fixed at Viewport Top */}
       <div className="fixed top-0 left-0 w-full z-[9999] h-[3.5px] bg-gray-100 pointer-events-none">
         <div
@@ -249,7 +249,7 @@ export default function SchoolBlogDetail() {
         {/* Two-Column Editorial Reading Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Sticky Sidebar (Table of Contents + Campus Quick CTAs) */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6 order-2 lg:order-1">
+          <aside className="lg:col-span-4 lg:sticky lg:top-36 space-y-6 order-2 lg:order-1">
             {/* Table of Contents Box */}
             {blog.headings && blog.headings.length > 0 && (
               <div className="bg-white rounded-3xl border border-gray-150 p-6 shadow-sm space-y-4">

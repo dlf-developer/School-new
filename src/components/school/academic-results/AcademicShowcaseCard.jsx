@@ -19,7 +19,7 @@ export default function AcademicShowcaseCard({
         isDLWS
           ? 'bg-gradient-to-br from-purple-50/50 via-white to-amber-50/30 border-2 border-brand-purpleDeep/25'
           : 'bg-gradient-to-br from-amber-50/50 via-white to-green-50/40 border-2 border-brand-gold/30'
-      } rounded-3xl shadow-xl overflow-hidden p-6 sm:p-8 lg:p-10 relative transition-all duration-500`}
+      } rounded-3xl shadow-xl overflow-hidden p-4 sm:p-8 lg:p-10 relative transition-all duration-500`}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
@@ -144,7 +144,7 @@ export default function AcademicShowcaseCard({
           {/* Meritorious Achievers List */}
           {currentResult.roster && currentResult.roster.length > 0 && (
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[10px] uppercase font-extrabold tracking-widest text-brand-muted block">
                   Distinction Scholars Roster
                 </span>

@@ -87,7 +87,7 @@ export default function AcademicLegacySections({
       </div>
 
       {/* ── TABS NAVIGATION ── */}
-      <div className="flex justify-center border-b border-gray-200 pb-2 overflow-x-auto scrollbar-none">
+      <div className="flex justify-start sm:justify-center border-b border-gray-200 pb-2 overflow-x-auto no-scrollbar">
         <div className="inline-flex p-1.5 rounded-2xl bg-gray-100/90 gap-1.5 sm:gap-2">
           {!isDLWS && (
             <button

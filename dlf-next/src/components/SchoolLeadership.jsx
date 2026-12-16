@@ -18,7 +18,7 @@ export default function SchoolLeadership() {
   }
 
   return (
-    <div className="pt-28 pb-20 min-h-screen text-brand-charcoal selection:bg-brand-gold/30 font-sans">
+    <div className="pt-40 sm:pt-44 pb-20 min-h-screen text-brand-charcoal selection:bg-brand-gold/30 font-sans">
       <div className="w-[94%] max-w-[1360px] mx-auto px-4 sm:px-6 space-y-12">
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-6">

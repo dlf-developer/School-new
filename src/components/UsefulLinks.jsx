@@ -289,7 +289,7 @@ export default function UsefulLinks() {
     : { primary: '#3b2f7a', vibrant: '#6c57d4', label: 'DLF World School', sub: 'Greater Noida' }
 
   return (
-    <div className="pt-28 pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
+    <div className={`${schoolId ? 'pt-40 sm:pt-44' : 'pt-28'} pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30`}>
       <div className="w-[96%] max-w-[1600px] mx-auto px-4 md:px-12 space-y-10">
 
         {/* Page Header */}

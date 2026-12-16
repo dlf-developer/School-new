@@ -37,7 +37,7 @@ export default function AdmissionsFeeStructure({ theme, currentSchool, onGoToEnq
   return (
     <div className="space-y-8">
       {/* Overview & One-Time Charges Header */}
-      <div className="bg-white rounded-3xl border border-gray-100 p-8 sm:p-10 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl border border-gray-100 p-5 sm:p-8 lg:p-10 shadow-sm space-y-6">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-gray-100 pb-6">
           <div>
             <span className={`text-xs uppercase font-extrabold tracking-widest text-${theme.vibrant}`}>
@@ -94,7 +94,7 @@ export default function AdmissionsFeeStructure({ theme, currentSchool, onGoToEnq
       </div>
 
       {/* Grade Boxes (Accordion revealing tabular fee upon click) */}
-      <div className="bg-white rounded-3xl border border-gray-100 p-8 sm:p-10 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl border border-gray-100 p-5 sm:p-8 lg:p-10 shadow-sm space-y-6">
         <div className="space-y-1">
           <h3 className={`font-serif text-xl sm:text-2xl font-bold text-${theme.primary}`}>
             Select Grade to View Fee Breakdown
@@ -140,7 +140,7 @@ export default function AdmissionsFeeStructure({ theme, currentSchool, onGoToEnq
             onClick={() => setSelectedGrade(null)}
           >
             <div
-              className="relative max-w-lg w-full bg-white rounded-3xl shadow-2xl border border-gray-200 p-6 sm:p-7 space-y-5 animate-in zoom-in-95 duration-200"
+              className="relative max-w-lg w-full max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-gray-200 p-5 sm:p-7 space-y-5 animate-in zoom-in-95 duration-200"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
@@ -168,7 +168,7 @@ export default function AdmissionsFeeStructure({ theme, currentSchool, onGoToEnq
               </div>
 
               {/* 2-Column Clean Table */}
-              <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-2xs">
+              <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-2xs">
                 <table className="w-full text-left border-collapse bg-white">
                   <thead>
                     <tr className={`bg-${theme.primary} text-white text-xs uppercase font-extrabold tracking-wider`}>

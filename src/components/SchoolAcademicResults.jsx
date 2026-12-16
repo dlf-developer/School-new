@@ -54,7 +54,7 @@ export default function SchoolAcademicResults() {
   const activeBoardResults = isDLWS ? dlwsBoardResults2026 : dlpsBoardResults2026
 
   return (
-    <div className="pt-24 pb-20 min-h-screen text-brand-charcoal selection:bg-brand-gold/30 relative overflow-hidden font-sans">
+    <div className="pt-40 sm:pt-44 pb-20 min-h-screen text-brand-charcoal selection:bg-brand-gold/30 relative overflow-hidden font-sans">
       {/* Ambient background decoration */}
       <div
         className={`absolute top-20 left-0 w-96 h-96 rounded-full ${
@@ -69,8 +69,8 @@ export default function SchoolAcademicResults() {
 
       <div className="w-[94%] max-w-[1360px] mx-auto space-y-12">
         {/* ── BREADCRUMB & BACK LINK ── */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-b border-gray-100 pb-4">
-          <nav className="flex items-center gap-2 text-xs font-semibold text-brand-muted">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-b border-gray-100 pb-4">
+          <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold text-brand-muted">
             <Link to="/" className="hover:text-brand-charcoal transition-colors">
               Darbari Lal Foundation
             </Link>

@@ -38,7 +38,7 @@ export default function SchoolAdmissions() {
   const setTab = (id) => setSearchParams({ tab: id })
 
   return (
-    <div className="pt-28 pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
+    <div className="pt-40 sm:pt-44 pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
       <div className="w-[96%] max-w-[1600px] mx-auto px-4 md:px-12 space-y-10">
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-6">
@@ -60,7 +60,7 @@ export default function SchoolAdmissions() {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex gap-2.5 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-2">
           {tabs.map((tab) => {
             const TabIcon = tab.Icon
             const isActive = activeTab === tab.id

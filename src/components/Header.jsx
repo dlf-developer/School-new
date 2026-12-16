@@ -560,9 +560,9 @@ export default function Header() {
       <div
         className={`${!schoolId ? "bg-brand-greenDeep" : `bg-${theme.primary}`} text-brand-bg text-[11px] font-inter tracking-wider py-2 relative z-50 overflow-hidden border-b border-white/10`}
       >
-        <div className="w-[96%] max-w-[1600px] mx-auto px-4 md:px-12 flex justify-between items-center">
+        <div className={`w-[96%] max-w-[1600px] mx-auto ${schoolId ? "px-2 sm:px-4 lg:px-6 xl:px-10" : "px-4 md:px-12"} flex justify-between items-center gap-3`}>
           {/* Left Contact Info */}
-          <div className="flex items-center gap-6 overflow-x-auto no-scrollbar whitespace-nowrap w-full lg:w-auto">
+          <div className="flex items-center gap-6 overflow-x-auto no-scrollbar whitespace-nowrap w-auto">
             <Link
               to="/alumni"
               className="flex items-center gap-1.5 shrink-0 text-white hover:text-brand-gold transition-colors duration-300"
@@ -573,7 +573,7 @@ export default function Header() {
           </div>
 
           {/* Right Portal Anchors */}
-          <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0 font-semibold uppercase tracking-widest text-[10px] text-white">
+          <div className={`${schoolId ? "hidden md:flex items-center gap-2 lg:gap-3 xl:gap-4 text-[9.5px] lg:text-[10px]" : "hidden lg:flex items-center gap-3 xl:gap-4 text-[10px]"} shrink-0 font-semibold uppercase tracking-widest text-white`}>
             <Link
               to="/counselling"
               className="hover:text-brand-gold transition-colors duration-300"
@@ -639,8 +639,10 @@ export default function Header() {
       <header
         id="main-header"
         className={`fixed left-0 w-full z-40 transition-all duration-500 ${
-          !schoolId ? "py-2.5 sm:py-3" : "py-1.5 sm:py-2"
-        } px-2 sm:px-4 md:px-12 ${
+          !schoolId
+            ? "py-2.5 sm:py-3 px-2 sm:px-4 md:px-12"
+            : "py-1.5 sm:py-2 px-2 sm:px-4 lg:px-6 xl:px-10"
+        } ${
           isHeaderScrolled ? "top-0" : "top-9"
         }`}
         style={{
@@ -664,13 +666,13 @@ export default function Header() {
           {/* Dedicated Centered 3-Portal Tab Shelf (School sites only) */}
           {schoolId && (
             <div
-              className={`px-3 sm:px-4 pt-1.5 flex items-end justify-center gap-1 rounded-t-2xl transition-colors duration-300 ${
+              className={`px-2 sm:px-4 pt-1.5 flex items-end justify-center gap-1 sm:gap-1.5 rounded-t-2xl transition-colors duration-300 ${
                 schoolId === "dlf-greater-noida" ? "bg-[#24193f]" : "bg-[#152413]"
               }`}
             >
               <Link
                 to="/"
-                className="px-2.5 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-brand-gold hover:bg-white/5 mb-0.5 rounded-b-lg inline-flex items-center gap-1.5 transition-colors"
+                className="px-2 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-brand-gold hover:bg-white/5 mb-0.5 rounded-b-lg inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
               >
                 <Home className="w-3 h-3 text-brand-gold shrink-0" />
                 <span>DLF Group</span>
@@ -678,10 +680,10 @@ export default function Header() {
 
               <Link
                 to="/school/dlf-sahibabad"
-                className={`inline-flex items-center gap-1.5 transition-colors ${
+                className={`inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                   schoolId === "dlf-sahibabad"
-                    ? "px-3 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-white text-brand-charcoal shadow-sm"
-                    : "px-2.5 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-white hover:bg-white/5 mb-0.5 rounded-b-lg"
+                    ? "px-2.5 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-white text-brand-charcoal shadow-sm"
+                    : "px-2 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-white hover:bg-white/5 mb-0.5 rounded-b-lg"
                 }`}
               >
                 <span className="w-2 h-2 rounded-full bg-brand-greenVibrant shrink-0" />
@@ -691,10 +693,10 @@ export default function Header() {
 
               <Link
                 to="/school/dlf-greater-noida"
-                className={`inline-flex items-center gap-1.5 transition-colors ${
+                className={`inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                   schoolId === "dlf-greater-noida"
-                    ? "px-3 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-white text-brand-charcoal shadow-sm"
-                    : "px-2.5 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-white hover:bg-white/5 mb-0.5 rounded-b-lg"
+                    ? "px-2.5 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-white text-brand-charcoal shadow-sm"
+                    : "px-2 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-white hover:bg-white/5 mb-0.5 rounded-b-lg"
                 }`}
               >
                 <span className="w-2 h-2 rounded-full bg-brand-purpleVibrant shrink-0" />
@@ -737,7 +739,7 @@ export default function Header() {
                 </div>
               ) : (
                 <>
-                  <div className="w-9 h-9 sm:w-12 sm:h-12 bg-white rounded-xl flex items-center justify-center shadow-md overflow-hidden shrink-0 border border-gray-100">
+                  <div className="w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 bg-white rounded-xl flex items-center justify-center shadow-md overflow-hidden shrink-0 border border-gray-100">
                     <img
                       src="/media/images/dlf-crest.webp"
                       alt="DLF Crest"
@@ -745,19 +747,19 @@ export default function Header() {
                     />
                   </div>
                   {schoolId === "dlf-sahibabad" ? (
-                    <div className="h-5 sm:h-[29px] min-w-0 flex items-center">
+                    <div className="h-4.5 sm:h-[26px] md:h-[29px] min-w-0 flex items-center">
                       <img
                         src="/media/images/dlps-logo.webp"
                         alt="DLF Public School"
-                        className="h-full w-auto max-w-full object-contain object-left max-h-5 sm:max-h-[29px]"
+                        className="h-full w-auto max-w-full object-contain object-left max-h-4.5 sm:max-h-[26px] md:max-h-[29px]"
                       />
                     </div>
                   ) : schoolId === "dlf-greater-noida" ? (
-                    <div className="h-5.5 sm:h-8 min-w-0 flex items-center">
+                    <div className="h-5 sm:h-7 md:h-8 min-w-0 flex items-center">
                       <img
                         src="/media/dlws-logo.webp"
                         alt="DLF World School"
-                        className="h-full w-auto max-w-full object-contain object-left max-h-5.5 sm:max-h-8"
+                        className="h-full w-auto max-w-full object-contain object-left max-h-5 sm:max-h-7 md:max-h-8"
                       />
                     </div>
                   ) : (
@@ -782,7 +784,7 @@ export default function Header() {
 
           {/* Desktop Nav Menu */}
           <nav
-            className={`hidden lg:flex items-center ${schoolId ? "gap-4 xl:gap-5 text-[11.5px]" : "gap-6 xl:gap-8 text-[13px]"} font-semibold ${!schoolId ? "text-white/95" : "text-brand-charcoal/95"}`}
+            className={`hidden lg:flex items-center ${schoolId ? "gap-3 xl:gap-5 text-[11px] xl:text-[12px] whitespace-nowrap" : "gap-6 xl:gap-8 text-[13px]"} font-semibold ${!schoolId ? "text-white/95" : "text-brand-charcoal/95"}`}
           >
             {/* Menu 1: Group / Portal Level Info */}
             {!schoolId && (
@@ -1134,13 +1136,13 @@ export default function Header() {
           </nav>
 
           {/* Navigation Actions */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className={`hidden lg:flex items-center ${schoolId ? "gap-2 xl:gap-3" : "gap-3"}`}>
             {schoolId ? (
               <>
                 {/* [Virtual Tour] Button strictly on School Website */}
                 <Link
                   to={`/school/${schoolId}/virtual-tour`}
-                  className="bg-transparent hover:bg-brand-gold/10 text-brand-gold hover:text-brand-goldlight px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-2 border border-brand-gold/50 hover:border-brand-gold shrink-0 cursor-pointer"
+                  className="bg-transparent hover:bg-brand-gold/10 text-brand-gold hover:text-brand-goldlight px-3 xl:px-4 py-2 rounded-xl text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-1.5 xl:gap-2 border border-brand-gold/50 hover:border-brand-gold shrink-0 cursor-pointer whitespace-nowrap"
                 >
                   <Video className="w-3.5 h-3.5 text-brand-gold shrink-0" />
                   <span>Virtual Tour</span>
@@ -1148,7 +1150,7 @@ export default function Header() {
 
                 <Link
                   to={`/school/${schoolId}/admissions`}
-                  className={`bg-${theme.primary} text-white hover:bg-${theme.vibrant} px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md flex items-center gap-2 relative overflow-hidden group shrink-0`}
+                  className={`bg-${theme.primary} text-white hover:bg-${theme.vibrant} px-3.5 xl:px-5 py-2 rounded-xl text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md flex items-center gap-1.5 xl:gap-2 relative overflow-hidden group shrink-0 whitespace-nowrap`}
                 >
                   <span className="relative z-10">
                     Admissions Open
@@ -1625,6 +1627,48 @@ export default function Header() {
                   >
                     Knowledge Centre
                   </Link>
+                  <Link
+                    to="/news"
+                    onClick={() =>
+                      setIsMobileMenuOpen(false)
+                    }
+                    className={`hover:text-${theme.vibrant} block py-1`}
+                  >
+                    School in News
+                  </Link>
+                  <Link
+                    to={`/school/${schoolId}/useful-links`}
+                    onClick={() =>
+                      setIsMobileMenuOpen(false)
+                    }
+                    className={`hover:text-${theme.vibrant} block py-1`}
+                  >
+                    Useful Links
+                  </Link>
+                  <Link
+                    to="/alumni"
+                    onClick={() =>
+                      setIsMobileMenuOpen(false)
+                    }
+                    className={`hover:text-${theme.vibrant} block py-1`}
+                  >
+                    Alumni Network
+                  </Link>
+                  <a
+                    href={
+                      schoolId === "dlf-greater-noida"
+                        ? "https://forms.edunexttechnologies.com/forms/dlws/recruitment/"
+                        : "https://forms.edunexttechnologies.com/forms/dlps/recruitment/"
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      setIsMobileMenuOpen(false)
+                    }
+                    className={`hover:text-${theme.vibrant} block py-1`}
+                  >
+                    Careers
+                  </a>
                   <Link
                     to="/counselling"
                     onClick={() =>

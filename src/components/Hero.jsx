@@ -110,7 +110,7 @@ export default function Hero() {
       className={`relative flex items-center overflow-hidden bg-black ${
         !schoolId
           ? 'h-[340px] sm:h-[480px] md:h-auto md:min-h-screen pt-24 sm:pt-24 md:pt-20 pb-4 md:pb-16'
-          : 'min-h-[92vh] sm:min-h-screen pt-16 sm:pt-20 pb-16'
+          : 'min-h-[92vh] sm:min-h-screen pt-36 sm:pt-44 pb-20 sm:pb-16'
       }`}
     >
       {/* Background Video (Master Video, DLWS Video, or DLPS YouTube loop) */}
@@ -173,16 +173,16 @@ export default function Hero() {
         </div>
       )}
 
-      <div className="w-[96%] max-w-[1600px] mx-auto px-4 md:px-12 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className={`w-[96%] max-w-[1600px] mx-auto ${schoolId ? 'px-2 sm:px-4 lg:px-8' : 'px-4 md:px-12'} relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center`}>
         {/* Frosted Glass Container around Left Content */}
         {schoolId && (
           <div 
             ref={heroLeftRef} 
-            className="lg:col-span-7 xl:col-span-8 max-w-xl lg:max-w-[560px] space-y-6 sm:space-y-7 bg-white/10 backdrop-blur-xl p-6 sm:p-10 rounded-3xl border border-white/20 shadow-2xl relative order-2 lg:order-1"
+            className="lg:col-span-7 xl:col-span-8 max-w-xl lg:max-w-[560px] space-y-5 sm:space-y-6 bg-white/10 backdrop-blur-xl p-5 sm:p-8 lg:p-10 rounded-3xl border border-white/20 shadow-2xl relative order-2 lg:order-1"
           >
             {/* Logo Identity Block — above heading */}
-            <div ref={statsRef} className="flex items-center gap-3.5 sm:gap-4">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white flex items-center justify-center shadow-lg overflow-hidden border border-white/20 shrink-0">
+            <div ref={statsRef} className="flex items-center gap-3 sm:gap-4">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-2xl bg-white flex items-center justify-center shadow-lg overflow-hidden border border-white/20 shrink-0">
                 <img 
                   src="/media/images/dlf-crest.webp" 
                   alt={`${currentSchool?.name} Crest`} 
@@ -206,7 +206,7 @@ export default function Hero() {
             </div>
 
             {/* Heading */}
-            <h2 ref={headingRef} className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] leading-[1.15] text-white font-bold tracking-tight">
+            <h2 ref={headingRef} className="font-serif text-[1.85rem] sm:text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.15] text-white font-bold tracking-tight">
               {schoolId === 'dlf-sahibabad' ? (
                 <>
                   <span className="hero-line block">A Thinking <span className={`italic text-${theme.accent} font-normal`}>School</span></span>

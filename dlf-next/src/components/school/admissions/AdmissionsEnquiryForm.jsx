@@ -10,7 +10,7 @@ export default function AdmissionsEnquiryForm({ theme, currentSchool }) {
   return (
     <div className="space-y-8">
       {/* ── UNIFIED OFFICIAL EDUNEXT ENQUIRY & REGISTRATION CARD ── */}
-      <div className="bg-white rounded-3xl border-2 border-brand-gold/30 shadow-xl overflow-hidden p-6 sm:p-8 lg:p-10 space-y-6">
+      <div className="bg-white rounded-3xl border-2 border-brand-gold/30 shadow-xl overflow-hidden p-5 sm:p-8 lg:p-10 space-y-6">
         {/* Card Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-gray-100 pb-5">
           <div className="space-y-1.5 max-w-2xl">
@@ -80,13 +80,13 @@ export default function AdmissionsEnquiryForm({ theme, currentSchool }) {
 
         {/* Embedded iFrame Container with iOS Touch scrolling enhancements */}
         <div 
-          className="relative w-full rounded-2xl overflow-hidden border border-gray-200 bg-white min-h-[750px] sm:min-h-[1050px] shadow-inner"
+          className="relative w-full rounded-2xl overflow-hidden border border-gray-200 bg-white min-h-[560px] sm:min-h-[900px] lg:min-h-[1050px] shadow-inner"
           style={{ WebkitOverflowScrolling: 'touch', overflowY: 'auto', touchAction: 'pan-y' }}
         >
           <iframe
             src={enquiryUrl}
             title={`${currentSchool?.name || 'DLF School'} Dynamic Admission Enquiry Form`}
-            className="w-full min-h-[750px] sm:min-h-[1050px] border-0"
+            className="w-full min-h-[560px] sm:min-h-[900px] lg:min-h-[1050px] border-0"
             loading="lazy"
             scrolling="yes"
             tabIndex={0}

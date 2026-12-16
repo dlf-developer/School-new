@@ -87,7 +87,7 @@ export default function SchoolBlogListing() {
     : paginatedBlogs
 
   return (
-    <div className="pt-24 pb-20 bg-brand-bg min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
+    <div className="pt-40 sm:pt-44 pb-20 bg-brand-bg min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
       <div className="w-[96%] max-w-[1600px] mx-auto px-4 md:px-12 space-y-12">
         {/* Breadcrumb & Clean Page Header */}
         <div className="space-y-4 pt-4 border-b border-gray-200 pb-6">

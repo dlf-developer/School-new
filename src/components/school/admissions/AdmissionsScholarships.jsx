@@ -8,7 +8,7 @@ export default function AdmissionsScholarships({ theme, currentSchool }) {
   return (
     <div className="space-y-10">
       {/* Overview & Philosophy Header Card */}
-      <div className="bg-white rounded-3xl border border-gray-100 p-8 sm:p-10 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl border border-gray-100 p-5 sm:p-8 lg:p-10 shadow-sm space-y-6">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-b border-gray-100 pb-6">
           <div className="space-y-2 max-w-3xl">
             <span className={`text-xs uppercase font-extrabold tracking-widest text-${theme.vibrant}`}>
@@ -24,7 +24,7 @@ export default function AdmissionsScholarships({ theme, currentSchool }) {
             </p>
           </div>
 
-          <div className="bg-gradient-to-br from-brand-gold/20 via-brand-gold/10 to-transparent p-5 rounded-2xl border border-brand-gold/30 shrink-0 text-center space-y-1 min-w-[240px]">
+          <div className="bg-gradient-to-br from-brand-gold/20 via-brand-gold/10 to-transparent p-5 rounded-2xl border border-brand-gold/30 shrink-0 text-center space-y-1 w-full sm:w-auto sm:min-w-[240px]">
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-brand-charcoal block">
               Dispersed Last Academic Year
             </span>
@@ -96,8 +96,9 @@ export default function AdmissionsScholarships({ theme, currentSchool }) {
               </ul>
             </div>
 
-            <div className="p-3.5 bg-white border border-gray-200 rounded-xl text-[11px] text-brand-charcoal font-inter font-semibold">
-              🏆 Enquire for the Sports Application Form at the Fee Department.
+            <div className="p-3.5 bg-white border border-gray-200 rounded-xl text-[11px] text-brand-charcoal font-inter font-semibold flex items-center gap-2">
+              <Trophy className="w-4 h-4 text-brand-gold shrink-0" />
+              <span>Enquire for the Sports Application Form at the Fee Department.</span>
             </div>
           </div>
         </div>
@@ -105,7 +106,7 @@ export default function AdmissionsScholarships({ theme, currentSchool }) {
 
       {/* Section 3: Sponsored Scholarships Grid (DLPS Specific, or general) */}
       {!isDLWS && (
-        <div className="bg-white rounded-3xl border border-gray-100 p-8 sm:p-10 shadow-sm space-y-6">
+        <div className="bg-white rounded-3xl border border-gray-100 p-5 sm:p-8 lg:p-10 shadow-sm space-y-6">
           <div>
             <span className={`text-xs uppercase font-extrabold tracking-widest text-${theme.vibrant}`}>
               Memorial &amp; Excellence Trophies
@@ -145,7 +146,7 @@ export default function AdmissionsScholarships({ theme, currentSchool }) {
       )}
 
       {/* Section 4: Concessions (4 Categories) */}
-      <div className="bg-white rounded-3xl border border-gray-100 p-8 sm:p-10 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl border border-gray-100 p-5 sm:p-8 lg:p-10 shadow-sm space-y-6">
         <div>
           <span className={`text-xs uppercase font-extrabold tracking-widest text-${theme.vibrant}`}>
             Special Benefits

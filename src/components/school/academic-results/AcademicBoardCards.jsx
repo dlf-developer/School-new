@@ -16,7 +16,7 @@ export default function AcademicBoardCards({
             isDLWS
               ? 'bg-gradient-to-br from-purple-50/50 via-white to-amber-50/30 border-2 border-brand-purpleDeep/25'
               : 'bg-gradient-to-br from-amber-50/50 via-white to-green-50/40 border-2 border-brand-gold/30'
-          } rounded-3xl shadow-xl overflow-hidden p-6 sm:p-8 lg:p-10 relative`}
+          } rounded-3xl shadow-xl overflow-hidden p-4 sm:p-8 lg:p-10 relative`}
         >
           <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
             {/* Left Column: Official Poster with Click-to-Enlarge Lightbox */}
@@ -46,7 +46,7 @@ export default function AcademicBoardCards({
                 <div
                   className={`absolute top-3 left-3 ${
                     isDLWS ? 'bg-brand-purpleDeep/95' : 'bg-brand-greenDeep/95'
-                  } backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md border border-white/20`}
+                  } backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md border border-white/20 max-w-[calc(100%-1.5rem)] truncate`}
                 >
                   {card.grade || card.shortLabel} &bull; 2026 Declaration
                 </div>
@@ -144,7 +144,7 @@ export default function AcademicBoardCards({
               {/* Meritorious Achievers List */}
               {card.roster && card.roster.length > 0 && (
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[10px] uppercase font-extrabold tracking-widest text-brand-muted block">
                       Distinction Scholars Roster
                     </span>

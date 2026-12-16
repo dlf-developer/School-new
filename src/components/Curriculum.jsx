@@ -32,7 +32,7 @@ export default function Curriculum({ isHomePage = false }) {
     <section
       id="curriculum"
       className={`${
-        isHomePage ? 'py-8 sm:py-10' : 'pt-36 sm:pt-40 pb-16'
+        isHomePage ? 'py-8 sm:py-10' : 'pt-40 sm:pt-44 pb-16'
       } bg-transparent relative overflow-hidden text-brand-charcoal selection:bg-brand-gold/30 font-sans`}
     >
       {/* Ambient Glow */}
