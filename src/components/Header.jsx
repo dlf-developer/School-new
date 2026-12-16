@@ -638,7 +638,9 @@ export default function Header() {
       {/* MAIN NAVIGATION BAR */}
       <header
         id="main-header"
-        className={`fixed left-0 w-full z-40 transition-all duration-500 py-1.5 sm:py-2 px-2 sm:px-4 md:px-12 ${
+        className={`fixed left-0 w-full z-40 transition-all duration-500 ${
+          !schoolId ? "py-2.5 sm:py-3" : "py-1.5 sm:py-2"
+        } px-2 sm:px-4 md:px-12 ${
           isHeaderScrolled ? "top-0" : "top-9"
         }`}
         style={{
@@ -653,59 +655,61 @@ export default function Header() {
             !schoolId
               ? isHeaderScrolled
                 ? "bg-brand-greenDeep border-white/10 text-white shadow-lg"
-                : "bg-brand-greenDeep border-white/15 text-white/95 shadow-md"
+                : "bg-brand-greenDeep/90 backdrop-blur-lg border-white/15 text-white/90 shadow-md"
               : isHeaderScrolled
                 ? "bg-white shadow-md border-brand-greenDeep/10 text-brand-charcoal"
                 : "bg-white/95 backdrop-blur-md border-white/20 shadow-sm text-brand-charcoal"
           }`}
         >
-          {/* Dedicated Centered 3-Portal Tab Shelf */}
-          <div
-            className={`px-3 sm:px-4 pt-1.5 flex items-end justify-center gap-1 rounded-t-2xl transition-colors duration-300 ${
-              schoolId === "dlf-greater-noida" ? "bg-[#24193f]" : "bg-[#152413]"
-            }`}
-          >
-            <Link
-              to="/"
-              className={`inline-flex items-center gap-1.5 transition-colors ${
-                !schoolId
-                  ? "px-3 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-brand-greenDeep text-brand-gold shadow-sm"
-                  : "px-2.5 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-brand-gold hover:bg-white/5 mb-0.5 rounded-b-lg"
+          {/* Dedicated Centered 3-Portal Tab Shelf (School sites only) */}
+          {schoolId && (
+            <div
+              className={`px-3 sm:px-4 pt-1.5 flex items-end justify-center gap-1 rounded-t-2xl transition-colors duration-300 ${
+                schoolId === "dlf-greater-noida" ? "bg-[#24193f]" : "bg-[#152413]"
               }`}
             >
-              <Home className="w-3 h-3 text-brand-gold shrink-0" />
-              <span>DLF Group</span>
-            </Link>
+              <Link
+                to="/"
+                className="px-2.5 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-brand-gold hover:bg-white/5 mb-0.5 rounded-b-lg inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Home className="w-3 h-3 text-brand-gold shrink-0" />
+                <span>DLF Group</span>
+              </Link>
 
-            <Link
-              to="/school/dlf-sahibabad"
-              className={`inline-flex items-center gap-1.5 transition-colors ${
-                schoolId === "dlf-sahibabad"
-                  ? "px-3 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-white text-brand-charcoal shadow-sm"
-                  : "px-2.5 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-white hover:bg-white/5 mb-0.5 rounded-b-lg"
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-brand-greenVibrant shrink-0" />
-              <span className="sm:hidden">DLPS</span>
-              <span className="hidden sm:inline">DLF Public School</span>
-            </Link>
+              <Link
+                to="/school/dlf-sahibabad"
+                className={`inline-flex items-center gap-1.5 transition-colors ${
+                  schoolId === "dlf-sahibabad"
+                    ? "px-3 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-white text-brand-charcoal shadow-sm"
+                    : "px-2.5 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-white hover:bg-white/5 mb-0.5 rounded-b-lg"
+                }`}
+              >
+                <span className="w-2 h-2 rounded-full bg-brand-greenVibrant shrink-0" />
+                <span className="sm:hidden">DLPS</span>
+                <span className="hidden sm:inline">DLF Public School</span>
+              </Link>
 
-            <Link
-              to="/school/dlf-greater-noida"
-              className={`inline-flex items-center gap-1.5 transition-colors ${
-                schoolId === "dlf-greater-noida"
-                  ? "px-3 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-white text-brand-charcoal shadow-sm"
-                  : "px-2.5 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-white hover:bg-white/5 mb-0.5 rounded-b-lg"
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-brand-purpleVibrant shrink-0" />
-              <span className="sm:hidden">DLWS</span>
-              <span className="hidden sm:inline">DLF World School</span>
-            </Link>
-          </div>
+              <Link
+                to="/school/dlf-greater-noida"
+                className={`inline-flex items-center gap-1.5 transition-colors ${
+                  schoolId === "dlf-greater-noida"
+                    ? "px-3 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-white text-brand-charcoal shadow-sm"
+                    : "px-2.5 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-white hover:bg-white/5 mb-0.5 rounded-b-lg"
+                }`}
+              >
+                <span className="w-2 h-2 rounded-full bg-brand-purpleVibrant shrink-0" />
+                <span className="sm:hidden">DLWS</span>
+                <span className="hidden sm:inline">DLF World School</span>
+              </Link>
+            </div>
+          )}
 
           {/* Main Navbar Row */}
-          <div className="px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 rounded-b-2xl relative">
+          <div
+            className={`px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 relative ${
+              schoolId ? "rounded-b-2xl" : "rounded-2xl"
+            }`}
+          >
             {/* Brand Crest Logo & Text */}
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial">
             <Link
