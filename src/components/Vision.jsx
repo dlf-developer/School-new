@@ -134,10 +134,12 @@ export default function Vision() {
           {/* School Leadership Footer with Principal/School Head Desk Link */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-gray-100">
             <div className="flex items-center gap-3">
-              <div className={`w-10 h-10 rounded-full border border-${theme.primary}/20 overflow-hidden shrink-0 bg-${theme.primary}/10 flex items-center justify-center`}>
-                <span className={`text-${theme.primary} font-bold text-xs font-serif`}>
-                  {isDLWS ? 'RJ' : 'SJ'}
-                </span>
+              <div className={`w-11 h-11 rounded-full border border-${theme.primary}/20 overflow-hidden shrink-0 bg-${theme.primary}/10 flex items-center justify-center shadow-xs`}>
+                <img
+                  src={isDLWS ? '/media/images/ruchi-jain.webp' : '/media/images/seema-jerath.webp'}
+                  alt={isDLWS ? 'Ruchi Jain - School Head' : 'Dr. Seema Jerath - Principal'}
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
               <div>
                 <h4 className={`font-serif font-bold text-${theme.primary} text-xs sm:text-sm`}>

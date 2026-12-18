@@ -18,7 +18,7 @@ export default function CurriculumCambridgePathway({ theme, currentSchool }) {
               <Globe className="w-3.5 h-3.5" /> Authorised Cambridge International School
             </span>
             <span className="inline-flex items-center gap-1 bg-brand-gold/20 text-brand-charcoal px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider border border-brand-gold/30">
-              Cambridge International &bull; S-KG to Class IX
+              Cambridge International &bull; Class I to Class IX Onwards
             </span>
           </div>
 
@@ -34,8 +34,8 @@ export default function CurriculumCambridgePathway({ theme, currentSchool }) {
           </div>
 
           <p className="text-xs sm:text-sm text-brand-muted leading-relaxed font-inter font-medium">
-            We offer the globally recognised Cambridge Assessment International Education curriculum from S-KG through
-            Class IX, with higher grades being added progressively each year. Through enquiry-based learning and
+            We offer the globally recognised Cambridge Assessment International Education curriculum from Class I through
+            Class IX Onwards, with higher grades being added progressively each year. Through enquiry-based learning and
             international benchmarks, students develop confidence, creativity, critical thinking, and a global outlook.
             Here, learners are not just prepared for examinations — they are prepared for the world beyond classrooms.
           </p>
@@ -211,14 +211,14 @@ export default function CurriculumCambridgePathway({ theme, currentSchool }) {
             The Cambridge Pathway at {currentSchool?.name || 'DLF Public School'}
           </h4>
           <p className="text-xs sm:text-sm text-brand-muted font-medium">
-            A seamless, progressive academic journey — Class S-KG through A Levels
+            A seamless, progressive academic journey — Class I through A Levels
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
               stage: 'Cambridge Primary',
-              grades: 'Classes S-KG – V',
+              grades: 'Class I - V',
               focus: 'Foundations in literacy, numeracy, and active inquiry',
               desc: 'Focuses on developing foundational literacy, numeracy, and scientific curiosity in young learners.',
             },
@@ -531,46 +531,47 @@ export default function CurriculumCambridgePathway({ theme, currentSchool }) {
         </div>
 
         <div className="space-y-3">
-          {[
+          {
+          [
             {
-              q: '1. Is Cambridge accepted in India?',
-              a: 'Yes. Cambridge IGCSE is recognised by the Association of Indian Universities (AIU) and accepted by CBSE, ISC, State Boards, and universities across India and abroad.',
+              q: "1. Is Cambridge accepted in India?",
+              a: "Yes. The Association of Indian Universities (AIU) recognises passes in five Cambridge IGCSE subjects, including English Language, as equivalent to Class X. Cambridge International A Levels are recognised as equivalent to Class XII. Students can move to CBSE, ISC, or State Boards for Class XI, subject to each board’s admission rules, and Cambridge qualifications are accepted by universities across India and abroad.",
             },
             {
-              q: '2. Can Cambridge students prepare for JEE or NEET?',
-              a: 'Absolutely. Students can pursue JEE, NEET, CUET, UPSC, NDA, and other competitive examinations with the right subject choices and academic planning.',
+              q: "2. Can Cambridge students prepare for JEE or NEET?",
+              a: "Yes. Students can pursue JEE, NEET, CUET, and NDA after completing Class XII or an equivalent qualification such as Cambridge A Levels, with the right subject choices and academic planning. IGCSE alone is equivalent to Class X, so it is not sufficient for these examinations. UPSC Civil Services can be taken after graduation. Our academic team guides families on subject choices early, so that every option stays open.",
             },
             {
-              q: '3. What is the Cambridge Checkpoint?',
-              a: 'Checkpoint is an internationally benchmarked assessment conducted in Classes V and VIII that evaluates student understanding in English, Mathematics, and Science.',
+              q: "3. What is the Cambridge Checkpoint?",
+              a: "Checkpoint is an internationally benchmarked assessment taken at the end of Classes V and VIII. It evaluates student understanding in English, Mathematics, and Science. The papers are set and marked by Cambridge in the UK, not by the school, and every child receives a personalised Statement of Achievement showing strengths and areas for growth.",
             },
             {
-              q: '4. How is Cambridge different from traditional boards?',
-              a: 'Cambridge focuses on conceptual understanding, application, research, analysis, discussion, and real-world problem-solving rather than rote learning.',
+              q: "4. How is Cambridge different from traditional boards?",
+              a: "Cambridge places strong emphasis on conceptual understanding, application, research, analysis, discussion, and real-world problem-solving. Assessments are benchmarked internationally, and students have more flexibility in choosing subjects in the senior classes. At DLF Public School, both our CBSE and Cambridge classrooms share one belief: children should learn how to think, not what to think.",
             },
             {
-              q: '5. How many subjects does a student study in IGCSE?',
-              a: 'Typically, students opt for 7–9 subjects, including core and elective choices tailored to their interests and future goals.',
+              q: "5. How many subjects does a student study in IGCSE?",
+              a: "Typically, students opt for 7–9 subjects. These include core subjects such as English, Mathematics, and the Sciences, along with electives from Languages, Humanities, and Commerce and Technology, tailored to their interests and future goals.",
             },
             {
-              q: '6. Are Cambridge classrooms more interactive?',
-              a: 'Yes. Students actively participate through discussions, presentations, experiments, collaborative projects, and inquiry-driven learning experiences.',
+              q: "6. Are Cambridge classrooms more interactive?",
+              a: "Yes. Students actively participate through discussions, presentations, experiments, collaborative projects, and inquiry-driven learning experiences. They are encouraged to question, not just to answer.",
             },
             {
-              q: '7. Can students shift to another board later?',
-              a: 'Yes. Students can smoothly transition to CBSE, ISC, State Boards, or continue with Cambridge AS & A Levels.',
+              q: "7. Can students shift to another board later?",
+              a: "Yes. After completing IGCSE, students can move to CBSE, ISC, or State Boards, or continue with Cambridge AS & A Levels. DLF Public School currently offers Cambridge from Class I to Class IX, with higher classes being added each year. Each board has its own admission rules, so we advise families to plan subject choices with our academic team in advance.",
             },
             {
-              q: '8. Is Cambridge suitable for students moving abroad?',
-              a: 'Absolutely. Cambridge qualifications are internationally portable and recognised in over 160 countries worldwide.',
+              q: "8. Is Cambridge suitable for students moving abroad?",
+              a: "Yes. Cambridge programmes are offered by schools in around 160 countries, and Cambridge qualifications are recognised by universities and employers worldwide. This makes it easier for children to continue their learning if the family relocates.",
             },
             {
-              q: '9. Are examinations conducted in school?',
-              a: 'Yes. As an authorised Cambridge examination centre, all Cambridge examinations are conducted at our campus under international standards and protocols.',
+              q: "9. Are examinations conducted in school?",
+              a: "Yes. DLF Public School is an authorised Cambridge examination centre, so Cambridge examinations are conducted on our campus under international standards and protocols. Answer scripts are marked independently by Cambridge.",
             },
             {
-              q: '10. What kind of learner does Cambridge develop?',
-              a: 'Cambridge nurtures learners who are confident, responsible, reflective, innovative, and engaged — young people prepared not only for examinations, but for life itself.',
+              q: "10. What kind of learner does Cambridge develop?",
+              a: "Cambridge nurtures learners who are confident, responsible, reflective, innovative, and engaged: young people prepared not only for examinations, but for life itself.",
             },
           ].map((faq, fIdx) => (
             <details

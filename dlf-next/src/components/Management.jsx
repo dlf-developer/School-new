@@ -158,7 +158,7 @@ export default function Management() {
                           <img 
                             src={person.image} 
                             alt={person.name} 
-                            className="w-full h-full object-cover rounded-xl"
+                            className="w-full h-full object-cover object-top rounded-xl"
                           />
                         ) : (
                           <div className="absolute inset-0 flex flex-col items-center justify-center p-4 pointer-events-none bg-brand-bg/90">

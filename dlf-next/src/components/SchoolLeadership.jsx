@@ -49,10 +49,10 @@ export default function SchoolLeadership() {
 
             {/* Left Column: Photo & Key Badges */}
             <div className="p-6 sm:p-8 lg:p-10 lg:col-span-5 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-gray-150 bg-gradient-to-b from-gray-50/80 to-white">
-              <div className="relative group mb-6 w-full max-w-[280px] sm:max-w-[340px]">
-                <div className="w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-brand-gold/40">
+              <div className="relative group mb-6 w-full max-w-[300px] sm:max-w-[360px]">
+                <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-brand-gold/40">
                   <img
-                    src="/images/seema-jerath.jpg"
+                    src="/media/images/seema-jerath.webp"
                     alt="Dr. Seema Jerath - Principal, DLF Public School"
                     className="w-full h-full object-cover object-top"
                   />
@@ -144,37 +144,80 @@ export default function SchoolLeadership() {
             </div>
           </div>
         ) : (
-          /* DLWS Greater Noida Leadership */
-          <div className="bg-white rounded-3xl border-2 border-brand-purpleDeep/25 shadow-xl overflow-hidden p-8 lg:p-10 space-y-6">
-            <div className="space-y-2">
-              <span className="text-xs uppercase tracking-widest font-extrabold text-brand-purpleVibrant">
-                Academic Direction
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-black text-brand-purpleDeep">
-                DLF World School Leadership &amp; Mentors
+          /* DLWS Greater Noida School Head: Ruchi Jain */
+          <div className="bg-white rounded-3xl border-2 border-brand-purpleDeep/25 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative">
+            <div className={`absolute top-0 left-0 w-full h-1.5 lg:w-2 lg:h-full bg-${theme.primary}`} />
+
+            {/* Left Column: Photo & Identity */}
+            <div className="p-6 sm:p-8 lg:p-10 lg:col-span-5 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-gray-150 bg-gradient-to-b from-purple-50/40 to-white">
+              <div className="relative group mb-6 w-full max-w-[320px] sm:max-w-[380px]">
+                <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-brand-purpleDeep/30">
+                  <img
+                    src="/media/images/ruchi-jain.webp"
+                    alt="Ruchi Jain - School Head, DLF World School"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 bg-brand-purpleDeep text-brand-gold text-[10px] sm:text-[11px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-xl border border-brand-gold/40 whitespace-nowrap flex items-center gap-1.5">
+                  <Award className="w-3.5 h-3.5 text-brand-gold" />
+                  <span>School Head &bull; DLWS</span>
+                </div>
+              </div>
+
+              <h3 className="font-serif text-2xl sm:text-3xl font-black text-brand-charcoal text-center mt-3">
+                Ruchi Jain
               </h3>
-              <p className="text-xs sm:text-sm text-brand-muted leading-relaxed font-inter font-medium max-w-3xl">
-                Led by forward-looking academic visionaries who combine global curriculum standards with progressive child-centric development.
+              <p className={`text-xs sm:text-sm font-bold text-${theme.vibrant} text-center mt-0.5 font-inter`}>
+                School Head, DLF World School
+              </p>
+              <p className="text-[11px] sm:text-xs text-brand-muted text-center mt-1 font-inter">
+                Darbari Lal Foundation World School &bull; Greater Noida
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-              <div className="bg-purple-50/40 p-6 rounded-2xl border border-purple-100 space-y-3">
-                <span className="text-[10px] font-black uppercase tracking-widest text-brand-purpleVibrant px-3 py-1 rounded-full bg-brand-purpleDeep/10 inline-block">
-                  Institutional Governance
+
+            {/* Right Column: Academic Direction & Highlights */}
+            <div className="p-6 sm:p-8 lg:p-10 lg:col-span-7 space-y-6">
+              <div className="space-y-2">
+                <span className="text-xs uppercase tracking-widest font-extrabold text-brand-purpleVibrant">
+                  Academic Direction
                 </span>
-                <h4 className="font-serif text-xl font-bold text-brand-charcoal">Design Thinking &amp; STEM Leadership</h4>
-                <p className="text-xs text-brand-muted leading-relaxed font-inter">
-                  Directing Greater Noida's premier technology-enabled campus with high-end robotics laboratories, experiential maker spaces, and student-first learning.
+                <h4 className="font-serif text-2xl sm:text-3xl font-black text-brand-purpleDeep">
+                  From the School Head's Desk
+                </h4>
+                <p className="text-xs sm:text-sm text-brand-charcoal/85 leading-relaxed font-inter font-medium">
+                  Every school has a story which is written not merely through the passage of time, but through the lives it shapes, the values it nurtures, and the aspirations it inspires. At DLF World School, education is viewed as a transformative journey—empowering young learners to think independently, act ethically, and build purposeful lives anchored in character, courage, and kindness.
                 </p>
               </div>
-              <div className="bg-purple-50/40 p-6 rounded-2xl border border-purple-100 space-y-3">
-                <span className="text-[10px] font-black uppercase tracking-widest text-brand-purpleVibrant px-3 py-1 rounded-full bg-brand-purpleDeep/10 inline-block">
-                  Pedagogical Mastery
-                </span>
-                <h4 className="font-serif text-xl font-bold text-brand-charcoal">Global Curriculum Mentorship</h4>
-                <p className="text-xs text-brand-muted leading-relaxed font-inter">
-                  Educators trained under international pedagogical frameworks, instilling analytical reasoning, sustainability stewardship, and multi-disciplinary mastery.
-                </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-purple-50/40 p-5 rounded-2xl border border-purple-100 space-y-2">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-purpleVibrant px-3 py-1 rounded-full bg-brand-purpleDeep/10 inline-block">
+                    Institutional Governance
+                  </span>
+                  <h5 className="font-serif text-lg font-bold text-brand-charcoal">Design Thinking &amp; STEM Leadership</h5>
+                  <p className="text-xs text-brand-muted leading-relaxed font-inter">
+                    Directing Greater Noida's premier technology-enabled campus with robotics laboratories, experiential maker spaces, and student-first learning.
+                  </p>
+                </div>
+                <div className="bg-purple-50/40 p-5 rounded-2xl border border-purple-100 space-y-2">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-brand-purpleVibrant px-3 py-1 rounded-full bg-brand-purpleDeep/10 inline-block">
+                    Pedagogical Mastery
+                  </span>
+                  <h5 className="font-serif text-lg font-bold text-brand-charcoal">Inclusive &amp; Holistic Growth</h5>
+                  <p className="text-xs text-brand-muted leading-relaxed font-inter">
+                    Ensuring every learner feels respected, encouraged, and valued across scholarship, arts, sports, innovation, and community service.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  to={`/school/${activeBranch}/principal-desk`}
+                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-${theme.primary} text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity shadow-sm`}
+                >
+                  <span>Read Message From School Head's Desk</span>
+                  <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
+                </Link>
               </div>
             </div>
           </div>

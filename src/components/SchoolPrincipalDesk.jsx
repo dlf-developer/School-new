@@ -67,26 +67,48 @@ export default function SchoolPrincipalDesk() {
           </div>
         </div>
 
-        {/* Quote Banner */}
+        {/* Portrait + Quote Banner */}
         <div className="max-w-5xl mx-auto">
-          <div className={`bg-${theme.primary}/5 border-l-4 border-${theme.primary} rounded-r-3xl p-8 sm:p-10 space-y-4 relative overflow-hidden shadow-sm`}>
-            <div className="absolute right-4 bottom-2 text-gray-200/40 pointer-events-none">
-              <Quote className="w-32 h-32 rotate-180" />
+          <div className="bg-white rounded-3xl border border-gray-150 shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            {/* Portrait Column */}
+            <div className="lg:col-span-5 p-5 sm:p-6 bg-gray-50/70 border-b lg:border-b-0 lg:border-r border-gray-150 flex flex-col items-center justify-center gap-3">
+              <div className={`w-full max-w-[360px] aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border-2 ${isDLWS ? 'border-brand-purpleDeep/25' : 'border-brand-gold/40'} bg-white`}>
+                <img
+                  src={currentSchool?.principalDesk?.image || (isDLWS ? '/media/images/ruchi-jain.webp' : '/media/images/seema-jerath.webp')}
+                  alt={`${leaderName} - ${leaderDesignation}, ${currentSchool?.name || 'DLF School'}`}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="text-center">
+                <h3 className={`font-serif text-lg sm:text-xl font-bold text-${theme.primary}`}>
+                  {leaderName}
+                </h3>
+                <p className="text-[11px] uppercase tracking-widest font-extrabold text-brand-muted font-inter mt-0.5">
+                  {leaderDesignation} &bull; {currentSchool?.name}
+                </p>
+              </div>
             </div>
-            <h3 className={`font-serif text-xl sm:text-2xl font-bold text-${theme.primary}`}>
-              {currentSchool?.principalDesk?.title || pageTitle}
-            </h3>
-            <blockquote className="font-serif italic text-base sm:text-xl text-brand-charcoal leading-relaxed relative z-10">
-              {currentSchool?.principalDesk?.quote || (isDLWS 
-                ? '"At DLF World School, we nurture thinkers, empower leaders, and inspire young minds through design thinking, scientific temper, and digital-age readiness while keeping them rooted in values and compassion."' 
-                : '"Three decades. Thousands of learners. Countless dreams & Remarkable milestones. As we celebrate this significant milestone, we look back with gratitude at the trust reposed in us by generations of parents, students, educators, and well-wishers who have been an integral part of our journey."'
-              )}
-            </blockquote>
-            <div className="flex items-center gap-3 pt-2">
-              <div className={`w-8 h-0.5 bg-${theme.accent}`}></div>
-              <span className="text-[10px] uppercase tracking-widest font-extrabold text-brand-muted">
-                {leaderName} | {leaderDesignation} — {currentSchool?.name}
-              </span>
+
+            {/* Quote Column */}
+            <div className={`lg:col-span-7 bg-${theme.primary}/5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-4 relative overflow-hidden`}>
+              <div className="absolute right-4 bottom-2 text-gray-200/40 pointer-events-none">
+                <Quote className="w-28 h-28 sm:w-32 sm:h-32 rotate-180" />
+              </div>
+              <h3 className={`font-serif text-xl sm:text-2xl font-bold text-${theme.primary} relative z-10`}>
+                {currentSchool?.principalDesk?.title || pageTitle}
+              </h3>
+              <blockquote className="font-serif italic text-base sm:text-xl text-brand-charcoal leading-relaxed relative z-10">
+                {currentSchool?.principalDesk?.quote || (isDLWS 
+                  ? '"Every school has a story which is written not merely through the passage of time, but through the lives it shapes, the values it nurtures, and the aspirations it inspires."' 
+                  : '"Three decades. Thousands of learners. Countless dreams & Remarkable milestones. As we celebrate this significant milestone, we look back with gratitude at the trust reposed in us by generations of parents, students, educators, and well-wishers who have been an integral part of our journey."'
+                )}
+              </blockquote>
+              <div className="flex items-center gap-3 pt-2 relative z-10">
+                <div className={`w-8 h-0.5 bg-${theme.accent}`}></div>
+                <span className="text-[10px] uppercase tracking-widest font-extrabold text-brand-muted">
+                  {leaderName} | {leaderDesignation} — {currentSchool?.name}
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -95,7 +117,7 @@ export default function SchoolPrincipalDesk() {
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Main Text Content */}
-          <div className="lg:col-span-8 bg-white rounded-3xl border border-gray-100 shadow-md p-8 sm:p-10 space-y-6 text-xs sm:text-sm text-brand-muted font-inter leading-relaxed font-medium">
+          <div className="lg:col-span-8 bg-white rounded-3xl border border-gray-100 shadow-md p-5 sm:p-8 lg:p-10 space-y-5 sm:space-y-6 text-xs sm:text-sm text-brand-muted font-inter leading-relaxed font-medium">
             {currentSchool?.principalDesk?.paragraphs ? (
               currentSchool.principalDesk.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>

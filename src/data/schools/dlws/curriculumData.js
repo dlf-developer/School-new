@@ -4,7 +4,7 @@
 
 export const dlwsCurriculumStats = [
   {
-    val: 'Foundation - XII',
+    val: 'Pre KG - XII',
     label: 'Classes Offered',
     desc: 'Foundational early years to senior secondary.',
   },

@@ -159,9 +159,24 @@ export default function FaqAccordionSection({
                 {isOpen && (
                   <div
                     id={`${schemaId}-panel-${idx}`}
-                    className="px-5 sm:px-6 pb-5 pt-1 pl-14 sm:pl-16 text-xs sm:text-sm text-brand-muted font-inter leading-relaxed border-t border-gray-100"
+                    className="px-5 sm:px-6 pb-5 pt-2 pl-5 sm:pl-16 text-xs sm:text-sm text-brand-muted font-inter leading-relaxed border-t border-gray-100"
                   >
-                    {item.answer}
+                    {item.answer.includes('\n') ? (
+                      <div className="space-y-1.5">
+                        {item.answer.split('\n').map((line, lIdx) =>
+                          line.trim().startsWith('- ') ? (
+                            <div key={lIdx} className="flex items-start gap-2.5 pl-1">
+                              <span className={`w-1.5 h-1.5 rounded-full ${themePalette.accentBg} shrink-0 mt-2`} />
+                              <span>{line.trim().slice(2)}</span>
+                            </div>
+                          ) : (
+                            <p key={lIdx}>{line}</p>
+                          )
+                        )}
+                      </div>
+                    ) : (
+                      item.answer
+                    )}
                   </div>
                 )}
               </div>

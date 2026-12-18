@@ -60,14 +60,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'How can I help my child develop better study habits?',
+        question: "How can I help my child develop better study habits?",
         answer:
-          'Establish a regular study time, divide larger tasks into smaller steps, minimise distractions and include short breaks. Encourage your child to review lessons regularly rather than relying entirely on last-minute preparation.',
+          "Set a fixed time and a quiet place for study, and keep it going on ordinary days, not only before tests. Ask your child to explain a lesson in their own words, because explaining shows whether they have understood it. At DLF Public School, children answer A Thinking Question A Day (AQAD), and a similar question at home builds the same habit of reflection.",
       },
       {
-        question: 'How do I know if my child is ready for school?',
+        question: "How do I know if my child is ready for school?",
         answer:
-          'Consider their communication, growing independence, ability to follow simple instructions, social interaction and comfort with daily routines. Readiness develops differently in each child, so discuss individual concerns with an appropriate educator.',
+          "Every child gets ready at their own pace. For Foundation to Jr. KG, DLF Public School holds an informal interaction to understand your child’s school readiness, developmental milestones and any support they may need. The minimum age is 2 years for Foundation, 3 for Pre-KG, 4 for Jr. KG and 5 for Sr. KG, as on 31 July of the year of admission.",
       },
     ],
     ctaText: "Explore our Parent Guides and discover practical ways to support your child's learning journey.",
@@ -136,14 +136,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'What is experiential learning?',
+        question: "What is experiential learning?",
         answer:
-          'Experiential learning is an approach in which students learn through experience and reflection. For example, observing how plants grow can help children connect classroom science with real-world changes.',
+          "In experiential learning, students learn by doing, reflect on the experience, and apply what they have understood. At DLF Public School, this happens through hands-on activities, field trips, internships and projects. Through Kaushal Bodh in Classes VI–VIII, for example, students may set up a plant nursery, grow microgreens or try 3D printing.",
       },
       {
-        question: 'What is the difference between STEM and STEAM?',
+        question: "What is the difference between STEM and STEAM?",
         answer:
-          'STEM focuses on science, technology, engineering and mathematics. STEAM incorporates the arts to encourage creative thinking and connections between technical and artistic disciplines.',
+          "STEM stands for Science, Technology, Engineering and Mathematics. STEAM adds an A for the Arts, so that design and creative expression become part of problem-solving. DLF Public School follows an art-integrated approach, where concepts are also explored through drama, music, movement and visual art.",
       },
     ],
     ctaText: 'Explore our Learning Methods guides to understand different approaches to teaching and learning.',
@@ -202,14 +202,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: "How can I improve my child's confidence?",
+        question: "How can I improve my child’s confidence?",
         answer:
-          'Give your child opportunities to try manageable challenges, make choices and develop skills. Acknowledge effort, listen to concerns and provide specific encouragement without placing unnecessary pressure on performance.',
+          "Give your child real responsibilities, and let them speak, perform and make decisions. Praise the effort, not only the result, and treat failure as feedback. At DLF Public School, assemblies, clubs and Student-Led Conferences give children regular chances to express themselves, and smiley badges reinforce positive behaviour.",
       },
       {
-        question: 'Why are social and emotional skills important for children?',
+        question: "Why are social and emotional skills important for children?",
         answer:
-          'These skills help children communicate, build relationships, manage feelings, work with others and respond to everyday challenges. They complement academic learning and support participation in school and family life.',
+          "Social and emotional skills help children understand themselves, care for others and recover from setbacks. At DLF Public School, we build emotional intelligence, resilience and self-awareness through counselling, peer support groups, meditation and mindfulness. We believe that being good is more important than being just smart.",
       },
     ],
     ctaText: 'Discover practical child development guides to help your child grow in confidence, independence and understanding.',
@@ -275,14 +275,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'When should students start career planning?',
+        question: "When should students start career planning?",
         answer:
-          'Students can begin exploring interests and different professions during their school years. Detailed planning becomes especially useful when selecting subjects and preparing for higher education.',
+          "Career planning need not wait for Class XII. Children can discover their interests through clubs, projects and skill education in the middle years, before choosing subjects for Class XI. At DLF Public School, internships, career fairs, alumni sessions and institute visits help students make informed choices about their future.",
       },
       {
-        question: 'How can parents help with career decisions?',
+        question: "How can parents help with career decisions?",
         answer:
-          'Parents can help students research options, understand educational requirements and speak with knowledgeable professionals. They should encourage informed decisions without assuming that one career is suitable for every child.',
+          "Begin with your child’s strengths and interests, not with a fixed list of professions. Explore options together, and speak with people who work in those fields. Margdarshak, the career counselling initiative at DLF Public School, guides parents alongside students so that families can make these decisions together.",
       },
     ],
     ctaText: 'Explore our Career Guidance resources to understand career pathways and prepare for informed educational choices.',
@@ -337,14 +337,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'How many hours should a student study each day for board exams?',
+        question: "How many hours should a student study each day for board exams?",
         answer:
-          'There is no single ideal number of hours for every student. Study time should reflect the syllabus, current preparation, learning needs and available time. Consistent, focused sessions are generally more useful than an unrealistic timetable.',
+          "There is no fixed number that suits every student. What matters is regular study through the year, full attention during study time, and enough sleep, exercise and breaks. Your child’s teachers can suggest a plan based on the subjects that need more practice.",
       },
       {
-        question: 'Are sample papers enough for board exam preparation?',
+        question: "Are sample papers enough for board exam preparation?",
         answer:
-          'No. Sample papers help students practise examination-style questions, but they should be used alongside syllabus coverage, concept learning, textbook study and regular revision.',
+          "No. Sample papers show the pattern of the paper and help with time management, but they cannot replace a clear understanding of concepts. Complete the syllabus first, then practise with the official sample papers and marking schemes published by CBSE, and discuss mistakes with your teachers.",
       },
     ],
     ctaText: 'Explore our Board Exam Hub for preparation strategies, revision guidance and subject-wise study support.',
@@ -408,14 +408,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'What is educational research?',
+        question: "What is educational research?",
         answer:
-          'Educational research is the systematic study of teaching, learning, students, educators and education systems. It uses methods such as surveys, observations, interviews and analysis of existing data to investigate specific questions.',
+          "Educational research looks closely at how children learn and which teaching practices work, using evidence from classrooms and students. It helps schools improve their methods. DLF Public School nurtures a culture of research and innovation, in which both teachers and students are encouraged to ask questions and test ideas.",
       },
       {
-        question: 'How can parents evaluate an education report?',
+        question: "How can parents evaluate an education report?",
         answer:
-          'Check who published it, when the information was collected, how the research was conducted, who participated and whether the conclusions are supported by the evidence.',
+          "Ask four simple questions: Who wrote the report, and why? How recent is it? How many schools or students did it cover? Does the evidence support the conclusion? If the report does not answer these, treat its findings with caution.",
       },
     ],
     ctaText: 'Explore Research & Insights for educational reports, research summaries and informed perspectives on learning.',
@@ -478,14 +478,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'Where can I find reliable education statistics for India?',
+        question: "Where can I find reliable education statistics for India?",
         answer:
-          'Start with official government publications, relevant education boards and established research organisations. Check the publication date and methodology before using a figure.',
+          "The Ministry of Education’s UDISE+ reports are a good starting point for figures on schools, teachers and enrolment in India. For board examinations, refer to the results and reports published by the board itself, such as CBSE. Always note the year a figure belongs to.",
       },
       {
-        question: 'Why do education statistics sometimes differ between reports?',
+        question: "Why do education statistics sometimes differ between reports?",
         answer:
-          'Reports may use different definitions, years, age groups, geographic areas or data collection methods. Comparing the underlying methodology helps explain these differences.',
+          "Two reports may count different things. One may cover only government schools while another covers all schools, or they may refer to different years or classes. Before comparing two figures, check what each one includes and when it was collected.",
       },
     ],
     ctaText: 'Explore education data and learn what the numbers can, and cannot, tell us about learning.',
@@ -552,14 +552,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'Who can use the Education Glossary?',
+        question: "Who can use the Education Glossary?",
         answer:
-          'Parents, students, teachers and anyone seeking to understand common terms used in school education can use the glossary.',
+          "Anyone who comes across an unfamiliar term in school education can use it. Parents may find it especially helpful for terms such as NEP 2020, competency-based learning and formative assessment, while students and teachers can use it for quick reference.",
       },
       {
-        question: 'How is a glossary different from an educational article?',
+        question: "How is a glossary different from an educational article?",
         answer:
-          'A glossary provides a concise definition of a term. A detailed article explores the topic further, including its uses, examples, advantages and limitations.',
+          "A glossary tells you what a term means in a line or two. An educational article explains the idea in depth, with examples and its use in the classroom. Use the glossary for a quick meaning, and an article when you want to understand the topic fully.",
       },
     ],
     ctaText: 'Browse the Education Glossary to understand the language of modern education.',
@@ -615,14 +615,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'What is the most important factor when choosing a school?',
+        question: "What is the most important factor when choosing a school?",
         answer:
-          'There is no single factor that determines the best choice for every child. Curriculum, teaching quality, student well-being, school culture, location, costs and individual learning needs should all be considered.',
+          "The most important factor is the right fit for your child. Look at how teachers engage with children, whether your child will feel safe and valued, and whether the school’s beliefs match your own. At DLF Public School, we believe education must shape both the mind and the conscience.",
       },
       {
-        question: 'Are school rankings enough to make a decision?',
+        question: "Are school rankings enough to make a decision?",
         answer:
-          "No. Rankings use different criteria and may not reflect a child's daily experience. Parents should examine the underlying information and consider the school's suitability for their family.",
+          "No. A ranking can help you make a shortlist, but it cannot tell you how your child will feel in the classroom. Visit the school, meet the teachers, and see how children learn and interact before you decide.",
       },
     ],
     ctaText: 'Use our School Comparisons guides to evaluate educational choices with greater clarity and confidence.',
@@ -684,14 +684,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'What counts as student success?',
+        question: "What counts as student success?",
         answer:
-          "Student success may include academic progress, sports, creativity, leadership, personal development and community participation. The meaning of success depends on the student's goals and circumstances.",
+          "At DLF Public School, true success is defined not just by what students achieve, but by who they become in the process. Delfites have excelled in academics, sports, arts, innovation and social service. We value empathy, integrity and the courage to think differently just as much.",
       },
       {
-        question: 'Why are student achievement stories useful?',
+        question: "Why are student achievement stories useful?",
         answer:
-          "They can help students learn from others' experiences, recognise different strengths and understand the effort involved in reaching a goal.",
+          "Achievement stories show students what is possible and how much effort lies behind a result. When children see a fellow Delfite innovate, compete or lead a social initiative, they begin to believe that they can do it too.",
       },
     ],
     ctaText: 'Explore Student Success Stories to learn from real achievements and the journeys behind them.',
@@ -754,14 +754,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'Why should students read alumni stories?',
+        question: "Why should students read alumni stories?",
         answer:
-          'Alumni stories can introduce students to different education and career pathways, offer practical perspectives and encourage them to explore their own interests.',
+          "Alumni have sat in the same classrooms and made the choices that students face today. Delfites have gone on to IITs, IIMs, liberal arts colleges and entrepreneurial ventures. Their journeys help students explore their own paths with clarity and confidence.",
       },
       {
-        question: 'Can former students contribute their stories?',
+        question: "Can former students contribute their stories?",
         answer:
-          'Yes, the school can invite alumni to submit their experiences for editorial review. Publication should follow a clear verification and consent process.',
+          "Yes, we would love to hear from former Delfites. Write to the school at contactus@dlps.co.in with your batch year and a short note about your journey, and our team will get in touch with you.",
       },
     ],
     ctaText: 'Explore Alumni Stories and discover the many paths that education can open.',
@@ -828,14 +828,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'What are Teacher Insights?',
+        question: "What are Teacher Insights?",
         answer:
-          'Teacher Insights are educational articles and professional perspectives that explain teaching practices, classroom experiences and approaches to student learning.',
+          "Teacher Insights bring you the thinking behind our classrooms, or Thinkrooms, as we call them. Through these articles, educators share teaching ideas, classroom experiences and suggestions that parents and fellow teachers can use.",
       },
       {
-        question: 'How can parents support classroom learning at home?',
+        question: "How can parents support classroom learning at home?",
         answer:
-          'Parents can encourage reading, discuss what their child is learning, establish consistent routines and communicate with teachers when concerns arise.',
+          "Show interest in what your child is exploring, read together, and let them explain ideas to you. Stay in touch with teachers through parent-teacher meetings, orientation sessions and Student-Led Conferences. At DLF Public School, we view parents as a child’s first teachers and as equal partners in learning.",
       },
     ],
     ctaText: 'Explore Teacher Insights for practical perspectives on teaching, assessment and student learning.',
@@ -894,14 +894,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'What can I learn from parent stories?',
+        question: "What can I learn from parent stories?",
         answer:
-          "Parent stories can provide personal perspectives on school experiences, family involvement and children's learning journeys. Each story reflects an individual experience, so readers should consider their own circumstances.",
+          "Parent stories give you a view of school life from another family’s experience, such as how their child settled in and grew. They are personal experiences, so we suggest that you also visit the school and form your own view.",
       },
       {
-        question: 'How can parents share their experiences?',
+        question: "How can parents share their experiences?",
         answer:
-          'Parents can contact the school through its official communication channels to ask about submitting a written testimonial, interview or video for review.',
+          "We value the voices of our parents. To share your experience, write to contactus@dlps.co.in or speak to your child’s class teacher, and the school will guide you on how to take it forward.",
       },
     ],
     ctaText: 'Explore Parent Stories to understand the experiences and perspectives of families in the school community.',
@@ -964,14 +964,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'Are educational downloads suitable for every age group?',
+        question: "Are educational downloads suitable for every age group?",
         answer:
-          "No. Resources should match a child's age, reading ability, subject knowledge and learning needs. Review each resource's instructions before use.",
+          "No. A worksheet that suits a Class V student may be too difficult for a child in Class II. Choose material meant for your child’s class, and ask the class teacher if you are unsure. Younger children learn best through play, stories and hands-on activities, so worksheets should be used in moderation.",
       },
       {
-        question: 'Where can I find the latest admission documents?',
+        question: "Where can I find the latest admission documents?",
         answer:
-          "Check the school's official admissions section or contact the school directly. Always use the latest published forms and guidelines for the relevant admission session.",
+          "The Admission Guidelines, Registration Guidelines and Withdrawal Policy can be downloaded from the Admissions Process section of the DLF Public School website. For any help, write to admission@dlps.co.in or call 98181 66400.",
       },
     ],
     ctaText: 'Browse Resources & Downloads to find practical materials for learning, revision and school planning.',
@@ -1027,14 +1027,14 @@ export const dlpsKnowledgeCentrePages = [
     guideBlocks: [],
     faqs: [
       {
-        question: 'How do I find accurate answers to school admission questions?',
+        question: "How do I find accurate answers to school admission questions?",
         answer:
-          "Start with the school's current official admission guidelines and forms. If a question remains unanswered, contact the school to confirm the applicable requirements and deadlines.",
+          "Please refer to the official Admission Guidelines in the Admissions section of our website, write to admission@dlps.co.in, or call 98181 66400. DLF Public School does not accept donations for admission, so please be cautious of third parties who claim to arrange one, and inform the school if you are approached.",
       },
       {
-        question: 'How often should school FAQs be updated?',
+        question: "How often should school FAQs be updated?",
         answer:
-          'Review FAQs regularly and whenever an important policy, admission process, fee structure or examination requirement changes. Displaying a review date can help readers understand the currency of the information.',
+          "School FAQs should be updated at least once before each admission season, and whenever fees, policies or admission guidelines change. If an answer here differs from the school’s official guidelines, please follow the official guidelines.",
       },
     ],
     ctaText: 'Browse the FAQs by topic or contact the school for clarification about school-specific policies and procedures.',
@@ -1095,14 +1095,14 @@ export const dlpsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'What is artificial intelligence in simple terms?',
+        question: "What is artificial intelligence in simple terms?",
         answer:
-          'Artificial intelligence refers to computer systems designed to perform tasks that commonly require human-like capabilities, such as recognising patterns, processing language or generating content. Different AI systems work in different ways, and their abilities have limitations.',
+          "Artificial intelligence, or AI, is technology that allows computers to do tasks that usually need human thinking, such as recognising a face, translating a sentence or answering a question. It learns from patterns in data and can make mistakes. At DLF Public School, students begin Computational Thinking and AI from Class III.",
       },
       {
-        question: 'Can students use AI for schoolwork?',
+        question: "Can students use AI for schoolwork?",
         answer:
-          "Students may be able to use AI for explanations, brainstorming and practice, depending on the assignment and school rules. They should follow their teachers' instructions, verify information and clearly distinguish their own work from AI-generated material when required.",
+          "AI can help a student understand a topic or practise questions, but the thinking and the final work must be the student’s own. Students should follow their teacher’s instructions, check the facts, and be honest about where they used it. In a world racing towards artificial intelligence, we remain committed to nurturing authentic intelligence.",
       },
     ],
     ctaText: 'Explore the AI Learning Hub to build AI awareness, develop digital responsibility and understand emerging technology.',

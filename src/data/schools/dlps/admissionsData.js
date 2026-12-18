@@ -91,28 +91,28 @@ export const dlpsAdmissionsIntro =
 
 export const dlpsAdmissionsFaqs = [
   {
-    question: 'What should parents consider before choosing a school for admission in Ghaziabad schools?',
+    question: "What should parents consider before choosing a school for admission in Ghaziabad schools?",
     answer:
-      'Parents should compare teaching methods, fees, facilities, safety, location, and extracurricular activities before making a decision.',
+      "Parents should compare teaching methods, fees, facilities, safety, location, and co-curricular activities before making a decision. For admission in Ghaziabad schools, it also helps to visit the campus and understand how the school supports each child’s growth. DLF Public School offers the CBSE curriculum from Foundation to Class XII, and the Cambridge curriculum from Class I onwards.",
   },
   {
-    question: 'What documents are required for school admission?',
+    question: "What documents are required for school admission?",
     answer:
-      'Generally, parents need a birth certificate, photographs, previous report card, and transfer certificate, if applicable.',
+      "Please carry the originals along with self-attested copies for verification at the time of admission:\n- Birth certificate of the child\n- Five coloured photographs of the child and one photograph of each parent\n- Aadhaar cards of the child and both parents\n- Blood group report and a copy of the vaccination card\n- Caste certificate, if applicable\n- Class I onwards: mark sheets of the last two years, original Transfer Certificate, Permanent Education Number (PEN), and APAAR ID",
   },
   {
-    question: 'When should I start looking for admission in Ghaziabad schools?',
+    question: "When should I start looking for admission in Ghaziabad schools?",
     answer:
-      'It is better to start early so you have enough time to compare schools, check availability, and complete the application process.',
+      "It is better to start early so you have enough time to compare schools, check seat availability, and complete the application process. The academic session at DLF Public School begins in April. The process includes an online enquiry, registration, document verification, and an interaction for Foundation to Jr. KG or a written assessment from Sr. KG onwards. Admission to Classes X and XII is considered only for transfer cases from another district.",
   },
   {
-    question: 'How can I check the fee structure before applying?',
+    question: "How can I check the fee structure before applying?",
     answer:
-      "You can contact the school's admission office to understand tuition fees, admission charges, transport fees, and other expenses.",
+      "You can view the class-wise fee structure under Admissions on our website, or contact the school’s admission office at admission@dlps.co.in or 98181 66400 to understand tuition fees, admission charges, transport fees, and other expenses. The registration and admission fees are one-time payments, the security deposit is refundable as per the withdrawal policy, and school fees are charged quarterly. For the Cambridge fee structure, please submit an online enquiry.",
   },
   {
-    question: 'Can I visit DLF Public School before applying?',
+    question: "Can I visit DLF Public School before applying?",
     answer:
-      'Yes, parents can contact the school to enquire about a campus visit and learn more about its facilities and learning environment.',
+      "Yes, parents are welcome to visit. Submit an online enquiry, or contact the admission office at admission@dlps.co.in or 98181 66400, to arrange a campus visit, meet the team, and experience our facilities and learning environment. You can also take the virtual tour on our website.",
   },
 ]

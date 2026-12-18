@@ -42,14 +42,14 @@ export const dlwsKnowledgeCentrePages = [
     guideBlocks: [],
     faqs: [
       {
-        question: 'How can parents choose a suitable school in Greater Noida?',
+        question: "How can parents choose a suitable school in Greater Noida?",
         answer:
-          "Compare schools using consistent criteria, review official information, visit campuses where possible and consider your child's individual needs, interests and learning requirements.",
+          "Shortlist schools by curriculum, distance from home and fees, then visit each one while children are at work. Notice whether children are asking questions and whether teachers know them well. DLF World School, in Sector Zeta-1, Greater Noida, is a CBSE school that focuses on personal attention and learning by doing.",
       },
       {
-        question: 'How can parents support learning at home?',
+        question: "How can parents support learning at home?",
         answer:
-          'Encourage reading, ask children about their school day, establish realistic routines and communicate with teachers when additional support may be needed.',
+          "Read together, keep a steady daily routine, and make time to talk about the school day. Asking “What do you think?” encourages children to form their own ideas. Learning grows deeper when home and school work together, so do share your observations with your child’s teachers.",
       },
     ],
     exploreTags: ['School Readiness', 'Homework Tips', 'Parenting Tips', 'Internet Safety', 'Holiday Learning'],
@@ -93,14 +93,14 @@ export const dlwsKnowledgeCentrePages = [
     guideBlocks: [],
     faqs: [
       {
-        question: 'How do I apply for admission to DLF World School?',
+        question: "How do I apply for admission to DLF World School?",
         answer:
-          "Visit the school's official website or contact its admissions office to obtain the current application procedure, eligibility requirements and relevant dates.",
+          "Fill in the online enquiry form on the DLF World School website, then complete the registration form and pay the registration fee. Our admissions team will contact you and share the date for an informal interaction (Pre-KG and Jr. KG) or a written assessment and interaction (Sr. KG onwards). After the admission decision, complete the formalities and pay the admission fee by the due date. For help, write to admission@dlws.edu.in or call 99588 55700.",
       },
       {
-        question: 'What is the age requirement for nursery admission in Greater Noida?',
+        question: "What is the age requirement for nursery admission in Greater Noida?",
         answer:
-          'The applicable age requirement depends on the admission session and relevant school and regulatory guidelines. Confirm the current criteria directly with DLF World School before applying.',
+          "For nursery admission in Greater Noida, the age requirement depends on the school and the class. At DLF World School, a child should be at least 3 years old for Pre-KG, 4 for Jr. KG, 5 for Sr. KG and 6 for Class I, as on 31 July of the year of admission. Children applying for Pre-KG and Jr. KG take part in an informal interaction to understand their school readiness.",
       },
     ],
     exploreTags: ['Nursery Admission', 'School Readiness', 'Admission Checklist', 'Frequently Asked Questions'],
@@ -152,14 +152,14 @@ export const dlwsKnowledgeCentrePages = [
     guideBlocks: [],
     faqs: [
       {
-        question: 'What is the difference between experiential learning and traditional instruction?',
+        question: "What is the difference between experiential learning and traditional instruction?",
         answer:
-          'Experiential learning emphasises experience and reflection, while traditional instruction often places greater emphasis on structured explanation and guided practice. Teachers may combine both approaches according to the learning objective.',
+          "In traditional instruction, the teacher explains and students listen and practise. In experiential learning, students explore, experiment and reflect, with the teacher as a guide. At DLF World School, children learn by doing in spaces such as the THOTS Lab, the Innovation Hub and, for kindergarten, the Discovery Den.",
       },
       {
-        question: 'Why is critical thinking important for students?',
+        question: "Why is critical thinking important for students?",
         answer:
-          'Critical thinking helps students examine claims, compare information, identify assumptions and develop reasoned conclusions.',
+          "Critical thinking helps students question what they read, weigh different views and solve unfamiliar problems. It matters even more at a time when information is available at a click. This is why we teach children how to think, not what to think.",
       },
     ],
     exploreTags: ['Experiential Learning', 'STEM and STEAM', 'Digital Learning', 'Life Skills', 'AI in Education'],
@@ -207,14 +207,14 @@ export const dlwsKnowledgeCentrePages = [
     guideBlocks: [],
     faqs: [
       {
-        question: "How can parents improve a child's confidence?",
+        question: "How can parents improve a child’s confidence?",
         answer:
-          'Offer encouragement, listen to concerns, recognise genuine effort and provide age-appropriate opportunities to practise new skills.',
+          "Listen to your child without rushing to correct them, and give them small tasks they can complete on their own. Encourage them to try a sport, an art form or a stage performance. Confidence grows when children know that their effort is noticed and that mistakes are part of learning.",
       },
       {
-        question: 'Why is emotional development important for schoolchildren?',
+        question: "Why is emotional development important for schoolchildren?",
         answer:
-          'Emotional skills can help children manage frustration, communicate needs, develop relationships and respond to everyday challenges.',
+          "Children learn best when they feel safe, respected and valued. Emotional development helps them handle disappointment, make friends and ask for help when they need it. At DLF World School, a caring and inclusive environment is central to everything we do.",
       },
     ],
     exploreTags: ['Confidence', 'Creativity', 'Social Skills', 'Emotional Intelligence', 'Growth Mindset'],
@@ -270,14 +270,14 @@ export const dlwsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'When should students begin career planning?',
+        question: "When should students begin career planning?",
         answer:
-          'Students can explore interests throughout their school years. Detailed planning becomes especially useful when they need to choose subjects or prepare for higher education.',
+          "Students can begin exploring careers in the middle years, well before they choose subjects for Class XI. Skill education helps here. At DLF World School, Kaushal Bodh (Classes VI–VIII) and Kaushal Vikas (Classes IX–X) let students try practical work and discover their strengths.",
       },
       {
-        question: 'How can parents support career decisions?',
+        question: "How can parents support career decisions?",
         answer:
-          'Parents can help students research courses, understand eligibility requirements and consider different options without forcing them towards a particular profession.',
+          "Help your child notice what they enjoy and do well, and talk openly about different options. Check the subjects and entrance examinations each option requires before Class XI. Guide the decision, but let your child own it.",
       },
     ],
     exploreTags: ['Engineering Careers', 'Medical Careers', 'Commerce', 'AI Careers', 'Skill Development'],
@@ -321,14 +321,14 @@ export const dlwsKnowledgeCentrePages = [
     guideBlocks: [],
     faqs: [
       {
-        question: 'How should students prepare for CBSE board examinations?',
+        question: "How should students prepare for CBSE board examinations?",
         answer:
-          'Review the syllabus, create a realistic timetable, practise questions, revise regularly and use mistakes to identify areas that need further study.',
+          "Start with the current CBSE syllabus and be clear about every concept before moving to practice. Solve the official CBSE sample papers within the time limit, check them against the marking scheme, and revisit weak areas with your teachers. Regular revision through the year works better than last-minute study.",
       },
       {
-        question: 'Are sample papers sufficient for board exam preparation?',
+        question: "Are sample papers sufficient for board exam preparation?",
         answer:
-          'No. Sample papers should complement syllabus coverage, textbook study, concept learning and regular revision.',
+          "No. Sample papers are best used after the syllabus is complete, to get used to the paper pattern and improve speed. Strong concepts come from classroom learning, textbooks and regular practice.",
       },
     ],
     exploreTags: ['CBSE Preparation', 'Sample Papers', 'Revision Plans', 'Study Tips', 'Exam Stress'],
@@ -384,14 +384,14 @@ export const dlwsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'What is educational research?',
+        question: "What is educational research?",
         answer:
-          'Educational research is the systematic investigation of teaching, learning, students and education systems. It may use surveys, observations, interviews and analysis of existing information.',
+          "Educational research studies how children learn and what helps them learn better. Researchers observe classrooms, speak with students and teachers, and compare results. Schools use these findings to improve teaching.",
       },
       {
-        question: 'How can parents assess whether an education report is reliable?',
+        question: "How can parents assess whether an education report is reliable?",
         answer:
-          'Check the publisher, publication date, research method, participant group and evidence supporting its conclusions.',
+          "A reliable report tells you who prepared it, how the information was gathered, and how many people took part. Be careful if these details are missing, if the data is old, or if the report is promoting a product or service.",
       },
     ],
     exploreTags: ['Education Trends', 'Parent Surveys', 'AI in Education', 'Future Skills', 'Learning Outcomes'],
@@ -447,14 +447,14 @@ export const dlwsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'Where can I find reliable education statistics for India?',
+        question: "Where can I find reliable education statistics for India?",
         answer:
-          'Start with official government publications, the relevant education board and established research organisations. Check the original source before using a figure.',
+          "Use the original source wherever possible. The Ministry of Education publishes school data for India through UDISE+, and boards such as CBSE publish their own results. If you see a figure in an article, trace it back to the original report before relying on it.",
       },
       {
-        question: 'Why do education reports sometimes contain different statistics?',
+        question: "Why do education reports sometimes contain different statistics?",
         answer:
-          'Reports may cover different years, age groups, locations or definitions. Comparing the underlying methodology helps explain the differences.',
+          "Reports often measure different groups. One may look at a single state and another at the whole country, or they may use data from different years. Both can be correct, so check what was measured before comparing them.",
       },
     ],
     exploreTags: ['Education Statistics India', 'CBSE Statistics', 'Digital Learning', 'STEM Education', 'Student Learning'],
@@ -514,14 +514,14 @@ export const dlwsKnowledgeCentrePages = [
     guideBlocks: [],
     faqs: [
       {
-        question: 'Who can use the Education Glossary?',
+        question: "Who can use the Education Glossary?",
         answer:
-          'Parents, students, teachers and other readers who want to understand school education terminology can use the glossary.',
+          "It is open to everyone. Parents new to the CBSE system can use it to understand common school terms, and students and teachers can use it as a quick reference.",
       },
       {
-        question: 'How is a glossary different from an educational article?',
+        question: "How is a glossary different from an educational article?",
         answer:
-          'A glossary provides a concise definition. An educational article explores the topic in greater detail, including examples, uses and limitations.',
+          "A glossary gives a short meaning of a word or phrase. An educational article discusses a topic in detail and helps you apply it, for example, at home or in the classroom.",
       },
     ],
     exploreTags: ['CBSE', 'NEP', 'STEM', 'STEAM', 'SEL', 'Formative Assessment'],
@@ -577,14 +577,14 @@ export const dlwsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'What should parents consider when choosing a school in Greater Noida?',
+        question: "What should parents consider when choosing a school in Greater Noida?",
         answer:
-          'Consider curriculum, teaching, student well-being, location, costs, school culture and the learning support available for your child.',
+          "Consider the curriculum, the travel time from home, safety, fees, and the attention your child will receive. DLF World School offers CBSE education from Pre-KG to Class XII on a 5-acre campus in Sector Zeta-1, with smart classrooms, an Innovation Hub, sports facilities, CCTV surveillance and GPS-enabled buses.",
       },
       {
-        question: 'Are school rankings enough to make a decision?',
+        question: "Are school rankings enough to make a decision?",
         answer:
-          "No. Rankings use different criteria and may not reflect a student's daily experience. Parents should examine the underlying information and evaluate the school personally where possible.",
+          "No. Rankings may be one starting point, but every list uses its own method. A campus visit, a conversation with teachers and your child’s own comfort will tell you much more.",
       },
     ],
     exploreTags: ['CBSE vs Cambridge', 'CBSE vs ICSE', 'Day School vs Boarding School', 'Choosing the Right School'],
@@ -641,14 +641,14 @@ export const dlwsKnowledgeCentrePages = [
     ],
     faqs: [
       {
-        question: 'What counts as student success?',
+        question: "What counts as student success?",
         answer:
-          'Student success can include academic development, sports, creativity, leadership, personal growth and community participation.',
+          "We do not define success through a single benchmark. Whether a child’s talent lies in science, the arts, sports, leadership, innovation or quiet determination, DLF World School celebrates it. Our students have earned recognition in board examinations, swimming, skating, aero-modelling, drones and innovation challenges.",
       },
       {
-        question: 'How are student achievement stories verified?',
+        question: "How are student achievement stories verified?",
         answer:
-          'Achievements should be checked against reliable records or confirmation from the relevant school department before publication.',
+          "Achievements are confirmed with the concerned teacher or department, using certificates, result sheets or official announcements, before they are published. If you notice an error, please write to contact@dlws.edu.in.",
       },
     ],
     exploreTags: ['Academic Achievements', 'Sports', 'Olympiads', 'Innovation Projects', 'Leadership'],
