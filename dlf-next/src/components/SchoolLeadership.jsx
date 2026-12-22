@@ -52,8 +52,8 @@ export default function SchoolLeadership() {
               <div className="relative group mb-6 w-full max-w-[300px] sm:max-w-[360px]">
                 <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-brand-gold/40">
                   <img
-                    src="/media/images/seema-jerath.webp"
-                    alt="Dr. Seema Jerath - Principal, DLF Public School"
+                    src={currentSchool?.principalDesk?.image || "/media/images/seema-jerath.webp"}
+                    alt={`${currentSchool?.principalDesk?.leaderName || 'Dr. Seema Jerath'} - Principal, DLF Public School`}
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -64,10 +64,10 @@ export default function SchoolLeadership() {
               </div>
 
               <h3 className="font-serif text-2xl sm:text-3xl font-black text-brand-charcoal text-center mt-3">
-                Dr. Seema Jerath
+                {currentSchool?.principalDesk?.leaderName || 'Dr. Seema Jerath'}
               </h3>
               <p className={`text-xs sm:text-sm font-bold text-${theme.vibrant} text-center mt-0.5 font-inter`}>
-                Principal, DLF Public School
+                {currentSchool?.principalDesk?.designation || 'Principal'}, {currentSchool?.name || 'DLF Public School'}
               </p>
               <p className="text-[11px] sm:text-xs text-brand-muted text-center mt-1 font-inter">
                 Educationist &bull; Author &bull; Institutional Architect
@@ -103,10 +103,7 @@ export default function SchoolLeadership() {
                   Leadership Vision
                 </h4>
                 <p className="text-xs sm:text-sm text-brand-charcoal/85 leading-relaxed font-inter font-medium">
-                  A distinguished visionary educator with nearly four decades of transformative pedagogical leadership. 
-                  Under Dr. Seema Jerath's stewardship, DLF Public School has emerged as a nationally revered institution 
-                  that balances rigorous scholastic achievement with deep moral grounding, pioneering the celebrated 
-                  'School with a Soul' ethos and embedding holistic thinking across every grade level.
+                  {currentSchool?.leadership?.vision || "A distinguished visionary educator with nearly four decades of transformative pedagogical leadership. Under Dr. Seema Jerath's stewardship, DLF Public School has emerged as a nationally revered institution that balances rigorous scholastic achievement with deep moral grounding, pioneering the celebrated 'School with a Soul' ethos and embedding holistic thinking across every grade level."}
                 </p>
               </div>
 
@@ -153,8 +150,8 @@ export default function SchoolLeadership() {
               <div className="relative group mb-6 w-full max-w-[320px] sm:max-w-[380px]">
                 <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-brand-purpleDeep/30">
                   <img
-                    src="/media/images/ruchi-jain.webp"
-                    alt="Ruchi Jain - School Head, DLF World School"
+                    src={currentSchool?.principalDesk?.image || "/media/images/ruchi-jain.webp"}
+                    alt={`${currentSchool?.principalDesk?.leaderName || 'Ruchi Jain'} - School Head, DLF World School`}
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -165,10 +162,10 @@ export default function SchoolLeadership() {
               </div>
 
               <h3 className="font-serif text-2xl sm:text-3xl font-black text-brand-charcoal text-center mt-3">
-                Ruchi Jain
+                {currentSchool?.principalDesk?.leaderName || 'Ruchi Jain'}
               </h3>
               <p className={`text-xs sm:text-sm font-bold text-${theme.vibrant} text-center mt-0.5 font-inter`}>
-                School Head, DLF World School
+                {currentSchool?.principalDesk?.designation || 'School Head'}, {currentSchool?.name || 'DLF World School'}
               </p>
               <p className="text-[11px] sm:text-xs text-brand-muted text-center mt-1 font-inter">
                 Darbari Lal Foundation World School &bull; Greater Noida
@@ -185,7 +182,7 @@ export default function SchoolLeadership() {
                   From the School Head's Desk
                 </h4>
                 <p className="text-xs sm:text-sm text-brand-charcoal/85 leading-relaxed font-inter font-medium">
-                  Every school has a story which is written not merely through the passage of time, but through the lives it shapes, the values it nurtures, and the aspirations it inspires. At DLF World School, education is viewed as a transformative journey—empowering young learners to think independently, act ethically, and build purposeful lives anchored in character, courage, and kindness.
+                  {currentSchool?.leadership?.vision || "Every school has a story which is written not merely through the passage of time, but through the lives it shapes, the values it nurtures, and the aspirations it inspires. At DLF World School, education is viewed as a transformative journey—empowering young learners to think independently, act ethically, and build purposeful lives anchored in character, courage, and kindness."}
                 </p>
               </div>
 
@@ -359,8 +356,8 @@ export default function SchoolLeadership() {
         <div className="bg-white rounded-3xl border border-gray-150 shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
           <div className="md:col-span-6 h-64 sm:h-80 md:h-full relative overflow-hidden bg-gray-100">
             <img
-              src="/media/images/home-assembly.webp"
-              alt="DLF Public School Staff and Faculty Assembly"
+              src={currentSchool?.leadership?.assemblyImage || "/media/images/home-assembly.webp"}
+              alt={`${currentSchool?.name || 'DLF School'} Staff and Faculty Assembly`}
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6">

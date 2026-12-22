@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from 'react'
-import { useParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
 
 export default function Stats({ isMaster = false }) {
   const statsStripRef = useRef(null)
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { global, schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const isDLWS = activeBranch === 'dlf-greater-noida'

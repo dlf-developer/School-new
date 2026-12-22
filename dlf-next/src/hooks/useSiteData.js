@@ -113,6 +113,26 @@ export function useSiteData() {
     }
   }, [schools])
 
+  const saveSchoolFull = useCallback(async (schoolId, fullSchoolData) => {
+    setSchools(prev => ({
+      ...prev,
+      [schoolId]: fullSchoolData,
+    }))
+
+    const res = await fetch(`/api/schools/${schoolId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: fullSchoolData }),
+    })
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}))
+      throw new Error(errData.error || 'Failed to save school to database')
+    }
+
+    return res.json()
+  }, [])
+
   /**
    * Reset a section to baseline defaults
    */
@@ -139,6 +159,7 @@ export function useSiteData() {
     refresh: fetchData,
     saveGlobalSection,
     saveSchoolSection,
+    saveSchoolFull,
     resetGlobalSection,
     resetSchoolSection,
     saveGlobal: saveGlobalSection,

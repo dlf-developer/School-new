@@ -381,7 +381,7 @@ export const schoolsData = {
         "/media/dlws.webp",
         "/media/images/dlws/dlws-holistic-learning-1.webp",
         "/media/images/dlws/dlws-hollistic-learning-educational-excursions-1.webp",
-        "/media/images/dlws/dlws-hollistic-learning-educational-excursions-2.webp",
+        "/media/dlps-campus/7C1A1620.webp",
         "/media/images/dlws/dlws-hollistic-learning-educational-excursions-3.webp",
         "/media/images/dlws/dlws-curriculum-1.webp",
         "/media/images/dlws/dlws-curriculum-2.webp",

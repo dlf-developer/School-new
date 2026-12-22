@@ -1,6 +1,9 @@
 import React, { useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
+import PortalLink from './PortalLink'
+import { schoolPath } from '../utils/portalDomain'
 import { ChevronRight, ArrowLeft } from 'lucide-react'
 import { dlpsBoardResults2026 } from '../data/schools/dlps/academicResultsData'
 import { dlwsBoardResults2026 } from '../data/schools/dlws/academicResultsData'
@@ -10,7 +13,7 @@ import AcademicGazetteModal from './school/academic-results/AcademicGazetteModal
 import AcademicLegacySections from './school/academic-results/AcademicLegacySections'
 
 export default function SchoolAcademicResults() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schools[activeBranch]
@@ -71,15 +74,15 @@ export default function SchoolAcademicResults() {
         {/* ── BREADCRUMB & BACK LINK ── */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-b border-gray-100 pb-4">
           <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold text-brand-muted">
-            <Link to="/" className="hover:text-brand-charcoal transition-colors">
+            <PortalLink portal="master" subPath="/" to="/" className="hover:text-brand-charcoal transition-colors">
               Darbari Lal Foundation
-            </Link>
+            </PortalLink>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            <Link to={`/school/${activeBranch}`} className="hover:text-brand-charcoal transition-colors">
+            <Link to={schoolPath(activeBranch)} className="hover:text-brand-charcoal transition-colors">
               {currentSchool?.name || 'School'}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            <Link to={`/school/${activeBranch}/curriculum`} className="hover:text-brand-charcoal transition-colors">
+            <Link to={schoolPath(activeBranch, '/curriculum')} className="hover:text-brand-charcoal transition-colors">
               Curriculum
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
@@ -87,7 +90,7 @@ export default function SchoolAcademicResults() {
           </nav>
 
           <Link
-            to={`/school/${activeBranch}/curriculum`}
+            to={schoolPath(activeBranch, '/curriculum')}
             className={`inline-flex items-center gap-2 text-xs font-bold ${colors.primaryText} hover:${colors.vibrantText} transition-colors`}
           >
             <ArrowLeft className="w-3.5 h-3.5" />

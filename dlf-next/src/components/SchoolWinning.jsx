@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useSiteData } from '../hooks/useSiteData'
 import { ArrowLeft, Award, Zap, Smile, X, ArrowRight } from 'lucide-react'
@@ -9,6 +9,23 @@ export default function SchoolWinning({ isHomePage = false }) {
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schools[activeBranch]
   const [lightboxImage, setLightboxImage] = useState(null)
+  const [dbAchievements, setDbAchievements] = useState([])
+
+  useEffect(() => {
+    if (isHomePage || !schoolId) return
+    let active = true
+    fetch(`/api/achievements?schoolId=${activeBranch}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (active && Array.isArray(json?.achievements) && json.achievements.length > 0) {
+          setDbAchievements(json.achievements)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [activeBranch, isHomePage, schoolId])
 
   const theme = currentSchool?.theme || {
     primary: 'brand-greenDeep',
@@ -102,7 +119,28 @@ export default function SchoolWinning({ isHomePage = false }) {
     }
   ]
 
-  const achievementsToRender = activeBranch === 'dlf-greater-noida' ? dlwsAchievements : studentAchievements
+  const achievementsToRender = useMemo(() => {
+    if (dbAchievements.length > 0) {
+      const grouped = new Map()
+      dbAchievements.forEach((item, idx) => {
+        const cat = item.category || 'Achievements'
+        if (!grouped.has(cat)) {
+          grouped.set(cat, {
+            category: cat,
+            color: grouped.size % 2 === 0 ? theme.primary : theme.vibrant,
+            items: [],
+          })
+        }
+        grouped.get(cat).items.push({
+          id: item.id || `ach-${idx}`,
+          img: item.image,
+          caption: item.caption,
+        })
+      })
+      return Array.from(grouped.values())
+    }
+    return activeBranch === 'dlf-greater-noida' ? dlwsAchievements : studentAchievements
+  }, [dbAchievements, activeBranch, theme.primary, theme.vibrant])
 
   const statistics = [
     {

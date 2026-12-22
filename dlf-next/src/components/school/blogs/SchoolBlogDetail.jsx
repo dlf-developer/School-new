@@ -40,12 +40,40 @@ export default function SchoolBlogDetail() {
   const schoolName = currentSchool.name || (isDLWS ? 'DLF World School' : 'DLF Public School')
   const locationName = isDLWS ? 'Greater Noida' : 'Sahibabad, Ghaziabad'
 
-  // Fetch current article
-  const blog = useMemo(() => getBlogBySlug(schoolId, slug), [schoolId, slug])
-  const relatedBlogs = useMemo(
-    () => (blog ? getRelatedBlogs(schoolId, blog.slug, 3) : []),
-    [schoolId, blog]
-  )
+  // Fetch current article from MongoDB with static fallback
+  const [dbBlogs, setDbBlogs] = useState(null)
+  useEffect(() => {
+    if (!schoolId) return
+    let active = true
+    fetch(`/api/blogs?schoolId=${schoolId}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (active && Array.isArray(json?.blogs) && json.blogs.length > 0) {
+          setDbBlogs(json.blogs)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [schoolId])
+
+  const blog = useMemo(() => {
+    if (Array.isArray(dbBlogs) && dbBlogs.length > 0) {
+      return dbBlogs.find((b) => b.slug === slug || b.id === slug) || null
+    }
+    return getBlogBySlug(schoolId, slug)
+  }, [dbBlogs, schoolId, slug])
+
+  const relatedBlogs = useMemo(() => {
+    if (!blog) return []
+    if (Array.isArray(dbBlogs) && dbBlogs.length > 0) {
+      const sameCat = dbBlogs.filter((b) => b.slug !== blog.slug && b.category === blog.category)
+      const otherCat = dbBlogs.filter((b) => b.slug !== blog.slug && b.category !== blog.category)
+      return [...sameCat, ...otherCat].slice(0, 3)
+    }
+    return getRelatedBlogs(schoolId, blog.slug, 3)
+  }, [dbBlogs, schoolId, blog])
 
   // Reading progress percentage
   const [scrollProgress, setScrollProgress] = useState(0)

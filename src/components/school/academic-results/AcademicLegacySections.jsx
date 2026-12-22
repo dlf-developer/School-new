@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { schoolPath } from '../../../utils/portalDomain'
 import {
   Trophy, Star, CheckCircle2, TrendingUp,
   BookOpen, Download, GraduationCap, Award, Medal
@@ -47,7 +48,7 @@ export default function AcademicLegacySections({
             </button>
 
             <Link
-              to={`/school/${activeBranch}/curriculum`}
+              to={schoolPath(activeBranch, '/curriculum')}
               className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider backdrop-blur-md border border-white/20 transition-all duration-300"
             >
               <BookOpen className="w-4 h-4" />
@@ -230,7 +231,7 @@ export default function AcademicLegacySections({
             Enquire for Admission
           </Link>
           <Link
-            to={`/school/${activeBranch}/virtual-tour`}
+            to={schoolPath(activeBranch, '/virtual-tour')}
             className="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider backdrop-blur-md border border-white/20 transition-all"
           >
             Virtual Campus Tour

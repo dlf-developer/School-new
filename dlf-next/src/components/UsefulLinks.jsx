@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useParams, useSearchParams, useLocation } from 'react-router-dom'
 import { ExternalLink, ArrowLeft } from 'lucide-react'
+import { useSiteData } from '../hooks/useSiteData'
 
 // ── DLPS Useful Links ────────────────────────────────────────────────────────
 
@@ -269,6 +270,7 @@ export default function UsefulLinks() {
   const { schoolId } = useParams()
   const [searchParams] = useSearchParams()
   const location = useLocation()
+  const { schools } = useSiteData()
 
   const initialSchool = schoolId || searchParams.get('school') || (location.pathname.includes('greater-noida') ? 'dlf-greater-noida' : 'dlf-sahibabad')
   const defaultTab = initialSchool === 'dlf-greater-noida' ? 'dlws' : 'dlps'
@@ -283,7 +285,13 @@ export default function UsefulLinks() {
     }
   }, [initialSchool])
 
-  const links = activeTab === 'dlps' ? dlpsLinks : dlwsLinks
+  const activeSchoolKey = activeTab === 'dlps' ? 'dlf-sahibabad' : 'dlf-greater-noida'
+  const dbLinks = schools?.[activeSchoolKey]?.usefulLinks
+  const links = Array.isArray(dbLinks) && dbLinks.length > 0
+    ? dbLinks
+    : activeTab === 'dlps'
+    ? dlpsLinks
+    : dlwsLinks
   const tabTheme = activeTab === 'dlps'
     ? { primary: '#1a5c38', vibrant: '#2e9954', label: 'DLF Public School', sub: 'Sahibabad · Ghaziabad' }
     : { primary: '#3b2f7a', vibrant: '#6c57d4', label: 'DLF World School', sub: 'Greater Noida' }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { BookOpen, Globe, ArrowRight } from 'lucide-react'
 import ImageWithLoader from '../../ImageWithLoader'
 import { cbseTabs, homeCbsePointerData } from '../../../data/schools/shared/curriculumShared'
+import { schoolPath } from '../../../utils/portalDomain'
 
 export default function CurriculumHomeView({
   theme,
@@ -47,7 +48,7 @@ export default function CurriculumHomeView({
       {!isDLWS && (
         <div className="flex flex-wrap justify-center items-center gap-4 pt-1">
           <Link
-            to={`/school/${activeBranch}/curriculum/cbse`}
+            to={schoolPath(activeBranch, '/curriculum/cbse')}
             className="flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all duration-300 border-2 bg-brand-greenDeep text-white border-brand-greenDeep hover:bg-brand-greenVibrant hover:border-brand-greenVibrant shadow-md hover:shadow-lg cursor-pointer group"
           >
             <BookOpen className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
@@ -55,7 +56,7 @@ export default function CurriculumHomeView({
           </Link>
 
           <Link
-            to={`/school/${activeBranch}/curriculum/cambridge`}
+            to={schoolPath(activeBranch, '/curriculum/cambridge')}
             className="flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all duration-300 border-2 bg-brand-greenDeep text-white border-brand-greenDeep hover:bg-brand-greenVibrant hover:border-brand-greenVibrant shadow-md hover:shadow-lg cursor-pointer group"
           >
             <Globe className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
@@ -185,7 +186,7 @@ export default function CurriculumHomeView({
       {isDLWS && (
         <div className="text-center pt-3">
           <Link
-            to={`/school/${activeBranch}/curriculum`}
+            to={schoolPath(activeBranch, '/curriculum')}
             className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-white hover:bg-brand-greenDeep transition-all duration-300 shadow-md group cursor-pointer"
           >
             <span>View Full Curriculum &amp; Academic Pathways</span>

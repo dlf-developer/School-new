@@ -9,16 +9,19 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { schoolsData } from "../data/schoolsData";
+import PortalLink from "./PortalLink";
+import { getDomainSchoolId, schoolPath } from "../utils/portalDomain";
 
 export default function Footer() {
   const location = useLocation();
 
-  // Detect if we are in a specific school branch context
+  // Detect if we are in a specific school branch context (route or dedicated domain)
   const match = location.pathname.match(
     /^\/school\/([^/]+)/,
   );
+  const domainSchoolId = getDomainSchoolId();
   const schoolId =
-    match && schoolsData[match[1]] ? match[1] : null;
+    match && schoolsData[match[1]] ? match[1] : domainSchoolId;
   const currentSchool = schoolId
     ? schoolsData[schoolId]
     : null;
@@ -73,52 +76,64 @@ export default function Footer() {
             </h5>
             <ul className="space-y-1.5 text-xs text-brand-bg/85 font-semibold font-inter">
               <li>
-                <Link
+                <PortalLink
+                  portal="master"
+                  subPath="/"
                   to="/"
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Foundation Home
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
+                <PortalLink
+                  portal="master"
+                  subPath="/thinking-school"
                   to="/thinking-school"
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Thinking School
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
+                <PortalLink
+                  portal="master"
+                  subPath="/parent-partners"
                   to="/parent-partners"
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Parents as Partners
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
+                <PortalLink
+                  portal="master"
+                  subPath="/awards"
                   to="/awards"
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; School Awards
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-sahibabad"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath=""
+                  to={schoolPath("dlf-sahibabad")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; DLF Public School
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-greater-noida"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath=""
+                  to={schoolPath("dlf-greater-noida")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; DLF World School
-                </Link>
+                </PortalLink>
               </li>
             </ul>
           </div>
@@ -150,76 +165,94 @@ export default function Footer() {
             </h5>
             <ul className="space-y-1.5 text-xs text-brand-bg/85 font-semibold font-inter">
               <li>
-                <Link
-                  to="/school/dlf-sahibabad/campus"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath="/campus"
+                  to={schoolPath("dlf-sahibabad", "/campus")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Our Campus
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-sahibabad/admissions?tab=enquiry"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath="/admissions?tab=enquiry"
+                  to={schoolPath("dlf-sahibabad", "/admissions?tab=enquiry")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Enquiry Form
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-sahibabad/admissions?tab=fee-structure"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath="/admissions?tab=fee-structure"
+                  to={schoolPath("dlf-sahibabad", "/admissions?tab=fee-structure")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Fee Structure
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-sahibabad/admissions?tab=procedure"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath="/admissions?tab=procedure"
+                  to={schoolPath("dlf-sahibabad", "/admissions?tab=procedure")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Admissions Process
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-sahibabad/curriculum"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath="/curriculum"
+                  to={schoolPath("dlf-sahibabad", "/curriculum")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Curriculum
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-sahibabad/holistic-learning"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath="/holistic-learning"
+                  to={schoolPath("dlf-sahibabad", "/holistic-learning")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Student Life
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-sahibabad/blogs"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath="/blogs"
+                  to={schoolPath("dlf-sahibabad", "/blogs")}
                   className="hover:text-brand-gold transition-colors block py-0.5 text-brand-gold font-bold"
                 >
                   &bull; Campus Blogs &amp; Insights
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-sahibabad/knowledge-centre"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath="/knowledge-centre"
+                  to={schoolPath("dlf-sahibabad", "/knowledge-centre")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Knowledge Centre
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-sahibabad/contact"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath="/contact"
+                  to={schoolPath("dlf-sahibabad", "/contact")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Contact Us
-                </Link>
+                </PortalLink>
               </li>
             </ul>
           </div>
@@ -251,76 +284,94 @@ export default function Footer() {
             </h5>
             <ul className="space-y-1.5 text-xs text-brand-bg/85 font-semibold font-inter">
               <li>
-                <Link
-                  to="/school/dlf-greater-noida/campus"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath="/campus"
+                  to={schoolPath("dlf-greater-noida", "/campus")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Our Campus
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-greater-noida/admissions?tab=enquiry"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath="/admissions?tab=enquiry"
+                  to={schoolPath("dlf-greater-noida", "/admissions?tab=enquiry")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Enquiry Form
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-greater-noida/admissions?tab=fee-structure"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath="/admissions?tab=fee-structure"
+                  to={schoolPath("dlf-greater-noida", "/admissions?tab=fee-structure")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Fee Structure
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-greater-noida/admissions?tab=procedure"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath="/admissions?tab=procedure"
+                  to={schoolPath("dlf-greater-noida", "/admissions?tab=procedure")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Admissions Process
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-greater-noida/curriculum"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath="/curriculum"
+                  to={schoolPath("dlf-greater-noida", "/curriculum")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Curriculum
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-greater-noida/holistic-learning"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath="/holistic-learning"
+                  to={schoolPath("dlf-greater-noida", "/holistic-learning")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Student Life
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-greater-noida/blogs"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath="/blogs"
+                  to={schoolPath("dlf-greater-noida", "/blogs")}
                   className="hover:text-brand-gold transition-colors block py-0.5 text-brand-gold font-bold"
                 >
                   &bull; Campus Blogs &amp; Insights
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-greater-noida/knowledge-centre"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath="/knowledge-centre"
+                  to={schoolPath("dlf-greater-noida", "/knowledge-centre")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Knowledge Centre
-                </Link>
+                </PortalLink>
               </li>
               <li>
-                <Link
-                  to="/school/dlf-greater-noida/contact"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath="/contact"
+                  to={schoolPath("dlf-greater-noida", "/contact")}
                   className="hover:text-brand-gold transition-colors block py-0.5"
                 >
                   &bull; Contact Us
-                </Link>
+                </PortalLink>
               </li>
             </ul>
           </div>
@@ -449,7 +500,11 @@ export default function Footer() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 font-semibold">
             {/* Single Link for Mandatory Disclosures */}
             <Link
-              to="/mandatory-disclosures"
+              to={
+                schoolId
+                  ? schoolPath(schoolId, "/disclosures")
+                  : "/mandatory-disclosures"
+              }
               className="inline-flex items-center gap-1.5 text-brand-gold hover:text-yellow-300 transition-colors font-bold underline underline-offset-4"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-brand-gold" />
@@ -457,21 +512,33 @@ export default function Footer() {
             </Link>
 
             <Link
-              to="/admission-enquiry"
+              to={
+                schoolId
+                  ? schoolPath(schoolId, "/admissions?tab=enquiry")
+                  : "/admission-enquiry"
+              }
               className="hover:text-brand-gold transition-colors"
             >
               Admission Enquiry
             </Link>
 
             <Link
-              to="/contact"
+              to={
+                schoolId
+                  ? schoolPath(schoolId, "/contact")
+                  : "/contact"
+              }
               className="hover:text-brand-gold transition-colors"
             >
               Contact Us
             </Link>
 
             <Link
-              to="/useful-links"
+              to={
+                schoolId
+                  ? schoolPath(schoolId, "/useful-links")
+                  : "/useful-links"
+              }
               className="hover:text-brand-gold transition-colors"
             >
               Useful Links

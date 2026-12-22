@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
+import { schoolPath } from '../utils/portalDomain'
 import { ArrowLeft } from 'lucide-react'
 import CounsellingUnderProgress from './school/counselling/CounsellingUnderProgress'
 import CounsellingPillars from './school/counselling/CounsellingPillars'
@@ -9,7 +11,7 @@ import CounsellingConsultationForm from './school/counselling/CounsellingConsult
 import CounsellingLightbox from './school/counselling/CounsellingLightbox'
 
 export default function SchoolCounselling() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const currentSchool = schoolId ? schools[schoolId] : null
 
@@ -46,7 +48,7 @@ export default function SchoolCounselling() {
             </p>
           </div>
           <Link
-            to={schoolId ? `/school/${schoolId}` : '/'}
+            to={schoolId ? schoolPath(schoolId) : '/'}
             className={`flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:opacity-80 transition-opacity shrink-0`}
           >
             <ArrowLeft className="w-4 h-4" /> {schoolId ? 'Back to School Home' : 'Back to Home'}

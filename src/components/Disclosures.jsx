@@ -1,10 +1,10 @@
 import React from 'react'
-import { useParams } from 'react-router-dom'
 import { schoolsData } from '../data/schoolsData'
+import { useSchoolId } from '../hooks/useSchoolId'
 import { FileText, Download } from 'lucide-react'
 
 export default function Disclosures() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const activeBranch = schoolId && schoolsData[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schoolsData[activeBranch]
   const theme = currentSchool.theme

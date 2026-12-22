@@ -1,18 +1,36 @@
 import React, { useState, useEffect } from 'react'
 import { useSiteData } from '../../hooks/useSiteData'
 import FieldEditor from '../components/FieldEditor'
+import CustomSelect from '../components/CustomSelect'
 import CardRepeater from '../components/CardRepeater'
 import ImageUrlPicker from '../components/ImageUrlPicker'
 import SaveBar from '../components/SaveBar'
-import { School, Settings, Image as ImageIcon, HelpCircle, BookOpen, Layers, CheckCircle, Palette } from 'lucide-react'
+import {
+  School,
+  Settings,
+  Image as ImageIcon,
+  HelpCircle,
+  BookOpen,
+  Layers,
+  CheckCircle,
+  Palette,
+  UserCheck,
+  FileText,
+  Link2,
+  HeartHandshake,
+} from 'lucide-react'
 
-export default function SchoolsEditor() {
-  const { schools, saveSchool, resetSchool } = useSiteData()
-  const [selectedSchoolId, setSelectedSchoolId] = useState('dlf-sahibabad')
+export default function SchoolsEditor({ currentUser }) {
+  const { schools, saveSchoolFull, resetSchool } = useSiteData()
+  const userScope = currentUser?.schoolScope || 'all'
+  const isScoped =
+    currentUser?.role !== 'superadmin' && ['dlf-sahibabad', 'dlf-greater-noida'].includes(userScope)
+  const [selectedSchoolId, setSelectedSchoolId] = useState(isScoped ? userScope : 'dlf-sahibabad')
   const [schoolData, setSchoolData] = useState(null)
   const [activeTab, setActiveTab] = useState('general')
   const [isDirty, setIsDirty] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
+  const [saveError, setSaveError] = useState('')
 
   // Load school data when selected school changes or hook state updates
   useEffect(() => {
@@ -73,31 +91,21 @@ export default function SchoolsEditor() {
     setIsDirty(true)
   }
 
-  const handleSave = () => {
-    setIsSaving(true)
-    setTimeout(() => {
-      // Loop over sections to save them to our storage
-      // In useSiteData.js: saveSchool(schoolId, sectionKey, data)
-      // Wait! The saveSchool function in useSiteData takes (schoolId, sectionKey, data).
-      // If we save the whole school object, does it expect section-by-section saves?
-      // Let's check useSiteData.js saveSchoolSection implementation:
-      // saveSchoolSection = (schoolId, sectionKey, data) => {
-      //   existing[schoolId][sectionKey] = data
-      // }
-      // So yes! We can save section-by-section or let's see. Can we just pass specific sections?
-      // The keys of the school object are: name, shortLocation, cbseInfo, phone, active, coverImage, theme, hero, admissions, curriculum, holistic, campus.
-      // Let's call saveSchool for each top-level key of schoolData! That's very clean and works perfectly with the existing hook!
-      Object.keys(schoolData).forEach(key => {
-        saveSchool(selectedSchoolId, key, schoolData[key])
-      })
-      setIsSaving(false)
+  const handleSave = async () => {
+    try {
+      setIsSaving(true)
+      setSaveError('')
+      await saveSchoolFull(selectedSchoolId, schoolData)
       setIsDirty(false)
-    }, 500)
+    } catch (err) {
+      setSaveError(err.message || 'Failed to save branch updates.')
+    } finally {
+      setIsSaving(false)
+    }
   }
 
   const handleReset = () => {
     if (confirm(`Are you sure you want to reset all parameters of ${schoolData.name} to defaults?`)) {
-      // Reset all keys
       Object.keys(schoolData).forEach(key => {
         resetSchool(selectedSchoolId, key)
       })
@@ -109,9 +117,13 @@ export default function SchoolsEditor() {
     { id: 'general', label: 'General Info', icon: Settings },
     { id: 'theme', label: 'Theme Colors', icon: Palette },
     { id: 'hero', label: 'Hero Banner', icon: ImageIcon },
+    { id: 'leadership', label: 'Leadership & Desk', icon: UserCheck },
     { id: 'admissions', label: 'Admissions Steps', icon: HelpCircle },
     { id: 'curriculum', label: 'Curriculum & Campus', icon: BookOpen },
-    { id: 'holistic', label: 'Holistic & Sports', icon: Layers }
+    { id: 'holistic', label: 'Holistic & Sports', icon: Layers },
+    { id: 'editorials', label: 'Editorials', icon: FileText },
+    { id: 'usefulLinks', label: 'Useful Links', icon: Link2 },
+    { id: 'counselling', label: 'Counselling', icon: HeartHandshake },
   ]
 
   return (
@@ -128,23 +140,31 @@ export default function SchoolsEditor() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-gray-500 font-semibold uppercase tracking-wider">Select School Branch:</span>
-          <select
+        <div className="flex items-center gap-3 min-w-[280px]">
+          <span className="text-xs text-gray-500 font-semibold uppercase tracking-wider shrink-0">Branch:</span>
+          <CustomSelect
+            className="flex-1"
             value={selectedSchoolId}
-            onChange={(e) => {
+            disabled={isScoped}
+            onChange={(val) => {
               if (isDirty && !confirm('You have unsaved changes. Switching branches will discard them. Continue?')) {
                 return
               }
-              setSelectedSchoolId(e.target.value)
+              setSelectedSchoolId(val)
             }}
-            className="bg-[#12121a] text-white border border-gray-800 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-brand-gold/60"
-          >
-            <option value="dlf-sahibabad">DLF Public School, Sahibabad</option>
-            <option value="dlf-greater-noida">DLF World School, Greater Noida</option>
-          </select>
+            options={[
+              { value: 'dlf-sahibabad', label: 'DLF Public School, Sahibabad' },
+              { value: 'dlf-greater-noida', label: 'DLF World School, Greater Noida' },
+            ].filter((opt) => !isScoped || opt.value === userScope)}
+          />
         </div>
       </div>
+
+      {saveError && (
+        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300">
+          {saveError}
+        </div>
+      )}
 
       {/* Editor Sub-tab Navigation */}
       <div className="flex border-b border-gray-800 overflow-x-auto gap-2 py-1 scrollbar-none">
@@ -487,6 +507,170 @@ export default function SchoolsEditor() {
                 rows={6}
               />
             </div>
+          </div>
+        )}
+
+        {/* PANEL: Leadership & Principal Desk */}
+        {activeTab === 'leadership' && (
+          <div className="space-y-6">
+            <div className="bg-[#0c0c14]/80 backdrop-blur-md border border-gray-800 rounded-xl p-6 space-y-6">
+              <h3 className="text-sm font-bold text-brand-gold uppercase tracking-wider border-b border-gray-800/60 pb-2">
+                Principal / School Head Profile &amp; Desk
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <ImageUrlPicker
+                  label="Leader Portrait Image"
+                  value={schoolData.principalDesk?.image || ''}
+                  onChange={(val) => handleNestedFieldChange('principalDesk', 'image', val)}
+                  scope={selectedSchoolId}
+                />
+                <ImageUrlPicker
+                  label="Faculty Assembly Showcase Image"
+                  value={schoolData.leadership?.assemblyImage || ''}
+                  onChange={(val) => handleNestedFieldChange('leadership', 'assemblyImage', val)}
+                  scope={selectedSchoolId}
+                />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <FieldEditor
+                  label="Leader Full Name"
+                  value={schoolData.principalDesk?.leaderName || ''}
+                  onChange={(val) => handleNestedFieldChange('principalDesk', 'leaderName', val)}
+                  placeholder={selectedSchoolId === 'dlf-greater-noida' ? 'Ruchi Jain' : 'Dr. Seema Jerath'}
+                />
+                <FieldEditor
+                  label="Designation"
+                  value={schoolData.principalDesk?.designation || ''}
+                  onChange={(val) => handleNestedFieldChange('principalDesk', 'designation', val)}
+                  placeholder={selectedSchoolId === 'dlf-greater-noida' ? 'School Head' : 'Principal'}
+                />
+                <FieldEditor
+                  label="Desk Section Title"
+                  value={schoolData.principalDesk?.title || ''}
+                  onChange={(val) => handleNestedFieldChange('principalDesk', 'title', val)}
+                />
+              </div>
+              <FieldEditor
+                label="Featured Quote"
+                type="textarea"
+                rows={3}
+                value={schoolData.principalDesk?.quote || ''}
+                onChange={(val) => handleNestedFieldChange('principalDesk', 'quote', val)}
+              />
+              <FieldEditor
+                label="Leadership Vision Summary"
+                type="textarea"
+                rows={4}
+                value={schoolData.leadership?.vision || ''}
+                onChange={(val) => handleNestedFieldChange('leadership', 'vision', val)}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* PANEL: Editorials */}
+        {activeTab === 'editorials' && (
+          <div className="bg-[#0c0c14]/80 backdrop-blur-md border border-gray-800 rounded-xl p-6 space-y-6">
+            <h3 className="text-sm font-bold text-brand-gold uppercase tracking-wider border-b border-gray-800/60 pb-2">
+              Branch Editorials
+            </h3>
+            <CardRepeater
+              items={schoolData.editorials || []}
+              onUpdate={(updated) => handleFieldChange('editorials', updated)}
+              title="Editorial Articles"
+              itemName="Editorial"
+              newItemTemplate={{
+                title: '',
+                author: '',
+                date: '',
+                readTime: '5 min read',
+                summary: '',
+                quote: '',
+                body: '',
+              }}
+              renderItemForm={(item, _idx, updateField) => (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FieldEditor label="Title" value={item.title} onChange={(v) => updateField('title', v)} />
+                    <FieldEditor label="Author" value={item.author} onChange={(v) => updateField('author', v)} />
+                    <FieldEditor label="Date" value={item.date} onChange={(v) => updateField('date', v)} />
+                    <FieldEditor label="Read Time" value={item.readTime} onChange={(v) => updateField('readTime', v)} />
+                  </div>
+                  <FieldEditor label="Summary" type="textarea" rows={2} value={item.summary} onChange={(v) => updateField('summary', v)} />
+                  <FieldEditor label="Highlighted Quote" value={item.quote} onChange={(v) => updateField('quote', v)} />
+                  <FieldEditor label="Full Article Body" type="textarea" rows={5} value={item.body} onChange={(v) => updateField('body', v)} />
+                </div>
+              )}
+            />
+          </div>
+        )}
+
+        {/* PANEL: Useful Links */}
+        {activeTab === 'usefulLinks' && (
+          <div className="bg-[#0c0c14]/80 backdrop-blur-md border border-gray-800 rounded-xl p-6 space-y-6">
+            <h3 className="text-sm font-bold text-brand-gold uppercase tracking-wider border-b border-gray-800/60 pb-2">
+              Branch Portal &amp; Resource Links
+            </h3>
+            <CardRepeater
+              items={schoolData.usefulLinks || []}
+              onUpdate={(updated) => handleFieldChange('usefulLinks', updated)}
+              title="Useful Portal Links"
+              itemName="Link"
+              newItemTemplate={{
+                label: '',
+                desc: '',
+                url: 'https://',
+                image: '',
+                favicon: '',
+                fallbackInitial: 'L',
+                fallbackBg: '#1a5c38',
+              }}
+              renderItemForm={(item, _idx, updateField) => (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FieldEditor label="Label" value={item.label} onChange={(v) => updateField('label', v)} />
+                    <FieldEditor label="Destination URL" value={item.url} onChange={(v) => updateField('url', v)} />
+                  </div>
+                  <FieldEditor label="Description" type="textarea" rows={2} value={item.desc} onChange={(v) => updateField('desc', v)} />
+                  <ImageUrlPicker
+                    label="Card Background Image"
+                    value={item.image || ''}
+                    onChange={(v) => updateField('image', v)}
+                    scope={selectedSchoolId}
+                  />
+                </div>
+              )}
+            />
+          </div>
+        )}
+
+        {/* PANEL: Counselling */}
+        {activeTab === 'counselling' && (
+          <div className="bg-[#0c0c14]/80 backdrop-blur-md border border-gray-800 rounded-xl p-6 space-y-6">
+            <h3 className="text-sm font-bold text-brand-gold uppercase tracking-wider border-b border-gray-800/60 pb-2">
+              Counselling &amp; Wellness Page Configuration
+            </h3>
+            <div className="flex items-center gap-3">
+              <input
+                type="checkbox"
+                id="counselling-enabled"
+                checked={Boolean(schoolData.counselling?.showFullContent)}
+                onChange={(e) =>
+                  handleNestedFieldChange('counselling', 'showFullContent', e.target.checked)
+                }
+                className="h-4 w-4 accent-brand-gold rounded"
+              />
+              <label htmlFor="counselling-enabled" className="text-xs font-semibold text-gray-300">
+                Publish Full Counselling Pillars &amp; Consultation Form (uncheck to show Under Progress notice)
+              </label>
+            </div>
+            <FieldEditor
+              label="Page Subtitle"
+              type="textarea"
+              rows={3}
+              value={schoolData.counselling?.subtitle || ''}
+              onChange={(val) => handleNestedFieldChange('counselling', 'subtitle', val)}
+            />
           </div>
         )}
 

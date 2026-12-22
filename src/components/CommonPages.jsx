@@ -1,13 +1,14 @@
 import React, { useState } from 'react'
-import { useLocation, useParams } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { Mail, Phone, MapPin, Map, ExternalLink, X } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
 import Alumni from './Alumni'
 import SchoolNews from './SchoolNews'
 
 export default function CommonPages() {
   const { global } = useSiteData()
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const location = useLocation()
   const path = location.pathname
 

@@ -22,6 +22,8 @@ import {
   Users,
 } from 'lucide-react'
 import { useSiteData } from '../../../hooks/useSiteData'
+import { useSchoolId } from '../../../hooks/useSchoolId'
+import { schoolPath } from '../../../utils/portalDomain'
 import { getKnowledgeCentrePages, getKnowledgeCentrePage } from '../../../data/schools/knowledgeCentreRegistry'
 import FaqAccordionSection from '../shared/FaqAccordionSection'
 
@@ -46,7 +48,8 @@ const ICON_MAP = {
 }
 
 export default function SchoolKnowledgeCentre() {
-  const { schoolId, topicSlug } = useParams()
+  const { topicSlug } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
 
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
@@ -76,7 +79,7 @@ export default function SchoolKnowledgeCentre() {
             This resource is not available in the {currentSchool?.name} Knowledge Centre. Explore all available guides below.
           </p>
           <Link
-            to={`/school/${activeBranch}/knowledge-centre`}
+            to={schoolPath(activeBranch, '/knowledge-centre')}
             className={`inline-flex items-center gap-2 bg-${theme.primary} text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-${theme.vibrant} transition-colors`}
           >
             <ArrowLeft className="w-4 h-4" />
@@ -111,7 +114,7 @@ export default function SchoolKnowledgeCentre() {
             </p>
           </div>
           <Link
-            to={`/school/${activeBranch}`}
+            to={schoolPath(activeBranch)}
             className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:opacity-80 transition-opacity shrink-0`}
           >
             <ArrowLeft className="w-4 h-4" />
@@ -128,7 +131,7 @@ export default function SchoolKnowledgeCentre() {
               return (
                 <Link
                   key={item.slug}
-                  to={`/school/${activeBranch}/knowledge-centre/${item.slug}`}
+                  to={schoolPath(activeBranch, `/knowledge-centre/${item.slug}`)}
                   className={`group rounded-2xl border p-5 transition-all duration-300 flex flex-col justify-between gap-3 bg-white ${
                     isCurrent
                       ? isDLWS
@@ -177,7 +180,7 @@ export default function SchoolKnowledgeCentre() {
                   return (
                     <Link
                       key={item.slug}
-                      to={`/school/${activeBranch}/knowledge-centre/${item.slug}`}
+                      to={schoolPath(activeBranch, `/knowledge-centre/${item.slug}`)}
                       className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                         isActive
                           ? `bg-${theme.primary} text-white shadow-sm font-bold`
@@ -297,7 +300,7 @@ export default function SchoolKnowledgeCentre() {
                 </p>
               </div>
               <Link
-                to={`/school/${activeBranch}/admissions`}
+                to={schoolPath(activeBranch, '/admissions')}
                 className={`inline-flex items-center gap-2 bg-${theme.accent} text-brand-charcoal hover:bg-brand-goldlight px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors shrink-0`}
               >
                 <span>Admissions Enquiry</span>

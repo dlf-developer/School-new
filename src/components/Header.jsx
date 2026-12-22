@@ -5,6 +5,12 @@ import {
   useLocation,
 } from "react-router-dom";
 import { useSiteData } from "../hooks/useSiteData";
+import PortalLink from "./PortalLink";
+import {
+  getDomainSchoolId,
+  resolveLogicalPathname,
+  schoolPath,
+} from "../utils/portalDomain";
 import {
   Phone,
   Lock,
@@ -49,51 +55,53 @@ export default function Header() {
   const location = useLocation();
   const { schools } = useSiteData();
 
-  // 1. Detect if we are in a school route context
+  // 1. Detect if we are in a school route context (path or dedicated school domain)
   const match = location.pathname.match(
     /^\/school\/([^/]+)/,
   );
+  const domainSchoolId = getDomainSchoolId();
   const schoolId =
-    match && schools[match[1]] ? match[1] : null;
+    match && schools[match[1]] ? match[1] : domainSchoolId;
   const currentSchool = schoolId ? schools[schoolId] : null;
+  const logicalPath = resolveLogicalPathname(location.pathname);
 
   // Active link helper calculations
   const isCampusActive =
     schoolId &&
-    location.pathname === `/school/${schoolId}/campus`;
+    logicalPath === `/school/${schoolId}/campus`;
   const isLeadershipActive =
     schoolId &&
-    (location.pathname.startsWith(
+    (logicalPath.startsWith(
       `/school/${schoolId}/principal-desk`,
     ) ||
-      location.pathname.startsWith(
+      logicalPath.startsWith(
         `/school/${schoolId}/leadership`,
       ));
   const isAdmissionsActive =
     schoolId &&
-    location.pathname.startsWith(
+    logicalPath.startsWith(
       `/school/${schoolId}/admissions`,
     );
   const isCurriculumActive =
     schoolId &&
-    location.pathname.startsWith(
+    logicalPath.startsWith(
       `/school/${schoolId}/curriculum`,
     );
   const isHolisticActive =
     schoolId &&
-    location.pathname.startsWith(
+    logicalPath.startsWith(
       `/school/${schoolId}/holistic-learning`,
     );
   const isCounsellingActive =
     schoolId &&
-    location.pathname === `/school/${schoolId}/counselling`;
+    logicalPath === `/school/${schoolId}/counselling`;
   const isWinningActive =
     schoolId &&
-    location.pathname ===
+    logicalPath ===
       `/school/${schoolId}/winning-school`;
   const isEditorialsActive =
     schoolId &&
-    location.pathname === `/school/${schoolId}/editorials`;
+    logicalPath === `/school/${schoolId}/editorials`;
 
   const isAboutUsActive =
     !schoolId &&
@@ -128,7 +136,7 @@ export default function Header() {
   const handleHashClick = (e, hash) => {
     e.preventDefault();
     const targetPath = schoolId
-      ? `/school/${schoolId}`
+      ? schoolPath(schoolId)
       : "/";
     if (location.pathname === targetPath) {
       const element = document.querySelector(hash);
@@ -285,7 +293,9 @@ export default function Header() {
               {/* ── PART 1: Switch Campus (Left Panel) ── */}
               <div className="w-[33.33%] p-5 bg-gray-50 border-r border-gray-100 flex flex-col gap-3">
                 <div className="flex items-center justify-between mb-1 pb-1 border-b border-gray-200/50">
-                  <Link
+                  <PortalLink
+                    portal="master"
+                    subPath="/"
                     to="/"
                     className="inline-flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-widest text-brand-greenDeep hover:text-brand-gold transition-all group/home-link cursor-pointer"
                     title="Redirect to DLF Master Website"
@@ -295,11 +305,13 @@ export default function Header() {
                       HOME
                     </span>
                     <ArrowRight className="w-4 h-4 text-brand-gold group-hover/home-link:translate-x-1 transition-transform" />
-                  </Link>
+                  </PortalLink>
                 </div>
                 {/* DLF Public School card */}
-                <Link
-                  to="/school/dlf-sahibabad"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath=""
+                  to={schoolPath("dlf-sahibabad")}
                   className={`group/card flex flex-col rounded-xl border bg-white hover:shadow-md transition-all duration-300 overflow-hidden relative ${
                     schoolId === "dlf-sahibabad"
                       ? "border-brand-greenDeep/50 ring-1 ring-brand-greenDeep/10"
@@ -335,23 +347,27 @@ export default function Header() {
                         "Admissions",
                         "Curriculum",
                       ].map((lbl) => (
-                        <Link
+                        <PortalLink
                           key={lbl}
-                          to={`/school/dlf-sahibabad/${lbl.toLowerCase()}`}
+                          portal="dlf-sahibabad"
+                          subPath={`/${lbl.toLowerCase()}`}
+                          to={schoolPath("dlf-sahibabad", `/${lbl.toLowerCase()}`)}
                           className="text-[9px] bg-brand-greenDeep/10 text-brand-greenDeep hover:bg-brand-greenDeep hover:text-white px-2 py-0.5 rounded-full font-semibold transition-all"
                           onClick={(e) =>
                             e.stopPropagation()
                           }
                         >
                           {lbl}
-                        </Link>
+                        </PortalLink>
                       ))}
                     </div>
                   </div>
-                </Link>
+                </PortalLink>
                 {/* DLF World School card */}
-                <Link
-                  to="/school/dlf-greater-noida"
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath=""
+                  to={schoolPath("dlf-greater-noida")}
                   className={`group/card flex flex-col rounded-xl border bg-white hover:shadow-md transition-all duration-300 overflow-hidden relative ${
                     schoolId === "dlf-greater-noida"
                       ? "border-brand-purpleDeep/50 ring-1 ring-brand-purpleDeep/10"
@@ -387,20 +403,22 @@ export default function Header() {
                         "Admissions",
                         "Curriculum",
                       ].map((lbl) => (
-                        <Link
+                        <PortalLink
                           key={lbl}
-                          to={`/school/dlf-greater-noida/${lbl.toLowerCase()}`}
+                          portal="dlf-greater-noida"
+                          subPath={`/${lbl.toLowerCase()}`}
+                          to={schoolPath("dlf-greater-noida", `/${lbl.toLowerCase()}`)}
                           className="text-[9px] bg-brand-purpleDeep/10 text-brand-purpleDeep hover:bg-brand-purpleDeep hover:text-white px-2 py-0.5 rounded-full font-semibold transition-all"
                           onClick={(e) =>
                             e.stopPropagation()
                           }
                         >
                           {lbl}
-                        </Link>
+                        </PortalLink>
                       ))}
                     </div>
                   </div>
-                </Link>
+                </PortalLink>
               </div>
               {/* ── PART 2: Combined Master Links (Right Panel) ── */}
               <div
@@ -408,19 +426,23 @@ export default function Header() {
               >
                 <div>
                   <div className="border-b border-white/15 pb-2.5 mb-4 flex items-center justify-between">
-                    <Link
+                    <PortalLink
+                      portal="master"
+                      subPath="/"
                       to="/"
                       className="text-xs sm:text-sm font-black uppercase tracking-widest text-brand-gold font-sans hover:text-white transition-colors cursor-pointer"
                     >
                       DARBARI LAL FOUNDATION
-                    </Link>
-                    <Link
+                    </PortalLink>
+                    <PortalLink
+                      portal="master"
+                      subPath="/"
                       to="/"
                       className="text-[10px] font-bold uppercase tracking-wider text-white/80 hover:text-brand-gold flex items-center gap-1 transition-colors"
                     >
                       <span>Home</span>
                       <ArrowRight className="w-3 h-3" />
-                    </Link>
+                    </PortalLink>
                   </div>
 
                   <div className="grid grid-cols-3 gap-5">
@@ -453,12 +475,14 @@ export default function Header() {
                           },
                         ].map((link, idx) => (
                           <li key={idx}>
-                            <Link
+                            <PortalLink
+                              portal="master"
+                              subPath={link.to}
                               to={link.to}
                               className="hover:text-brand-gold transition-colors block py-0.5"
                             >
                               {link.label}
-                            </Link>
+                            </PortalLink>
                           </li>
                         ))}
                       </ul>
@@ -466,12 +490,14 @@ export default function Header() {
 
                     {/* Column 2: Our Pedagogy (Header + 4 Stage Children) */}
                     <div className="space-y-2">
-                      <Link
+                      <PortalLink
+                        portal="master"
+                        subPath="/pedagogy"
                         to="/pedagogy"
                         className="text-[10px] font-extrabold uppercase tracking-wider text-brand-gold/90 hover:text-white transition-colors block border-b border-white/10 pb-1"
                       >
                         Our Pedagogy &rarr;
-                      </Link>
+                      </PortalLink>
                       <ul className="space-y-1 text-[11px] text-white/85">
                         {[
                           {
@@ -492,12 +518,14 @@ export default function Header() {
                           },
                         ].map((link, idx) => (
                           <li key={idx}>
-                            <Link
+                            <PortalLink
+                              portal="master"
+                              subPath={link.to}
                               to={link.to}
                               className="hover:text-brand-gold transition-colors block py-0.5"
                             >
                               {link.label}
-                            </Link>
+                            </PortalLink>
                           </li>
                         ))}
                       </ul>
@@ -520,12 +548,14 @@ export default function Header() {
                           },
                         ].map((link, idx) => (
                           <li key={idx}>
-                            <Link
+                            <PortalLink
+                              portal="master"
+                              subPath={link.to}
                               to={link.to}
                               className="hover:text-brand-gold transition-colors block py-0.5"
                             >
                               {link.label}
-                            </Link>
+                            </PortalLink>
                           </li>
                         ))}
                       </ul>
@@ -563,41 +593,36 @@ export default function Header() {
         <div className={`w-[96%] max-w-[1600px] mx-auto ${schoolId ? "px-2 sm:px-4 lg:px-6 xl:px-10" : "px-4 md:px-12"} flex justify-between items-center gap-3`}>
           {/* Left Contact Info */}
           <div className="flex items-center gap-6 overflow-x-auto no-scrollbar whitespace-nowrap w-auto">
-            <Link
+            <PortalLink
+              portal="master"
+              subPath="/alumni"
               to="/alumni"
               className="flex items-center gap-1.5 shrink-0 text-white hover:text-brand-gold transition-colors duration-300"
             >
               <Users className="w-3.5 h-3.5 text-brand-gold" />
               Alumni
-            </Link>
+            </PortalLink>
           </div>
 
           {/* Right Portal Anchors */}
           <div className={`${schoolId ? "hidden md:flex items-center gap-2 lg:gap-3 xl:gap-4 text-[9.5px] lg:text-[10px]" : "hidden lg:flex items-center gap-3 xl:gap-4 text-[10px]"} shrink-0 font-semibold uppercase tracking-widest text-white`}>
-            <Link
+            <PortalLink
+              portal="master"
+              subPath="/counselling"
               to="/counselling"
               className="hover:text-brand-gold transition-colors duration-300"
             >
               Counselling &amp; Wellness
-            </Link>
+            </PortalLink>
             <span className="text-white/20">|</span>
-            <Link
+            <PortalLink
+              portal="master"
+              subPath="/news"
               to="/news"
               className="hover:text-brand-gold transition-colors duration-300 font-bold text-brand-gold"
             >
               School in News
-            </Link>
-            {schoolId && (
-              <>
-                <span className="text-white/20">|</span>
-                <Link
-                  to={`/school/${schoolId}/knowledge-centre`}
-                  className="hover:text-brand-gold transition-colors duration-300 font-bold"
-                >
-                  Knowledge Centre
-                </Link>
-              </>
-            )}
+            </PortalLink>
             <span className="text-white/20">|</span>
             {schoolId ? (
               <a
@@ -624,7 +649,7 @@ export default function Header() {
             <Link
               to={
                 schoolId
-                  ? `/school/${schoolId}/useful-links`
+                  ? schoolPath(schoolId, "/useful-links")
                   : "/useful-links"
               }
               className="hover:text-brand-gold transition-colors duration-300"
@@ -670,16 +695,20 @@ export default function Header() {
                 schoolId === "dlf-greater-noida" ? "bg-[#24193f]" : "bg-[#152413]"
               }`}
             >
-              <Link
+              <PortalLink
+                portal="master"
+                subPath="/"
                 to="/"
                 className="px-2 sm:px-3 py-1 rounded-t-lg text-[10px] sm:text-[10.5px] font-bold text-white/80 hover:text-brand-gold hover:bg-white/5 mb-0.5 rounded-b-lg inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
               >
                 <Home className="w-3 h-3 text-brand-gold shrink-0" />
                 <span>DLF Group</span>
-              </Link>
+              </PortalLink>
 
-              <Link
-                to="/school/dlf-sahibabad"
+              <PortalLink
+                portal="dlf-sahibabad"
+                subPath=""
+                to={schoolPath("dlf-sahibabad")}
                 className={`inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                   schoolId === "dlf-sahibabad"
                     ? "px-2.5 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-white text-brand-charcoal shadow-sm"
@@ -689,10 +718,12 @@ export default function Header() {
                 <span className="w-2 h-2 rounded-full bg-brand-greenVibrant shrink-0" />
                 <span className="sm:hidden">DLPS</span>
                 <span className="hidden sm:inline">DLF Public School</span>
-              </Link>
+              </PortalLink>
 
-              <Link
-                to="/school/dlf-greater-noida"
+              <PortalLink
+                portal="dlf-greater-noida"
+                subPath=""
+                to={schoolPath("dlf-greater-noida")}
                 className={`inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                   schoolId === "dlf-greater-noida"
                     ? "px-2.5 sm:px-3.5 py-1.5 rounded-t-xl text-[10.5px] sm:text-[11px] font-extrabold bg-white text-brand-charcoal shadow-sm"
@@ -702,7 +733,7 @@ export default function Header() {
                 <span className="w-2 h-2 rounded-full bg-brand-purpleVibrant shrink-0" />
                 <span className="sm:hidden">DLWS</span>
                 <span className="hidden sm:inline">DLF World School</span>
-              </Link>
+              </PortalLink>
             </div>
           )}
 
@@ -715,7 +746,7 @@ export default function Header() {
             {/* Brand Crest Logo & Text */}
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial">
             <Link
-              to={schoolId ? `/school/${schoolId}` : "/"}
+              to={schoolId ? schoolPath(schoolId) : "/"}
               className="flex items-center gap-2 sm:gap-3 group min-w-0 max-w-full"
             >
               {!schoolId ? (
@@ -890,7 +921,7 @@ export default function Header() {
                 {/* 1. Our Campus */}
                 <div className="relative py-2 flex flex-col items-center justify-center">
                   <Link
-                    to={`/school/${schoolId}/campus`}
+                    to={schoolPath(schoolId, "/campus")}
                     className={`hover:text-${theme.vibrant} transition-colors duration-300 font-semibold ${isCampusActive ? `text-${theme.vibrant} font-bold` : ""}`}
                   >
                     Our Campus
@@ -905,7 +936,7 @@ export default function Header() {
                 {/* 2. Leadership (No dropdown) */}
                 <div className="relative py-2 flex flex-col items-center justify-center">
                   <Link
-                    to={`/school/${schoolId}/leadership`}
+                    to={schoolPath(schoolId, "/leadership")}
                     className={`hover:text-${theme.vibrant} transition-colors duration-300 font-semibold ${isLeadershipActive ? `text-${theme.vibrant} font-bold` : ""}`}
                   >
                     Leadership
@@ -935,28 +966,28 @@ export default function Header() {
                   <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-white text-brand-charcoal rounded-xl shadow-xl border border-gray-100 p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
                     <div className="space-y-1 text-xs">
                       <Link
-                        to={`/school/${schoolId}/admissions?tab=enquiry`}
+                        to={schoolPath(schoolId, "/admissions?tab=enquiry")}
                         className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold`}
                       >
                         <FileText className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                         Enquiry Form
                       </Link>
                       <Link
-                        to={`/school/${schoolId}/admissions?tab=fee-structure`}
+                        to={schoolPath(schoolId, "/admissions?tab=fee-structure")}
                         className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold`}
                       >
                         <IndianRupee className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                         Fee Structure
                       </Link>
                       <Link
-                        to={`/school/${schoolId}/admissions?tab=procedure`}
+                        to={schoolPath(schoolId, "/admissions?tab=procedure")}
                         className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold`}
                       >
                         <ClipboardList className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                         Admissions Process
                       </Link>
                       <Link
-                        to={`/school/${schoolId}/admissions?tab=scholarships`}
+                        to={schoolPath(schoolId, "/admissions?tab=scholarships")}
                         className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold`}
                       >
                         <Award className="w-3.5 h-3.5 shrink-0 text-gray-400" />
@@ -985,15 +1016,15 @@ export default function Header() {
                     <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white text-brand-charcoal rounded-xl shadow-xl border border-gray-100 p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
                       <div className="space-y-1 text-xs">
                         <Link
-                          to={`/school/${schoolId}/curriculum`}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname === `/school/${schoolId}/curriculum` ? `text-${theme.vibrant}` : ""}`}
+                          to={schoolPath(schoolId, "/curriculum")}
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath === `/school/${schoolId}/curriculum` ? `text-${theme.vibrant}` : ""}`}
                         >
                           <BookOpen className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                           Curriculum Overview
                         </Link>
                         <Link
-                          to={`/school/${schoolId}/curriculum/academic-results`}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname.includes("/academic-results") ? `text-${theme.vibrant}` : ""}`}
+                          to={schoolPath(schoolId, "/curriculum/academic-results")}
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath.includes("/academic-results") ? `text-${theme.vibrant}` : ""}`}
                         >
                           <Trophy className="w-3.5 h-3.5 shrink-0 text-brand-gold" />
                           Academic Results
@@ -1019,22 +1050,22 @@ export default function Header() {
                     <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white text-brand-charcoal rounded-xl shadow-xl border border-gray-100 p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
                       <div className="space-y-1 text-xs">
                         <Link
-                          to={`/school/${schoolId}/curriculum/cbse`}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname.endsWith("/cbse") || location.pathname === `/school/${schoolId}/curriculum` ? `text-${theme.vibrant}` : ""}`}
+                          to={schoolPath(schoolId, "/curriculum/cbse")}
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath.endsWith("/cbse") || logicalPath === `/school/${schoolId}/curriculum` ? `text-${theme.vibrant}` : ""}`}
                         >
                           <BookOpen className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                           CBSE Pathway
                         </Link>
                         <Link
-                          to={`/school/${schoolId}/curriculum/cambridge`}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname.endsWith("/cambridge") ? `text-${theme.vibrant}` : ""}`}
+                          to={schoolPath(schoolId, "/curriculum/cambridge")}
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath.endsWith("/cambridge") ? `text-${theme.vibrant}` : ""}`}
                         >
                           <Globe className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                           Cambridge Pathway
                         </Link>
                         <Link
-                          to={`/school/${schoolId}/curriculum/academic-results`}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname.includes("/academic-results") ? `text-${theme.vibrant}` : ""}`}
+                          to={schoolPath(schoolId, "/curriculum/academic-results")}
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath.includes("/academic-results") ? `text-${theme.vibrant}` : ""}`}
                         >
                           <Trophy className="w-3.5 h-3.5 shrink-0 text-brand-gold" />
                           Academic Results
@@ -1062,43 +1093,43 @@ export default function Header() {
                   <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-white text-brand-charcoal rounded-xl shadow-xl border border-gray-100 p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
                     <div className="space-y-1 text-xs">
                       <Link
-                        to={`/school/${schoolId}/holistic-learning/performing-arts`}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname.endsWith("/performing-arts") ? `text-${theme.vibrant}` : ""}`}
+                        to={schoolPath(schoolId, "/holistic-learning/performing-arts")}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath.endsWith("/performing-arts") ? `text-${theme.vibrant}` : ""}`}
                       >
                         <Music className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                         Performing Arts
                       </Link>
                       <Link
-                        to={`/school/${schoolId}/holistic-learning/sports-development`}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname.endsWith("/sports-development") ? `text-${theme.vibrant}` : ""}`}
+                        to={schoolPath(schoolId, "/holistic-learning/sports-development")}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath.endsWith("/sports-development") ? `text-${theme.vibrant}` : ""}`}
                       >
                         <Trophy className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                         Sports Development
                       </Link>
                       <Link
-                        to={`/school/${schoolId}/holistic-learning/visual-arts`}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname.endsWith("/visual-arts") ? `text-${theme.vibrant}` : ""}`}
+                        to={schoolPath(schoolId, "/holistic-learning/visual-arts")}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath.endsWith("/visual-arts") ? `text-${theme.vibrant}` : ""}`}
                       >
                         <Palette className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                         Visual Arts
                       </Link>
                       <Link
-                        to={`/school/${schoolId}/holistic-learning/scholastic`}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname.endsWith("/scholastic") ? `text-${theme.vibrant}` : ""}`}
+                        to={schoolPath(schoolId, "/holistic-learning/scholastic")}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath.endsWith("/scholastic") ? `text-${theme.vibrant}` : ""}`}
                       >
                         <BookOpen className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                         Scholastic
                       </Link>
                       <Link
-                        to={`/school/${schoolId}/holistic-learning/school-excursions`}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname.endsWith("/school-excursions") ? `text-${theme.vibrant}` : ""}`}
+                        to={schoolPath(schoolId, "/holistic-learning/school-excursions")}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath.endsWith("/school-excursions") ? `text-${theme.vibrant}` : ""}`}
                       >
                         <Compass className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                         School Excursions
                       </Link>
                       <Link
-                        to={`/school/${schoolId}/holistic-learning/student-achievements`}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${location.pathname.endsWith("/student-achievements") ? `text-${theme.vibrant}` : ""}`}
+                        to={schoolPath(schoolId, "/holistic-learning/student-achievements")}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-gray-50 hover:text-${theme.vibrant} transition-colors font-bold ${logicalPath.endsWith("/student-achievements") ? `text-${theme.vibrant}` : ""}`}
                       >
                         <Award className="w-3.5 h-3.5 shrink-0 text-gray-400" />
                         Student Achievements
@@ -1141,7 +1172,7 @@ export default function Header() {
               <>
                 {/* [Virtual Tour] Button strictly on School Website */}
                 <Link
-                  to={`/school/${schoolId}/virtual-tour`}
+                  to={schoolPath(schoolId, "/virtual-tour")}
                   className="bg-transparent hover:bg-brand-gold/10 text-brand-gold hover:text-brand-goldlight px-3 xl:px-4 py-2 rounded-xl text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-1.5 xl:gap-2 border border-brand-gold/50 hover:border-brand-gold shrink-0 cursor-pointer whitespace-nowrap"
                 >
                   <Video className="w-3.5 h-3.5 text-brand-gold shrink-0" />
@@ -1149,7 +1180,7 @@ export default function Header() {
                 </Link>
 
                 <Link
-                  to={`/school/${schoolId}/admissions`}
+                  to={schoolPath(schoolId, "/admissions")}
                   className={`bg-${theme.primary} text-white hover:bg-${theme.vibrant} px-3.5 xl:px-5 py-2 rounded-xl text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md flex items-center gap-1.5 xl:gap-2 relative overflow-hidden group shrink-0 whitespace-nowrap`}
                 >
                   <span className="relative z-10">
@@ -1255,13 +1286,15 @@ export default function Header() {
               className={`space-y-3 flex flex-col font-semibold text-base ${!schoolId ? "text-white/90" : "text-brand-charcoal"}`}
             >
               {schoolId && (
-                <Link
+                <PortalLink
+                  portal="master"
+                  subPath="/"
                   to="/"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`hover:text-${theme.vibrant} py-1.5 border-b border-${theme.primary}/10 text-xs uppercase tracking-widest font-extrabold flex items-center gap-1.5`}
                 >
                   &larr; Back to Darbari Lal Foundation
-                </Link>
+                </PortalLink>
               )}
               {!schoolId && (
                 <>
@@ -1407,33 +1440,39 @@ export default function Header() {
                 <p className="text-[10px] uppercase font-bold tracking-wider text-brand-muted mb-2">
                   Our School Portals
                 </p>
-                <Link
-                  to="/school/dlf-sahibabad"
+                <PortalLink
+                  portal="dlf-sahibabad"
+                  subPath=""
+                  to={schoolPath("dlf-sahibabad")}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="hover:text-brand-greenVibrant flex items-center gap-2 py-1.5 font-bold"
                 >
                   <span className="w-2 h-2 rounded-full bg-brand-greenVibrant"></span>{" "}
                   DLF Public School, Sahibabad
-                </Link>
-                <Link
-                  to="/school/dlf-greater-noida"
+                </PortalLink>
+                <PortalLink
+                  portal="dlf-greater-noida"
+                  subPath=""
+                  to={schoolPath("dlf-greater-noida")}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="hover:text-brand-purpleVibrant flex items-center gap-2 py-1.5 font-bold"
                 >
                   <span className="w-2 h-2 rounded-full bg-brand-purpleVibrant"></span>{" "}
                   DLF World School, G. Noida
-                </Link>
+                </PortalLink>
                 <div
                   className={`border-t border-${theme.primary}/10 my-1`}
                 ></div>
-                <Link
+                <PortalLink
+                  portal="master"
+                  subPath="/"
                   to="/"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`hover:text-${!schoolId ? "brand-gold" : theme.vibrant} flex items-center gap-2 py-1.5 font-bold`}
                 >
                   <span className="w-2 h-2 rounded-full bg-brand-gold"></span>{" "}
                   Darbari Lal Foundation
-                </Link>
+                </PortalLink>
               </div>
 
               {schoolId && (
@@ -1444,7 +1483,7 @@ export default function Header() {
                     {currentSchool.name} Links
                   </p>
                   <Link
-                    to={`/school/${schoolId}/campus`}
+                    to={schoolPath(schoolId, "/campus")}
                     onClick={() =>
                       setIsMobileMenuOpen(false)
                     }
@@ -1453,7 +1492,7 @@ export default function Header() {
                     Our Campus
                   </Link>
                   <Link
-                    to={`/school/${schoolId}/leadership`}
+                    to={schoolPath(schoolId, "/leadership")}
                     onClick={() =>
                       setIsMobileMenuOpen(false)
                     }
@@ -1469,7 +1508,7 @@ export default function Header() {
                       Admissions
                     </p>
                     <Link
-                      to={`/school/${schoolId}/admissions?tab=procedure`}
+                      to={schoolPath(schoolId, "/admissions?tab=procedure")}
                       onClick={() =>
                         setIsMobileMenuOpen(false)
                       }
@@ -1478,7 +1517,7 @@ export default function Header() {
                       Procedure & Guidelines
                     </Link>
                     <Link
-                      to={`/school/${schoolId}/admissions?tab=fee-structure`}
+                      to={schoolPath(schoolId, "/admissions?tab=fee-structure")}
                       onClick={() =>
                         setIsMobileMenuOpen(false)
                       }
@@ -1487,7 +1526,7 @@ export default function Header() {
                       Fee Structure
                     </Link>
                     <Link
-                      to={`/school/${schoolId}/admissions?tab=scholarships`}
+                      to={schoolPath(schoolId, "/admissions?tab=scholarships")}
                       onClick={() =>
                         setIsMobileMenuOpen(false)
                       }
@@ -1506,7 +1545,7 @@ export default function Header() {
                     {schoolId === "dlf-greater-noida" ? (
                       <>
                         <Link
-                          to={`/school/${schoolId}/curriculum`}
+                          to={schoolPath(schoolId, "/curriculum")}
                           onClick={() =>
                             setIsMobileMenuOpen(false)
                           }
@@ -1515,7 +1554,7 @@ export default function Header() {
                           Curriculum Overview
                         </Link>
                         <Link
-                          to={`/school/${schoolId}/curriculum/academic-results`}
+                          to={schoolPath(schoolId, "/curriculum/academic-results")}
                           onClick={() =>
                             setIsMobileMenuOpen(false)
                           }
@@ -1527,7 +1566,7 @@ export default function Header() {
                     ) : (
                       <>
                         <Link
-                          to={`/school/${schoolId}/curriculum/cbse`}
+                          to={schoolPath(schoolId, "/curriculum/cbse")}
                           onClick={() =>
                             setIsMobileMenuOpen(false)
                           }
@@ -1536,7 +1575,7 @@ export default function Header() {
                           CBSE Pathway
                         </Link>
                         <Link
-                          to={`/school/${schoolId}/curriculum/cambridge`}
+                          to={schoolPath(schoolId, "/curriculum/cambridge")}
                           onClick={() =>
                             setIsMobileMenuOpen(false)
                           }
@@ -1545,7 +1584,7 @@ export default function Header() {
                           Cambridge Pathway
                         </Link>
                         <Link
-                          to={`/school/${schoolId}/curriculum/academic-results`}
+                          to={schoolPath(schoolId, "/curriculum/academic-results")}
                           onClick={() =>
                             setIsMobileMenuOpen(false)
                           }
@@ -1564,7 +1603,7 @@ export default function Header() {
                       Student Life
                     </p>
                     <Link
-                      to={`/school/${schoolId}/holistic-learning/performing-arts`}
+                      to={schoolPath(schoolId, "/holistic-learning/performing-arts")}
                       onClick={() =>
                         setIsMobileMenuOpen(false)
                       }
@@ -1573,7 +1612,7 @@ export default function Header() {
                       Performing Arts
                     </Link>
                     <Link
-                      to={`/school/${schoolId}/holistic-learning/sports-development`}
+                      to={schoolPath(schoolId, "/holistic-learning/sports-development")}
                       onClick={() =>
                         setIsMobileMenuOpen(false)
                       }
@@ -1582,7 +1621,7 @@ export default function Header() {
                       Sports Development
                     </Link>
                     <Link
-                      to={`/school/${schoolId}/holistic-learning/visual-arts`}
+                      to={schoolPath(schoolId, "/holistic-learning/visual-arts")}
                       onClick={() =>
                         setIsMobileMenuOpen(false)
                       }
@@ -1591,7 +1630,7 @@ export default function Header() {
                       Visual Arts
                     </Link>
                     <Link
-                      to={`/school/${schoolId}/holistic-learning/scholastic`}
+                      to={schoolPath(schoolId, "/holistic-learning/scholastic")}
                       onClick={() =>
                         setIsMobileMenuOpen(false)
                       }
@@ -1600,7 +1639,7 @@ export default function Header() {
                       Scholastic
                     </Link>
                     <Link
-                      to={`/school/${schoolId}/holistic-learning/school-excursions`}
+                      to={schoolPath(schoolId, "/holistic-learning/school-excursions")}
                       onClick={() =>
                         setIsMobileMenuOpen(false)
                       }
@@ -1609,7 +1648,7 @@ export default function Header() {
                       School Excursions
                     </Link>
                     <Link
-                      to={`/school/${schoolId}/holistic-learning/student-achievements`}
+                      to={schoolPath(schoolId, "/holistic-learning/student-achievements")}
                       onClick={() =>
                         setIsMobileMenuOpen(false)
                       }
@@ -1619,7 +1658,7 @@ export default function Header() {
                     </Link>
                   </div>
                   <Link
-                    to={`/school/${schoolId}/knowledge-centre`}
+                    to={schoolPath(schoolId, "/knowledge-centre")}
                     onClick={() =>
                       setIsMobileMenuOpen(false)
                     }
@@ -1627,7 +1666,9 @@ export default function Header() {
                   >
                     Knowledge Centre
                   </Link>
-                  <Link
+                  <PortalLink
+                    portal="master"
+                    subPath="/news"
                     to="/news"
                     onClick={() =>
                       setIsMobileMenuOpen(false)
@@ -1635,9 +1676,9 @@ export default function Header() {
                     className={`hover:text-${theme.vibrant} block py-1`}
                   >
                     School in News
-                  </Link>
+                  </PortalLink>
                   <Link
-                    to={`/school/${schoolId}/useful-links`}
+                    to={schoolPath(schoolId, "/useful-links")}
                     onClick={() =>
                       setIsMobileMenuOpen(false)
                     }
@@ -1645,7 +1686,9 @@ export default function Header() {
                   >
                     Useful Links
                   </Link>
-                  <Link
+                  <PortalLink
+                    portal="master"
+                    subPath="/alumni"
                     to="/alumni"
                     onClick={() =>
                       setIsMobileMenuOpen(false)
@@ -1653,7 +1696,7 @@ export default function Header() {
                     className={`hover:text-${theme.vibrant} block py-1`}
                   >
                     Alumni Network
-                  </Link>
+                  </PortalLink>
                   <a
                     href={
                       schoolId === "dlf-greater-noida"
@@ -1669,7 +1712,9 @@ export default function Header() {
                   >
                     Careers
                   </a>
-                  <Link
+                  <PortalLink
+                    portal="master"
+                    subPath="/counselling"
                     to="/counselling"
                     onClick={() =>
                       setIsMobileMenuOpen(false)
@@ -1677,10 +1722,10 @@ export default function Header() {
                     className={`hover:text-${theme.vibrant} block py-1`}
                   >
                     Counselling, Career &amp; Wellness
-                  </Link>
+                  </PortalLink>
 
                   <Link
-                    to={`/school/${schoolId}/disclosures`}
+                    to={schoolPath(schoolId, "/disclosures")}
                     onClick={() =>
                       setIsMobileMenuOpen(false)
                     }
@@ -1689,7 +1734,7 @@ export default function Header() {
                     Mandatory CBSE Disclosures
                   </Link>
                   <Link
-                    to={`/school/${schoolId}/contact`}
+                    to={schoolPath(schoolId, "/contact")}
                     onClick={() =>
                       setIsMobileMenuOpen(false)
                     }
@@ -1710,7 +1755,7 @@ export default function Header() {
               <>
                 {/* [Virtual Tour] Button strictly on School Website */}
                 <Link
-                  to={`/school/${schoolId}/virtual-tour`}
+                  to={schoolPath(schoolId, "/virtual-tour")}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-center gap-2 w-full bg-transparent hover:bg-brand-gold/10 text-brand-gold text-center py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs border border-brand-gold transition-colors"
                 >
@@ -1719,7 +1764,7 @@ export default function Header() {
                 </Link>
 
                 <Link
-                  to={`/school/${schoolId}/admissions`}
+                  to={schoolPath(schoolId, "/admissions")}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`block w-full bg-${theme.primary} text-white text-center py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs`}
                 >

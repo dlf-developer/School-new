@@ -2,7 +2,14 @@ import React, { useState } from 'react'
 import { Image as ImageIcon, Link as LinkIcon, Check, AlertCircle } from 'lucide-react'
 import ImageLibraryModal from './ImageLibraryModal'
 
-export default function ImageUrlPicker({ label, value, onChange, description = '', className = '' }) {
+export default function ImageUrlPicker({
+  label,
+  value,
+  onChange,
+  description = '',
+  className = '',
+  scope = 'all',
+}) {
   const [isValid, setIsValid] = useState(true)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
@@ -105,10 +112,11 @@ export default function ImageUrlPicker({ label, value, onChange, description = '
         </div>
       </div>
 
-      <ImageLibraryModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-        onSelect={handleSelectFromLibrary} 
+      <ImageLibraryModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSelect={handleSelectFromLibrary}
+        scope={scope}
       />
     </div>
   )

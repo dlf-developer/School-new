@@ -1,10 +1,12 @@
 import React from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
+import { schoolPath } from '../utils/portalDomain'
 
 export default function Admissions() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const currentSchool = schoolId && schools[schoolId] ? schools[schoolId] : null
   const primaryColor = currentSchool ? currentSchool.theme.primary : 'brand-masterDeep'
@@ -80,7 +82,7 @@ export default function Admissions() {
             {/* Online Admission Enquiry Highlighted Button Card */}
             <div className="absolute bottom-6 right-6 left-6 sm:left-auto sm:max-w-md">
               <Link
-                to="/admission-enquiry"
+                to={schoolId ? schoolPath(schoolId, '/admissions?tab=enquiry') : '/admission-enquiry'}
                 className="flex items-center justify-between gap-4 bg-brand-greenDeep hover:bg-brand-greenVibrant text-white px-7 py-5 rounded-2xl border-2 border-brand-gold hover:border-white shadow-2xl shadow-brand-greenDeep/60 transition-all duration-300 hover:scale-105 cursor-pointer group/btn ring-4 ring-brand-gold/30"
               >
                 <span className="font-serif text-lg sm:text-xl font-extrabold text-white tracking-wide">

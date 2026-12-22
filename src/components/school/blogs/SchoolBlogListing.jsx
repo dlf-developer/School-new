@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import {
   BookOpen,
   Search,
@@ -16,9 +16,11 @@ import {
 } from 'lucide-react'
 import { getSchoolBlogs, getSchoolCategories } from '../../../data/schools/blogsData.js'
 import { useSiteData } from '../../../hooks/useSiteData'
+import { useSchoolId } from '../../../hooks/useSchoolId'
+import { schoolPath } from '../../../utils/portalDomain'
 
 export default function SchoolBlogListing() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const currentSchool = schools[schoolId] || {}
   const theme = currentSchool.theme || {
@@ -96,7 +98,7 @@ export default function SchoolBlogListing() {
             className="flex items-center gap-2 text-xs text-brand-muted font-medium"
           >
             <Link
-              to={`/school/${schoolId}`}
+              to={schoolPath(schoolId)}
               className="hover:text-brand-gold transition-colors flex items-center gap-1"
             >
               <span>{schoolName}</span>
@@ -120,7 +122,7 @@ export default function SchoolBlogListing() {
               </p>
             </div>
             <Link
-              to={`/school/${schoolId}`}
+              to={schoolPath(schoolId)}
               className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:text-brand-gold transition-colors shrink-0`}
             >
               <ArrowLeft className="w-4 h-4" />
@@ -210,7 +212,7 @@ export default function SchoolBlogListing() {
             </div>
 
             <Link
-              to={`/school/${schoolId}/blogs/${spotlightBlog.slug}`}
+              to={schoolPath(schoolId, `/blogs/${spotlightBlog.slug}`)}
               className="group block bg-white rounded-3xl border border-gray-150 overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -289,7 +291,7 @@ export default function SchoolBlogListing() {
               {displayGridBlogs.map((blog) => (
                 <Link
                   key={blog.id}
-                  to={`/school/${schoolId}/blogs/${blog.slug}`}
+                  to={schoolPath(schoolId, `/blogs/${blog.slug}`)}
                   className="group flex flex-col bg-white rounded-3xl border border-gray-150 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1"
                 >
                   {/* Article Thumbnail */}

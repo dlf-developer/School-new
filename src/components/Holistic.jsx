@@ -1,5 +1,5 @@
 import React from "react";
-import { useParams, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   Music,
   Trophy,
@@ -11,6 +11,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useSiteData } from "../hooks/useSiteData";
+import { useSchoolId } from "../hooks/useSchoolId";
+import { schoolPath } from "../utils/portalDomain";
 import ImageWithLoader from "./ImageWithLoader";
 
 const holisticList = [
@@ -53,7 +55,7 @@ const holisticList = [
 ];
 
 export default function Holistic() {
-  const { schoolId } = useParams();
+  const schoolId = useSchoolId();
   const { schools } = useSiteData();
   const activeBranch =
     schoolId && schools[schoolId]
@@ -232,7 +234,7 @@ export default function Holistic() {
               return (
                 <Link
                   key={item.id}
-                  to={`/school/${activeBranch}/holistic-learning/${item.id}`}
+                  to={schoolPath(activeBranch, `/holistic-learning/${item.id}`)}
                   className="flex items-center justify-between p-3 sm:p-3.5 rounded-2xl bg-white hover:bg-gray-50 border border-gray-100 hover:border-gray-200 hover:shadow-md transition-all duration-300 group cursor-pointer"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
@@ -262,7 +264,7 @@ export default function Holistic() {
         {/* Bottom View More Redirect Button */}
         <div className="text-center pt-8 sm:pt-10">
           <Link
-            to={`/school/${activeBranch}/holistic-learning`}
+            to={schoolPath(activeBranch, "/holistic-learning")}
             className={`inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-white hover:bg-${theme.primary} transition-all duration-300 shadow-lg group cursor-pointer`}
           >
             <span>

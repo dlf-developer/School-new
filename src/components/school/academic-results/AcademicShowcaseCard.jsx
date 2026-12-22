@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Trophy, Medal, Eye, ZoomIn, ArrowRight } from 'lucide-react'
+import { schoolPath } from '../../../utils/portalDomain'
 
 export default function AcademicShowcaseCard({
   currentResult,
@@ -173,7 +174,7 @@ export default function AcademicShowcaseCard({
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
-              to={`/school/${activeBranch}/curriculum/academic-results`}
+              to={schoolPath(activeBranch, '/curriculum/academic-results')}
               className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl ${
                 isDLWS
                   ? 'bg-brand-purpleDeep hover:bg-brand-purpleVibrant'

@@ -16,11 +16,25 @@ const AdminUserSchema = new mongoose.Schema(
     name: {
       type: String,
       default: 'DLF Admin',
+      trim: true,
     },
     role: {
       type: String,
       default: 'superadmin',
       enum: ['superadmin', 'editor'],
+    },
+    schoolScope: {
+      type: String,
+      default: 'all',
+      enum: ['all', 'master', 'dlf-sahibabad', 'dlf-greater-noida'],
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+    lastLoginAt: {
+      type: Date,
+      default: null,
     },
   },
   {

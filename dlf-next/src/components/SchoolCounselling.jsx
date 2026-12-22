@@ -20,8 +20,8 @@ export default function SchoolCounselling() {
     accentHex: '#C59B27',
   }
 
-  // Set to true to reveal all sections in the future
-  const SHOW_FULL_CONTENT = false
+  // Driven dynamically by school configuration in MongoDB (defaults to false)
+  const SHOW_FULL_CONTENT = Boolean(currentSchool?.counselling?.showFullContent)
   const [selectedImage, setSelectedImage] = useState(null)
 
   if (!SHOW_FULL_CONTENT) {

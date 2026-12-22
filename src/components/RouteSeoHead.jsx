@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { resolveRouteMetadata } from '../data/seoMetadata'
 import { getKnowledgeCentreTopicMeta } from '../data/schools/knowledgeCentreRegistry'
+import { resolveLogicalPathname } from '../utils/portalDomain'
 
 function setOrCreateMetaTag(attrName, attrValue, content) {
   let tag = document.head.querySelector(`meta[${attrName}="${attrValue}"]`)
@@ -34,8 +35,9 @@ export default function RouteSeoHead() {
       }
     }
 
-    const kcMeta = getKnowledgeCentreTopicMeta(pathname)
-    const meta = resolveRouteMetadata(pathname, kcMeta)
+    const logicalPath = resolveLogicalPathname(pathname)
+    const kcMeta = getKnowledgeCentreTopicMeta(logicalPath)
+    const meta = resolveRouteMetadata(logicalPath, kcMeta)
 
     if (!meta) {
       document.title = baselineRef.current.title

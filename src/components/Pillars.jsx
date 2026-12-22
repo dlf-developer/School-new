@@ -1,12 +1,12 @@
 import React from 'react'
-import { useParams } from 'react-router-dom'
 import { ArrowRight, Leaf, Users, Globe, ArrowUpRight } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
 
 const ICON_MAP = { Leaf, Users, Globe, ArrowRight }
 
 export default function Pillars() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { global, schools } = useSiteData()
 
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'

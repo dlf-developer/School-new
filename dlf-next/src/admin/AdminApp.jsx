@@ -20,7 +20,13 @@ import {
   Newspaper,
   Image as ImageIcon,
   Video,
-  Database
+  Database,
+  ShieldCheck,
+  HelpCircle,
+  Award,
+  FileText,
+  FileCheck,
+  Inbox
 } from 'lucide-react'
 
 // Import all editors
@@ -37,6 +43,12 @@ import ParentPartnersEditor from './sections/ParentPartnersEditor'
 import AwardsEditor from './sections/AwardsEditor'
 import NewsEditor from './sections/NewsEditor'
 import MediaLibraryEditor from './sections/MediaLibraryEditor'
+import AccountSecurityEditor from './sections/AccountSecurityEditor'
+import FaqsEditor from './sections/FaqsEditor'
+import AchievementsEditor from './sections/AchievementsEditor'
+import BlogsEditor from './sections/BlogsEditor'
+import DisclosuresEditor from './sections/DisclosuresEditor'
+import SubmissionsEditor from './sections/SubmissionsEditor'
 
 export default function AdminApp() {
   const navigate = useNavigate()
@@ -76,24 +88,36 @@ export default function AdminApp() {
     navigate('/admin/login')
   }
 
+  const isBranchScopedEditor =
+    user?.role !== 'superadmin' &&
+    ['dlf-sahibabad', 'dlf-greater-noida'].includes(user?.schoolScope)
+
   const sections = [
-    { id: 'schools', label: 'Branch Schools', icon: School, component: SchoolsEditor, category: 'Main Pages' },
-    { id: 'thinkingSchool', label: 'Thinking School', icon: Brain, component: ThinkingSchoolEditor, category: 'Main Pages' },
-    { id: 'visionMission', label: 'Vision & Mission', icon: Target, component: VisionMissionEditor, category: 'Main Pages' },
-    { id: 'parentPartners', label: 'Parent Partners', icon: Handshake, component: ParentPartnersEditor, category: 'Main Pages' },
-    { id: 'awards', label: 'Awards & Legacy', icon: Trophy, component: AwardsEditor, category: 'Main Pages' },
-    { id: 'news', label: 'News & Press', icon: Newspaper, component: NewsEditor, category: 'Main Pages' },
-    { id: 'management', label: 'Management Team', icon: Users2, component: ManagementEditor, category: 'Shared Sections' },
-    { id: 'pillars', label: 'Pillars (Apart)', icon: Columns, component: PillarsEditor, category: 'Shared Sections' },
-    { id: 'stats', label: 'Key Statistics', icon: BarChart3, component: StatsEditor, category: 'Shared Sections' },
-    { id: 'ticker', label: 'Marquee Ticker', icon: Megaphone, component: TickerEditor, category: 'Shared Sections' },
-    { id: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote, component: TestimonialsEditor, category: 'Shared Sections' },
-    { id: 'videoTestimonials', label: 'Video Testimonials', icon: Video, component: VideoTestimonialsEditor, category: 'Shared Sections' },
-    { id: 'mediaLibrary', label: 'Media Library', icon: ImageIcon, component: MediaLibraryEditor, category: 'Assets' }
-  ]
+    { id: 'schools', label: 'Branch Schools', icon: School, component: SchoolsEditor, category: 'School Branches' },
+    { id: 'faqs', label: 'FAQs Manager', icon: HelpCircle, component: FaqsEditor, category: 'School Branches' },
+    { id: 'achievements', label: 'Achievements & Winning', icon: Award, component: AchievementsEditor, category: 'School Branches' },
+    { id: 'blogs', label: 'School Blogs', icon: FileText, component: BlogsEditor, category: 'School Branches' },
+    { id: 'disclosures', label: 'Statutory Disclosures', icon: FileCheck, component: DisclosuresEditor, category: 'School Branches' },
+    { id: 'submissions', label: 'Counselling Inbox', icon: Inbox, component: SubmissionsEditor, category: 'School Branches' },
+    { id: 'thinkingSchool', label: 'Thinking School', icon: Brain, component: ThinkingSchoolEditor, category: 'Master Pages', masterOnly: true },
+    { id: 'visionMission', label: 'Vision & Mission', icon: Target, component: VisionMissionEditor, category: 'Master Pages', masterOnly: true },
+    { id: 'parentPartners', label: 'Parent Partners', icon: Handshake, component: ParentPartnersEditor, category: 'Master Pages', masterOnly: true },
+    { id: 'awards', label: 'Master Awards', icon: Trophy, component: AwardsEditor, category: 'Master Pages', masterOnly: true },
+    { id: 'news', label: 'News & Press', icon: Newspaper, component: NewsEditor, category: 'Master Pages', masterOnly: true },
+    { id: 'management', label: 'Management Team', icon: Users2, component: ManagementEditor, category: 'Shared Sections', masterOnly: true },
+    { id: 'pillars', label: 'Pillars (Apart)', icon: Columns, component: PillarsEditor, category: 'Shared Sections', masterOnly: true },
+    { id: 'stats', label: 'Key Statistics', icon: BarChart3, component: StatsEditor, category: 'Shared Sections', masterOnly: true },
+    { id: 'ticker', label: 'Marquee Ticker', icon: Megaphone, component: TickerEditor, category: 'Shared Sections', masterOnly: true },
+    { id: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote, component: TestimonialsEditor, category: 'Shared Sections', masterOnly: true },
+    { id: 'videoTestimonials', label: 'Video Testimonials', icon: Video, component: VideoTestimonialsEditor, category: 'Shared Sections', masterOnly: true },
+    { id: 'mediaLibrary', label: 'Media Library', icon: ImageIcon, component: MediaLibraryEditor, category: 'Assets' },
+    { id: 'accountSecurity', label: 'Account & Security', icon: ShieldCheck, component: AccountSecurityEditor, category: 'System' }
+  ].filter((sec) => !(isBranchScopedEditor && sec.masterOnly))
 
   const ActiveComponent = sections.find(s => s.id === activeSection)?.component || SchoolsEditor
-  const categories = ['Main Pages', 'Shared Sections', 'Assets']
+  const categories = ['School Branches', 'Master Pages', 'Shared Sections', 'Assets', 'System'].filter(
+    (cat) => sections.some((s) => s.category === cat)
+  )
 
   if (isVerifying) {
     return (
@@ -217,7 +241,7 @@ export default function AdminApp() {
 
         {/* Editor Wrapper Content Area */}
         <div className="p-8 max-w-5xl mx-auto">
-          <ActiveComponent />
+          <ActiveComponent currentUser={user} />
         </div>
       </main>
     </div>

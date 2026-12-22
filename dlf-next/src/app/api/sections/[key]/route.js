@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { connectToDatabase } from '@/lib/mongodb'
 import GlobalSection from '@/models/GlobalSection'
-import { getSessionUser } from '@/lib/auth'
+import { requireAdminUser } from '@/lib/auth'
 import { globalData as defaultGlobal } from '@/data/siteData'
 
 export async function GET(request, { params }) {
@@ -33,12 +33,11 @@ export async function GET(request, { params }) {
 
 export async function PUT(request, { params }) {
   try {
-    const user = await getSessionUser()
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized. Admin login required.' }, { status: 401 })
-    }
-
     const { key } = await params
+    const requiredScope = key === 'imageLibrary' ? null : 'master'
+    const { user, errorResponse } = await requireAdminUser({ requiredScope })
+    if (errorResponse) return errorResponse
+
     const body = await request.json()
 
     await connectToDatabase()

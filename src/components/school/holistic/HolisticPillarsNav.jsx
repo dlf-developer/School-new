@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { schoolPath } from "../../../utils/portalDomain";
 
 export default function HolisticPillarsNav({
   activeBranch,
@@ -34,9 +35,9 @@ export default function HolisticPillarsNav({
                       : "Student Achievements";
 
           return (
-            <Link
+              <Link
               key={key}
-              to={`/school/${activeBranch}/holistic-learning/${subRouteMap[key]}`}
+              to={schoolPath(activeBranch, `/holistic-learning/${subRouteMap[key]}`)}
               onClick={() => setActiveSub(key)}
               className={`w-full text-left flex items-center gap-3.5 p-3 rounded-2xl transition-all border cursor-pointer ${
                 isActive

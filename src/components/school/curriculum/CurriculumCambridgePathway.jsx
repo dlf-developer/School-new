@@ -1,5 +1,7 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { Globe, ArrowRight, ChevronDown, TrendingUp, GraduationCap } from 'lucide-react'
+import { schoolPath } from '../../../utils/portalDomain'
 
 export default function CurriculumCambridgePathway({ theme, currentSchool }) {
   const activeSchoolId = currentSchool?.id || 'dlf-sahibabad'
@@ -513,13 +515,13 @@ export default function CurriculumCambridgePathway({ theme, currentSchool }) {
           </p>
         </div>
 
-        <a
-          href={`/school/${activeSchoolId}/admissions?tab=enquiry`}
+        <Link
+          to={schoolPath(activeSchoolId, '/admissions?tab=enquiry')}
           className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-gold hover:bg-brand-gold/90 text-brand-charcoal font-black text-xs uppercase tracking-wider shadow-lg transition-all shrink-0 cursor-pointer"
         >
           <span>Schedule Think Room Visit</span>
           <ArrowRight className="w-4 h-4" />
-        </a>
+        </Link>
       </div>
 
       {/* ── 10. FAQS ACCORDION ── */}

@@ -1,16 +1,21 @@
 import React from 'react'
 import { useParams } from 'react-router-dom'
-import { schoolsData } from '../data/schoolsData'
+import { useSiteData } from '../hooks/useSiteData'
 import { Shield, Tv, Key, Bus, Eye, Library, Monitor, Radio, Compass, Award, Heart } from 'lucide-react'
 import ImageWithLoader from './ImageWithLoader'
 
 export default function OurCampus() {
   const { schoolId } = useParams()
-  const activeBranch = schoolId && schoolsData[schoolId] ? schoolId : 'dlf-sahibabad'
+  const { schools } = useSiteData()
+  const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const isDLWS = activeBranch === 'dlf-greater-noida'
-  const currentSchool = schoolsData[activeBranch]
-  const theme = currentSchool.theme
-  const campusData = currentSchool.campus
+  const currentSchool = schools[activeBranch] || {}
+  const theme = currentSchool.theme || {
+    primary: isDLWS ? 'brand-purpleDeep' : 'brand-greenDeep',
+    vibrant: isDLWS ? 'brand-purpleVibrant' : 'brand-greenVibrant',
+    accent: 'brand-gold',
+  }
+  const campusData = currentSchool.campus || {}
 
   const facilities = [
     { name: "Innovation Hub", icon: Compass, desc: "A creative playground for hands-on learning, prototyping, and experimental projects." },
@@ -87,7 +92,7 @@ export default function OurCampus() {
           {/* Side Photo 1 (Image 2: Learning Spaces) */}
           <div className={`md:col-span-4 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-sm relative min-h-[260px] md:min-h-0`}>
             <ImageWithLoader 
-              src={!isDLWS ? '/media/dlps-campus/7C1A1634.webp' : (campusData.images?.[1] || '/media/campus/campus2.webp')} 
+              src="/media/dlps-campus/7C1A1634.webp" 
               alt={`${currentSchool.name} corridors and classrooms`} 
               className="md:absolute md:inset-0 w-full h-full"
               imgClassName=""
@@ -103,7 +108,7 @@ export default function OurCampus() {
           {/* Lower Photo 2 (Image 3: Innovation) */}
           <div className={`md:col-span-4 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-sm relative min-h-[260px] md:min-h-0`}>
             <ImageWithLoader 
-              src={!isDLWS ? '/media/dlps-campus/7C1A1782.webp' : (campusData.images?.[2] || '/media/campus/campus3.webp')} 
+              src="/media/dlps-campus/7C1A1782.webp" 
               alt={`${currentSchool.name} labs and innovation spaces`} 
               className="md:absolute md:inset-0 w-full h-full"
               imgClassName=""
@@ -116,10 +121,10 @@ export default function OurCampus() {
             </div>
           </div>
 
-          {/* Lower Hero Photo 3 (Image 4: Sports Infrastructure - untouched) */}
+          {/* Lower Hero Photo 3 (Image 4: Sports Infrastructure) */}
           <div className={`md:col-span-8 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-md aspect-[16/10] relative`}>
             <ImageWithLoader 
-              src={campusData.images?.[3] || '/media/campus/campus5.webp'} 
+              src="/media/dlps-campus/7C1A1620.webp" 
               alt={`${currentSchool.name} sports and outdoor spaces`} 
               imgClassName=""
               loading="lazy"
@@ -134,8 +139,8 @@ export default function OurCampus() {
           {/* Extra Photo 4 (Image 5: Shared Spaces) */}
           <div className={`md:col-span-6 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-sm relative`} style={{minHeight:'240px'}}>
             <ImageWithLoader 
-              src={!isDLWS ? '/media/dlps-campus/7C1A1486.webp' : '/media/campus/campus6.webp'} 
-              alt="School common areas and hallways" 
+              src={!isDLWS ? '/media/dlps-campus/7C1A1486.webp' : '/media/images/dlws/dlws-common-areas.webp'} 
+              alt={!isDLWS ? 'School common areas and hallways' : 'DLF World School collaborative conference and common room'} 
               imgClassName=""
               loading="lazy"
             />
@@ -146,11 +151,11 @@ export default function OurCampus() {
             </div>
           </div>
 
-          {/* Extra Photo 5 (Image 6: Competitive Ready Swimming Pool) */}
+          {/* Extra Photo 5 (Image 6: Competitive Ready Swimming Pool / Green Campus) */}
           <div className={`md:col-span-6 overflow-hidden rounded-3xl border border-${theme.primary}/10 group shadow-sm relative`} style={{minHeight:'240px'}}>
             <ImageWithLoader 
-              src="/media/campus/campus7.webp" 
-              alt="Campus swimming pool" 
+              src={!isDLWS ? '/media/campus/campus7.webp' : '/media/images/dlws/dlws-green-campus.webp'} 
+              alt={!isDLWS ? 'Campus swimming pool' : 'DLF World School lush green campus and architecture'} 
               imgClassName=""
               loading="lazy"
             />

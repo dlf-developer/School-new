@@ -2,13 +2,15 @@ import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { FileText, ShieldAlert, ArrowLeft, Building2, CheckCircle2, Clock, FileCheck } from 'lucide-react'
 import { schoolsData } from '../data/schoolsData'
+import PortalLink from './PortalLink'
+import { getDomainSchoolId, schoolPath } from '../utils/portalDomain'
 
 export default function MandatoryDisclosures() {
   const location = useLocation()
   
   // Detect if visited from a school context or master group
   const match = location.pathname.match(/^\/school\/([^/]+)/)
-  const schoolId = match && schoolsData[match[1]] ? match[1] : null
+  const schoolId = match && schoolsData[match[1]] ? match[1] : getDomainSchoolId()
   const currentSchool = schoolId ? schoolsData[schoolId] : null
 
   const theme = currentSchool?.theme || {
@@ -29,13 +31,13 @@ export default function MandatoryDisclosures() {
         {/* Breadcrumbs */}
         <div className="flex items-center justify-between border-b border-gray-100 pb-4">
           <nav className="flex items-center gap-2 text-xs font-semibold text-brand-muted">
-            <Link to="/" className="hover:text-brand-charcoal transition-colors">Darbari Lal Foundation</Link>
+            <PortalLink portal="master" subPath="/" to="/" className="hover:text-brand-charcoal transition-colors">Darbari Lal Foundation</PortalLink>
             <span>/</span>
             <span className="text-brand-charcoal font-bold">Mandatory Disclosures</span>
           </nav>
 
           <Link
-            to={schoolId ? `/school/${schoolId}` : '/'}
+            to={schoolId ? schoolPath(schoolId) : '/'}
             className="inline-flex items-center gap-2 text-xs font-bold text-brand-greenDeep hover:text-brand-greenVibrant transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -96,18 +98,22 @@ export default function MandatoryDisclosures() {
           </div>
 
           <div className="pt-4 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/school/dlf-sahibabad"
+            <PortalLink
+              portal="dlf-sahibabad"
+              subPath=""
+              to={schoolPath('dlf-sahibabad')}
               className="px-6 py-2.5 rounded-xl bg-brand-greenDeep text-white text-xs font-bold hover:bg-brand-greenVibrant transition-all shadow-sm"
             >
               Visit DLPS Sahibabad
-            </Link>
-            <Link
-              to="/school/dlf-greater-noida"
+            </PortalLink>
+            <PortalLink
+              portal="dlf-greater-noida"
+              subPath=""
+              to={schoolPath('dlf-greater-noida')}
               className="px-6 py-2.5 rounded-xl bg-brand-purpleDeep text-white text-xs font-bold hover:bg-brand-purpleVibrant transition-all shadow-sm"
             >
               Visit DLWS Greater Noida
-            </Link>
+            </PortalLink>
           </div>
         </div>
 

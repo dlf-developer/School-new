@@ -2,6 +2,8 @@ import React, { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { BookOpen, Globe } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
+import { schoolPath } from '../utils/portalDomain'
 import { dlpsCurriculumStats } from '../data/schools/dlps/curriculumData'
 import { dlwsCurriculumStats } from '../data/schools/dlws/curriculumData'
 import CurriculumHomeView from './school/curriculum/CurriculumHomeView'
@@ -9,7 +11,8 @@ import CurriculumCbsePathway from './school/curriculum/CurriculumCbsePathway'
 import CurriculumCambridgePathway from './school/curriculum/CurriculumCambridgePathway'
 
 export default function Curriculum({ isHomePage = false }) {
-  const { schoolId, pathway } = useParams()
+  const { pathway } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const isDLWS = activeBranch === 'dlf-greater-noida'
@@ -54,7 +57,7 @@ export default function Curriculum({ isHomePage = false }) {
             {!isDLWS ? (
               <div className="flex flex-wrap justify-center items-center gap-3">
                 <Link
-                  to={`/school/${activeBranch}/curriculum/cbse`}
+                  to={schoolPath(activeBranch, '/curriculum/cbse')}
                   className={`flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer ${
                     activePathway === 'cbse'
                       ? `bg-${theme.primary} text-white border-${theme.primary} shadow-md`
@@ -65,7 +68,7 @@ export default function Curriculum({ isHomePage = false }) {
                   CBSE Pathway
                 </Link>
                 <Link
-                  to={`/school/${activeBranch}/curriculum/cambridge`}
+                  to={schoolPath(activeBranch, '/curriculum/cambridge')}
                   className={`flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer ${
                     activePathway === 'cambridge'
                       ? `bg-${theme.primary} text-white border-${theme.primary} shadow-md`
@@ -79,7 +82,7 @@ export default function Curriculum({ isHomePage = false }) {
             ) : (
               <div className="flex flex-wrap justify-center items-center gap-3">
                 <Link
-                  to={`/school/${activeBranch}/curriculum`}
+                  to={schoolPath(activeBranch, '/curriculum')}
                   className={`flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer bg-${theme.primary} text-white border-${theme.primary} shadow-md`}
                 >
                   <BookOpen className="w-4 h-4" />

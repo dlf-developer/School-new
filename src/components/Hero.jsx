@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ArrowRight, Play, Pause, Volume2, VolumeX } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
+import { schoolPath } from '../utils/portalDomain'
 import SmartVideo from './SmartVideo'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -9,7 +11,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Hero() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'master'
@@ -241,7 +243,7 @@ export default function Hero() {
 
             <div ref={ctasRef} className="flex flex-wrap gap-2.5 pt-2">
               <Link 
-                to={schoolId ? `/school/${schoolId}/admissions` : "/admission-enquiry"}
+                to={schoolId ? schoolPath(schoolId, '/admissions') : "/admission-enquiry"}
                 className={`bg-${theme.accent} hover:opacity-90 text-white px-5 sm:px-6 py-3 rounded-full font-bold uppercase tracking-widest text-[10px] sm:text-xs transition-all duration-300 shadow-lg flex items-center justify-center gap-1.5 group`}
               >
                 <span>Admissions Open</span>

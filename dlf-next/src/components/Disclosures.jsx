@@ -1,23 +1,45 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
-import { schoolsData } from '../data/schoolsData'
-import { FileText, Download } from 'lucide-react'
+import { useSiteData } from '../hooks/useSiteData'
+import { FileText, Download, ExternalLink } from 'lucide-react'
+
+const DEFAULT_DOCUMENTS = [
+  { title: 'School Certificate', code: 'DOC-REG-2026', pdfUrl: '' },
+  { title: 'Trust / Registration Certificate', code: 'TRUST-REG-98', pdfUrl: '' },
+  { title: 'No Objection Certificate (NOC)', code: 'NOC-UP-GOVT', pdfUrl: '' },
+  { title: 'Recognition Certificate', code: 'RECOG-CERT-112', pdfUrl: '' },
+  { title: 'Building Safety Certificate', code: 'BLDG-SAFE-2025', pdfUrl: '' },
+  { title: 'Fire Safety Certificate', code: 'FIRE-SAFE-2026', pdfUrl: '' },
+  { title: 'Water & Sanitation Certificate', code: 'WATER-SAN-25', pdfUrl: '' },
+]
 
 export default function Disclosures() {
   const { schoolId } = useParams()
-  const activeBranch = schoolId && schoolsData[schoolId] ? schoolId : 'dlf-sahibabad'
-  const currentSchool = schoolsData[activeBranch]
-  const theme = currentSchool.theme
+  const { schools } = useSiteData()
+  const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
+  const currentSchool = schools[activeBranch] || {}
+  const theme = currentSchool.theme || {
+    primary: 'brand-greenDeep',
+    vibrant: 'brand-greenVibrant',
+    accent: 'brand-gold',
+  }
 
-  const documents = [
-    { title: 'School Certificate', code: 'DOC-REG-2026' },
-    { title: 'Trust / Registration Certificate', code: 'TRUST-REG-98' },
-    { title: 'No Objection Certificate (NOC)', code: 'NOC-UP-GOVT' },
-    { title: 'Recognition Certificate', code: 'RECOG-CERT-112' },
-    { title: 'Building Safety Certificate', code: 'BLDG-SAFE-2025' },
-    { title: 'Fire Safety Certificate', code: 'FIRE-SAFE-2026' },
-    { title: 'Water & Sanitation Certificate', code: 'WATER-SAN-25' }
-  ]
+  const [documents, setDocuments] = useState(DEFAULT_DOCUMENTS)
+
+  useEffect(() => {
+    let active = true
+    fetch(`/api/disclosures?schoolId=${activeBranch}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (active && Array.isArray(json?.documents) && json.documents.length > 0) {
+          setDocuments(json.documents)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [activeBranch])
 
   return (
     <div className="pt-40 sm:pt-44 pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30">
@@ -46,9 +68,22 @@ export default function Disclosures() {
                     <p className="text-[10px] text-brand-muted uppercase tracking-wider mt-0.5">{doc.code}</p>
                   </div>
                 </div>
-                <button className={`p-2.5 rounded-xl border border-${theme.primary}/10 text-${theme.primary} hover:bg-${theme.primary} hover:text-white transition-all duration-300`}>
-                  <Download className="w-4 h-4" />
-                </button>
+                {doc.pdfUrl ? (
+                  <a
+                    href={doc.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`p-2.5 rounded-xl border border-${theme.primary}/10 text-${theme.primary} hover:bg-${theme.primary} hover:text-white transition-all duration-300 inline-flex items-center gap-1.5 text-xs font-bold`}
+                    title="Open PDF"
+                  >
+                    <Download className="w-4 h-4" />
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                ) : (
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-brand-muted px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-200">
+                    Pending Upload
+                  </span>
+                )}
               </div>
             ))}
           </div>

@@ -1,8 +1,13 @@
+'use client'
+
 import React, { useState } from 'react'
-import { Award, CheckCircle2, Send } from 'lucide-react'
+import { Award, CheckCircle2, Send, AlertCircle } from 'lucide-react'
+import LightSelect from '../../LightSelect'
 
 export default function CounsellingConsultationForm({ theme, currentSchool }) {
   const [formSubmitted, setFormSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -12,20 +17,45 @@ export default function CounsellingConsultationForm({ theme, currentSchool }) {
     notes: '',
   })
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setFormSubmitted(true)
-    setTimeout(() => {
-      setFormSubmitted(false)
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        role: 'parent',
-        category: 'academic',
-        notes: '',
+    setSubmitError('')
+    try {
+      setIsSubmitting(true)
+      const res = await fetch('/api/submissions/counselling', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          schoolId: currentSchool?.id || 'dlf-sahibabad',
+          name: formData.name,
+          phone: formData.phone,
+          role: formData.role,
+          category: formData.category,
+          notes: formData.notes,
+        }),
       })
-    }, 6000)
+      const json = await res.json()
+      if (!res.ok) {
+        throw new Error(json.error || 'Could not submit request.')
+      }
+
+      setFormSubmitted(true)
+      setTimeout(() => {
+        setFormSubmitted(false)
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          role: 'parent',
+          category: 'academic',
+          notes: '',
+        })
+      }, 6000)
+    } catch (err) {
+      setSubmitError(err.message)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -37,8 +67,8 @@ export default function CounsellingConsultationForm({ theme, currentSchool }) {
         <div className="space-y-4">
           <Award className={`w-10 h-10 text-${theme.accent}`} />
           <blockquote className="font-serif italic text-base sm:text-lg text-brand-charcoal leading-relaxed">
-            "Our wellness core ensures that while children target academic benchmarks, they remain emotionally secure,
-            physically strong, and mentally peaceful."
+            &ldquo;Our wellness core ensures that while children target academic benchmarks, they remain emotionally secure,
+            physically strong, and mentally peaceful.&rdquo;
           </blockquote>
         </div>
         <div className="pt-6 border-t border-gray-200 mt-6 text-xs text-brand-muted font-inter">
@@ -72,6 +102,13 @@ export default function CounsellingConsultationForm({ theme, currentSchool }) {
                 Schedule a 1-on-1 confidential meeting with our counselling team.
               </p>
             </div>
+
+            {submitError && (
+              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{submitError}</span>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
@@ -108,32 +145,32 @@ export default function CounsellingConsultationForm({ theme, currentSchool }) {
                 <label className="text-[10px] font-bold uppercase tracking-wider text-brand-charcoal block">
                   I am a
                 </label>
-                <select
+                <LightSelect
                   value={formData.role}
-                  onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-brand-gold bg-gray-50/50 text-brand-charcoal"
-                >
-                  <option value="parent">Parent / Guardian</option>
-                  <option value="student">Student</option>
-                  <option value="teacher">Faculty Member</option>
-                  <option value="other">Prospective Parent</option>
-                </select>
+                  onChange={(val) => setFormData({ ...formData, role: val })}
+                  options={[
+                    { value: 'parent', label: 'Parent / Guardian' },
+                    { value: 'student', label: 'Student' },
+                    { value: 'teacher', label: 'Faculty Member' },
+                    { value: 'other', label: 'Prospective Parent' },
+                  ]}
+                />
               </div>
 
               <div className="space-y-1">
                 <label className="text-[10px] font-bold uppercase tracking-wider text-brand-charcoal block">
                   Nature of Query
                 </label>
-                <select
+                <LightSelect
                   value={formData.category}
-                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-brand-gold bg-gray-50/50 text-brand-charcoal"
-                >
-                  <option value="academic">Academic / Career Guidance</option>
-                  <option value="emotional">Emotional / Behavioural Support</option>
-                  <option value="inclusion">Special Needs / Inclusion Support</option>
-                  <option value="general">General Wellness Consultation</option>
-                </select>
+                  onChange={(val) => setFormData({ ...formData, category: val })}
+                  options={[
+                    { value: 'academic', label: 'Academic / Career Guidance' },
+                    { value: 'emotional', label: 'Emotional / Behavioural Support' },
+                    { value: 'inclusion', label: 'Special Needs / Inclusion Support' },
+                    { value: 'general', label: 'General Wellness Consultation' },
+                  ]}
+                />
               </div>
             </div>
 
@@ -152,10 +189,11 @@ export default function CounsellingConsultationForm({ theme, currentSchool }) {
 
             <button
               type="submit"
-              className={`w-full py-3.5 rounded-xl bg-${theme.primary} hover:bg-${theme.vibrant} text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md flex items-center justify-center gap-2 cursor-pointer`}
+              disabled={isSubmitting}
+              className={`w-full py-3.5 rounded-xl bg-${theme.primary} hover:bg-${theme.vibrant} text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50`}
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Submit Consultation Request</span>
+              <span>{isSubmitting ? 'Submitting...' : 'Submit Consultation Request'}</span>
             </button>
           </form>
         )}

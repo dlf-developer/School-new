@@ -18,7 +18,7 @@ export default function SchoolEditorials() {
 
   const [activeArticle, setActiveArticle] = useState(null) // selected article for modal reading
 
-  const articles = [
+  const defaultArticles = [
     {
       id: 'art-1',
       title: 'A Thinking School with a Soul: The Philosophy of Learning How to Think',
@@ -62,6 +62,11 @@ export default function SchoolEditorials() {
       This community-building model ensures that DLF Schools operate not just as academic units, but as supportive tribal ecosystems where learning flows naturally between generations.`
     }
   ]
+
+  const articles =
+    Array.isArray(currentSchool?.editorials) && currentSchool.editorials.length > 0
+      ? currentSchool.editorials
+      : defaultArticles
 
   return (
     <div className="pt-40 sm:pt-44 pb-16 min-h-screen text-brand-charcoal selection:bg-brand-gold/30">

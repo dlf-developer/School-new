@@ -1,10 +1,12 @@
 import React from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
+import { schoolPath } from '../utils/portalDomain'
 import { Award, ArrowLeft, BookOpen, Clock, GraduationCap, CheckCircle2 } from 'lucide-react'
 
 export default function SchoolLeadership() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schools[activeBranch] || {}
@@ -34,7 +36,7 @@ export default function SchoolLeadership() {
             </p>
           </div>
           <Link
-            to={`/school/${activeBranch}`}
+            to={schoolPath(activeBranch)}
             className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:opacity-80 transition-opacity shrink-0`}
           >
             <ArrowLeft className="w-4 h-4" /> Back to School Home
@@ -133,7 +135,7 @@ export default function SchoolLeadership() {
                 {/* Direct Link to Principal Desk Letter */}
                 <div className="pt-2">
                   <Link
-                    to={`/school/${activeBranch}/principal-desk`}
+                    to={schoolPath(activeBranch, '/principal-desk')}
                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-${theme.primary} text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity shadow-sm`}
                   >
                     <span>Read Message From Principal's Desk</span>
@@ -212,7 +214,7 @@ export default function SchoolLeadership() {
 
               <div className="pt-1">
                 <Link
-                  to={`/school/${activeBranch}/principal-desk`}
+                  to={schoolPath(activeBranch, '/principal-desk')}
                   className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-${theme.primary} text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity shadow-sm`}
                 >
                   <span>Read Message From School Head's Desk</span>

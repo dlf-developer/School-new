@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
 import { Trophy, Star, Award } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
 import { dlpsBoardResultsMap } from '../data/schools/dlps/academicResultsData'
 import { dlwsBoardResultsMap } from '../data/schools/dlws/academicResultsData'
 import AcademicShowcaseCard from './school/academic-results/AcademicShowcaseCard'
 import AcademicPosterModal from './school/academic-results/AcademicPosterModal'
 
 export default function CbseResults() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schools[activeBranch]

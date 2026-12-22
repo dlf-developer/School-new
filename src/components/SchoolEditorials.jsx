@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
+import { schoolPath } from '../utils/portalDomain'
 import { BookOpen, Calendar, User, ArrowLeft, ArrowRight, X, Heart } from 'lucide-react'
 
 export default function SchoolEditorials() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schools[activeBranch]
@@ -77,7 +79,7 @@ export default function SchoolEditorials() {
             </p>
           </div>
           <Link 
-            to={`/school/${activeBranch}`}
+            to={schoolPath(activeBranch)}
             className={`flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:opacity-80 transition-opacity shrink-0`}
           >
             <ArrowLeft className="w-4 h-4" /> Back to School Home

@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
-import { useParams } from 'react-router-dom'
 import { Aperture, Play } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
 import SmartVideo from './SmartVideo'
 
 export default function VirtualTour() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false)
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schools[activeBranch]

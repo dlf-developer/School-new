@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import { Link, useParams, useSearchParams, useLocation } from 'react-router-dom'
+import { Link, useSearchParams, useLocation } from 'react-router-dom'
+import { useSchoolId } from '../hooks/useSchoolId'
+import PortalLink from './PortalLink'
 import { ExternalLink, ArrowLeft } from 'lucide-react'
 
 // ── DLPS Useful Links ────────────────────────────────────────────────────────
@@ -266,7 +268,7 @@ function FaviconIcon({ src, initial, bg }) {
 
 // ── Main Component ────────────────────────────────────────────────────────────
 export default function UsefulLinks() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const [searchParams] = useSearchParams()
   const location = useLocation()
 
@@ -301,12 +303,14 @@ export default function UsefulLinks() {
               Direct access to all official portals, learning platforms, fee systems, and compliance links for both campuses.
             </p>
           </div>
-          <Link
+          <PortalLink
+            portal="master"
+            subPath="/"
             to="/"
             className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-brand-masterDeep hover:opacity-80 transition-opacity shrink-0"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Darbari Lal Foundation
-          </Link>
+          </PortalLink>
         </div>
 
         {/* School Tab Switcher */}

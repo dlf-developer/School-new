@@ -1,6 +1,8 @@
 import React from 'react'
-import { useParams, useSearchParams, Link } from 'react-router-dom'
+import { useSearchParams, Link } from 'react-router-dom'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
+import { schoolPath } from '../utils/portalDomain'
 import { ArrowLeft, FileText, IndianRupee, ClipboardList, Award } from 'lucide-react'
 import AdmissionsEnquiryForm from './school/admissions/AdmissionsEnquiryForm'
 import AdmissionsFeeStructure from './school/admissions/AdmissionsFeeStructure'
@@ -11,7 +13,7 @@ import { dlpsAdmissionsIntro, dlpsAdmissionsFaqs } from '../data/schools/dlps/ad
 import { dlwsAdmissionsIntro, dlwsAdmissionsFaqs } from '../data/schools/dlws/admissionsData'
 
 export default function SchoolAdmissions() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const [searchParams, setSearchParams] = useSearchParams()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
@@ -52,7 +54,7 @@ export default function SchoolAdmissions() {
             </p>
           </div>
           <Link
-            to={`/school/${activeBranch}`}
+            to={schoolPath(activeBranch)}
             className={`flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:opacity-80 transition-opacity shrink-0`}
           >
             <ArrowLeft className="w-4 h-4" /> Back to {currentSchool?.shortLocation || 'School'} Home

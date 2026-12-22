@@ -1,10 +1,10 @@
 import React from 'react'
-import { useParams } from 'react-router-dom'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
 import SmartVideo from './SmartVideo'
 
 export default function SchoolVirtualTour() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const isDLWS = activeBranch === 'dlf-greater-noida'

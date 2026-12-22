@@ -23,9 +23,12 @@ import {
   getSchoolBlogs,
 } from '../../../data/schools/blogsData.js'
 import { useSiteData } from '../../../hooks/useSiteData'
+import { useSchoolId } from '../../../hooks/useSchoolId'
+import { schoolPath } from '../../../utils/portalDomain'
 
 export default function SchoolBlogDetail() {
-  const { schoolId, slug } = useParams()
+  const { slug } = useParams()
+  const schoolId = useSchoolId()
   const navigate = useNavigate()
   const { schools } = useSiteData()
   const currentSchool = schools[schoolId] || {}
@@ -122,7 +125,7 @@ export default function SchoolBlogDetail() {
             The article you are looking for does not exist or may have been relocated.
           </p>
           <Link
-            to={`/school/${schoolId}/blogs`}
+            to={schoolPath(schoolId, '/blogs')}
             className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-${theme.primary} text-white text-xs font-bold uppercase tracking-wider hover:opacity-90`}
           >
             <ArrowLeft className="w-4 h-4" />
@@ -152,14 +155,14 @@ export default function SchoolBlogDetail() {
         <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-b border-gray-200/60 pb-4">
           <div className="flex items-center gap-2 text-xs text-brand-muted font-inter flex-wrap">
             <Link
-              to={`/school/${schoolId}`}
+              to={schoolPath(schoolId)}
               className="hover:text-brand-gold transition-colors font-semibold"
             >
               {schoolName}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
             <Link
-              to={`/school/${schoolId}/blogs`}
+              to={schoolPath(schoolId, '/blogs')}
               className="hover:text-brand-gold transition-colors font-semibold"
             >
               Blogs &amp; Insights
@@ -171,7 +174,7 @@ export default function SchoolBlogDetail() {
           </div>
 
           <Link
-            to={`/school/${schoolId}/blogs`}
+            to={schoolPath(schoolId, '/blogs')}
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-muted hover:text-brand-gold transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -302,7 +305,7 @@ export default function SchoolBlogDetail() {
 
               <div className="space-y-2 pt-2 border-t border-white/10 text-xs font-semibold font-inter">
                 <Link
-                  to={`/school/${schoolId}/admissions`}
+                  to={schoolPath(schoolId, '/admissions')}
                   className="flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition-all text-white"
                 >
                   <span>Admissions Open 2026-27</span>
@@ -310,7 +313,7 @@ export default function SchoolBlogDetail() {
                 </Link>
 
                 <Link
-                  to={`/school/${schoolId}/virtual-tour`}
+                  to={schoolPath(schoolId, '/virtual-tour')}
                   className="flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition-all text-white"
                 >
                   <span>Explore Campus Virtual Tour</span>
@@ -318,7 +321,7 @@ export default function SchoolBlogDetail() {
                 </Link>
 
                 <Link
-                  to={`/school/${schoolId}/campus`}
+                  to={schoolPath(schoolId, '/campus')}
                   className="flex items-center justify-between p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition-all text-white"
                 >
                   <span>World-Class Infrastructure</span>
@@ -391,7 +394,7 @@ export default function SchoolBlogDetail() {
               </div>
 
               <Link
-                to={`/school/${schoolId}/blogs`}
+                to={schoolPath(schoolId, '/blogs')}
                 className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:text-brand-gold transition-colors`}
               >
                 <span>View All {schoolName} Articles</span>
@@ -403,7 +406,7 @@ export default function SchoolBlogDetail() {
               {relatedBlogs.map((item) => (
                 <Link
                   key={item.id}
-                  to={`/school/${schoolId}/blogs/${item.slug}`}
+                  to={schoolPath(schoolId, `/blogs/${item.slug}`)}
                   className="group bg-white rounded-2xl border border-gray-150 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
                 >
                   <div className="aspect-[16/10] overflow-hidden bg-gray-100">

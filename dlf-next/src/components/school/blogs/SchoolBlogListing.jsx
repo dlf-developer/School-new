@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import {
   BookOpen,
@@ -32,9 +32,35 @@ export default function SchoolBlogListing() {
   const schoolName = currentSchool.name || (isDLWS ? 'DLF World School' : 'DLF Public School')
   const locationName = isDLWS ? 'Greater Noida' : 'Sahibabad, Ghaziabad'
 
-  // Load branch-isolated blogs and categories
-  const allBlogs = useMemo(() => getSchoolBlogs(schoolId), [schoolId])
-  const categories = useMemo(() => getSchoolCategories(schoolId), [schoolId])
+  // Load branch-isolated blogs from MongoDB with static fallback
+  const [dbBlogs, setDbBlogs] = useState(null)
+  useEffect(() => {
+    if (!schoolId) return
+    let active = true
+    fetch(`/api/blogs?schoolId=${schoolId}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (active && Array.isArray(json?.blogs) && json.blogs.length > 0) {
+          setDbBlogs(json.blogs)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [schoolId])
+
+  const allBlogs = useMemo(
+    () => (Array.isArray(dbBlogs) && dbBlogs.length > 0 ? dbBlogs : getSchoolBlogs(schoolId)),
+    [dbBlogs, schoolId]
+  )
+  const categories = useMemo(() => {
+    if (Array.isArray(dbBlogs) && dbBlogs.length > 0) {
+      const unique = Array.from(new Set(dbBlogs.map((b) => b.category).filter(Boolean)))
+      return ['All Insights', ...unique]
+    }
+    return getSchoolCategories(schoolId)
+  }, [dbBlogs, schoolId])
 
   const [activeCategory, setActiveCategory] = useState('All Insights')
   const [searchQuery, setSearchQuery] = useState('')

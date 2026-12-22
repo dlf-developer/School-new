@@ -1,7 +1,7 @@
 import React from 'react'
-import { useParams } from 'react-router-dom'
 import { Award, Leaf, Globe, Zap, Trophy, ShieldCheck } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
 
 const ICON_MAP = { Award, Leaf, Globe, Zap, Trophy, ShieldCheck }
 
@@ -17,7 +17,7 @@ const DEFAULT_ITEMS = [
 ]
 
 export default function Ticker() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { global } = useSiteData()
   const isDLWS = schoolId === 'dlf-greater-noida'
   const bgClass = isDLWS ? 'bg-brand-purpleDeep' : 'bg-brand-greenDeep'

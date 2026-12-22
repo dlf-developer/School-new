@@ -1,14 +1,16 @@
 import React, { useEffect, useRef } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Quote, ArrowRight, Award, ShieldCheck, Heart } from 'lucide-react'
 import gsap from 'gsap'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
+import { schoolPath } from '../utils/portalDomain'
 import ImageWithLoader from './ImageWithLoader'
 import { dlpsHomeIntroParagraph } from '../data/schools/dlps/homeSeoContent'
 import { dlwsHomeIntroParagraph } from '../data/schools/dlws/homeSeoContent'
 
 export default function Vision() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schools[activeBranch]
@@ -152,7 +154,7 @@ export default function Vision() {
             </div>
 
             <Link
-              to={`/school/${activeBranch}/principal-desk`}
+              to={schoolPath(activeBranch, '/principal-desk')}
               className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:text-${theme.vibrant} transition-colors group cursor-pointer`}
             >
               <span>{isDLWS ? "From the School Head's Desk" : "From the Principal's Desk"}</span>

@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react'
-import { Routes, Route, useLocation, useParams, Navigate } from 'react-router-dom'
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import Header from './components/Header'
 import RouteSeoHead from './components/RouteSeoHead'
 import Hero from './components/Hero'
+import { getDomainSchoolId } from './utils/portalDomain'
+import { useSchoolId } from './hooks/useSchoolId'
 
 const AdminApp = lazy(() => import('./admin/AdminApp'))
 const AdminLogin = lazy(() => import('./admin/AdminLogin'))
@@ -144,7 +146,7 @@ function MasterHome() {
 
 // Home page sections aggregator for dynamic individual school branches
 function Home() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const isDLWS = activeBranch === 'dlf-greater-noida'
@@ -190,6 +192,7 @@ export default function App() {
   const [isTransitioning, setIsTransitioning] = useState(false)
 
   const displayLocationRef = useRef(displayLocation)
+  const domainSchoolId = getDomainSchoolId()
   const isAdminRoute =
     displayLocation.pathname.startsWith('/admin') ||
     displayLocation.pathname.startsWith('/media-vault')
@@ -280,9 +283,37 @@ export default function App() {
             </Suspense>
           } />
 
-          {/* Unified Master Home */}
-          <Route path="/" element={<MasterHome />} />
-          
+          {/* Unified Master Home or Domain-Bound School Home */}
+          <Route path="/" element={domainSchoolId ? <Home /> : <MasterHome />} />
+
+          {/* Dedicated School Domain Clean Routes (e.g. dlps.co.in/campus, dlps.co.in/admissions) */}
+          {domainSchoolId && (
+            <>
+              <Route path="/campus" element={<OurCampus />} />
+              <Route path="/leadership" element={<SchoolLeadership />} />
+              <Route path="/principal-desk" element={<SchoolPrincipalDesk />} />
+              <Route path="/admissions" element={<SchoolAdmissions />} />
+              <Route path="/curriculum" element={<Curriculum />} />
+              <Route path="/curriculum/academic-results" element={<SchoolAcademicResults />} />
+              <Route path="/curriculum/:pathway" element={<Curriculum />} />
+              <Route path="/academic-results" element={<Navigate to="/curriculum/academic-results" replace />} />
+              <Route path="/holistic-learning" element={<SchoolHolistic />} />
+              <Route path="/holistic-learning/:sectionId" element={<SchoolHolistic />} />
+              <Route path="/virtual-tour" element={<SchoolVirtualTour />} />
+              <Route path="/winning-school" element={<SchoolWinning />} />
+              <Route path="/editorials" element={<SchoolEditorials />} />
+              <Route path="/blogs" element={<SchoolBlogListing />} />
+              <Route path="/blogs/:slug" element={<SchoolBlogDetail />} />
+              <Route path="/knowledge-centre" element={<SchoolKnowledgeCentre />} />
+              <Route path="/knowledge-centre/:topicSlug" element={<SchoolKnowledgeCentre />} />
+              <Route path="/disclosures" element={<Disclosures />} />
+              <Route path="/useful-links" element={<UsefulLinks />} />
+              <Route path="/contact" element={<CommonPages />} />
+              <Route path="/counselling" element={<SchoolCounselling />} />
+              <Route path="/about-us/our-campus" element={<Navigate to="/campus" replace />} />
+            </>
+          )}
+
           {/* Common Pages */}
           <Route path="/philosophy" element={<Navigate to="/thinking-school" replace />} />
           <Route path="/thinking-school" element={<ThinkingSchool />} />
@@ -296,15 +327,16 @@ export default function App() {
           <Route path="/news" element={<SchoolNews />} />
           <Route path="/alumni" element={<Alumni />} />
           <Route path="/careers" element={<CommonPages />} />
-          <Route path="/sports-arena" element={<CommonPages />} />
           <Route path="/counselling" element={<SchoolCounselling />} />
           <Route path="/dlf-sahibabad/counselling" element={<Navigate to="/counselling" replace />} />
           <Route path="/contact" element={<CommonPages />} />
           <Route path="/useful-links" element={<UsefulLinks />} />
           <Route path="/admission-enquiry" element={<AdmissionEnquiry />} />
-          <Route path="/admissions" element={<Navigate to="/admission-enquiry" replace />} />
+          {!domainSchoolId && (
+            <Route path="/admissions" element={<Navigate to="/admission-enquiry" replace />} />
+          )}
           <Route path="/mandatory-disclosures" element={<MandatoryDisclosures />} />
-          
+
           {/* Dynamic Branch Routes */}
           <Route path="/school/:schoolId" element={<Home />} />
           <Route path="/school/:schoolId/campus" element={<OurCampus />} />
@@ -312,8 +344,8 @@ export default function App() {
           <Route path="/school/:schoolId/principal-desk" element={<SchoolPrincipalDesk />} />
           <Route path="/school/:schoolId/admissions" element={<SchoolAdmissions />} />
           <Route path="/school/:schoolId/curriculum" element={<Curriculum />} />
-          <Route path="/school/:schoolId/curriculum/:pathway" element={<Curriculum />} />
           <Route path="/school/:schoolId/curriculum/academic-results" element={<SchoolAcademicResults />} />
+          <Route path="/school/:schoolId/curriculum/:pathway" element={<Curriculum />} />
           <Route path="/school/:schoolId/academic-results" element={<Navigate to="/school/:schoolId/curriculum/academic-results" replace />} />
           <Route path="/school/:schoolId/holistic-learning" element={<SchoolHolistic />} />
           <Route path="/school/:schoolId/holistic-learning/:sectionId" element={<SchoolHolistic />} />
@@ -330,12 +362,16 @@ export default function App() {
           <Route path="/school/:schoolId/contact" element={<CommonPages />} />
 
           {/* Redirects for legacy/direct paths to Sahibabad default */}
-          <Route path="/curriculum" element={<Navigate to="/school/dlf-sahibabad/curriculum" replace />} />
-          <Route path="/curriculum/cbse" element={<Navigate to="/school/dlf-sahibabad/curriculum/cbse" replace />} />
-          <Route path="/curriculum/cambridge" element={<Navigate to="/school/dlf-sahibabad/curriculum/cambridge" replace />} />
-          <Route path="/curriculum/academic-results" element={<Navigate to="/school/dlf-sahibabad/curriculum/academic-results" replace />} />
-          <Route path="/academic-results" element={<Navigate to="/school/dlf-sahibabad/curriculum/academic-results" replace />} />
-          <Route path="/about-us/our-campus" element={<Navigate to="/school/dlf-sahibabad/campus" replace />} />
+          {!domainSchoolId && (
+            <>
+              <Route path="/curriculum" element={<Navigate to="/school/dlf-sahibabad/curriculum" replace />} />
+              <Route path="/curriculum/cbse" element={<Navigate to="/school/dlf-sahibabad/curriculum/cbse" replace />} />
+              <Route path="/curriculum/cambridge" element={<Navigate to="/school/dlf-sahibabad/curriculum/cambridge" replace />} />
+              <Route path="/curriculum/academic-results" element={<Navigate to="/school/dlf-sahibabad/curriculum/academic-results" replace />} />
+              <Route path="/academic-results" element={<Navigate to="/school/dlf-sahibabad/curriculum/academic-results" replace />} />
+              <Route path="/about-us/our-campus" element={<Navigate to="/school/dlf-sahibabad/campus" replace />} />
+            </>
+          )}
           <Route path="/about-us/parent-as-partners" element={<Navigate to="/parent-partners" replace />} />
         </Routes>
         {!isAdminRoute && <Footer />}

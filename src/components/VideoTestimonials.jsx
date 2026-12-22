@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
 import { Play, Quote, Star, X, Video as VideoIcon } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
 import SmartVideo from './SmartVideo'
 import {
   parseYouTubeId,
@@ -12,7 +12,7 @@ import {
 } from '../utils/videoHelper'
 
 export default function VideoTestimonials({ theme: propTheme, schoolName: propSchoolName }) {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { global, schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schools[activeBranch]

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { useSiteData } from "../hooks/useSiteData";
+import { useSchoolId } from "../hooks/useSchoolId";
+import { schoolPath } from "../utils/portalDomain";
 import {
   Music,
   Trophy,
@@ -46,7 +48,8 @@ const iconMap = {
 };
 
 export default function SchoolHolistic() {
-  const { schoolId, sectionId } = useParams();
+  const { sectionId } = useParams();
+  const schoolId = useSchoolId();
   const [searchParams] = useSearchParams();
   const { schools } = useSiteData();
 
@@ -107,7 +110,7 @@ export default function SchoolHolistic() {
             </p>
           </div>
           <Link
-            to={`/school/${activeBranch}`}
+            to={schoolPath(activeBranch)}
             className={`flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:opacity-80 transition-opacity shrink-0`}
           >
             <ArrowLeft className="w-4 h-4" /> Back to School Home

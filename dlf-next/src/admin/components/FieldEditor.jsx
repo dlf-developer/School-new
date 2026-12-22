@@ -1,4 +1,5 @@
 import React from 'react'
+import CustomSelect from './CustomSelect'
 
 export default function FieldEditor({
   label,
@@ -33,17 +34,12 @@ export default function FieldEditor({
           className={baseInputClass}
         />
       ) : type === 'select' ? (
-        <select
+        <CustomSelect
           value={value || ''}
-          onChange={(e) => onChange(e.target.value)}
-          className={baseInputClass}
-        >
-          {options.map((opt) => (
-            <option key={opt.value} value={opt.value} className="bg-[#12121a] text-white">
-              {opt.label}
-            </option>
-          ))}
-        </select>
+          onChange={onChange}
+          options={options}
+          placeholder={placeholder || 'Select an option'}
+        />
       ) : type === 'number' ? (
         <input
           type="number"

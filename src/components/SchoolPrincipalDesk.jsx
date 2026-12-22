@@ -1,10 +1,12 @@
 import React from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useSiteData } from '../hooks/useSiteData'
+import { useSchoolId } from '../hooks/useSchoolId'
+import { schoolPath } from '../utils/portalDomain'
 import { ArrowLeft, Target, Lightbulb, Handshake, Globe2, Quote, Compass } from 'lucide-react'
 
 export default function SchoolPrincipalDesk() {
-  const { schoolId } = useParams()
+  const schoolId = useSchoolId()
   const { schools } = useSiteData()
   const activeBranch = schoolId && schools[schoolId] ? schoolId : 'dlf-sahibabad'
   const currentSchool = schools[activeBranch]
@@ -52,14 +54,14 @@ export default function SchoolPrincipalDesk() {
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <Link 
-              to={`/school/${activeBranch}/leadership`}
+              to={schoolPath(activeBranch, '/leadership')}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-${theme.primary}/20 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:bg-${theme.primary}/5 transition-colors shadow-sm`}
             >
               <span>Faculty &amp; Leadership</span>
               <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
             </Link>
             <Link 
-              to={`/school/${activeBranch}`}
+              to={schoolPath(activeBranch)}
               className={`flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-brand-muted hover:text-${theme.primary} transition-colors`}
             >
               <ArrowLeft className="w-4 h-4" /> Home
