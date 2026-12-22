@@ -138,10 +138,10 @@ export default function Hero() {
             className="w-full h-full object-cover transition-opacity duration-1000"
           />
         ) : (
-          <iframe 
-            className="w-[300%] h-[300%] -translate-x-[33%] -translate-y-[33%] object-cover opacity-85 scale-125 transition-opacity duration-1000 pointer-events-none" 
-            src="https://www.youtube.com/embed/Gj3QXoCh9y8?autoplay=1&mute=1&loop=1&playlist=Gj3QXoCh9y8&controls=0&showinfo=0&rel=0&disablekb=1&modestbranding=1" 
-            title="DLF Public School Video Background" 
+          <iframe
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.78vh] h-[56.25vw] min-w-full min-h-full scale-[1.06] opacity-85 transition-opacity duration-1000 pointer-events-none"
+            src="https://www.youtube.com/embed/Gj3QXoCh9y8?autoplay=1&mute=1&loop=1&playlist=Gj3QXoCh9y8&controls=0&showinfo=0&rel=0&disablekb=1&modestbranding=1"
+            title="DLF Public School Video Background"
             allow="autoplay; encrypted-media"
           ></iframe>
         )}
