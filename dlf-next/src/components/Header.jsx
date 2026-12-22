@@ -180,6 +180,18 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
+    const nextTop = isHeaderHidden
+      ? "1.5rem"
+      : isHeaderScrolled
+        ? "7.5rem"
+        : "9rem";
+    document.documentElement.style.setProperty(
+      "--sticky-sidebar-top",
+      nextTop,
+    );
+  }, [isHeaderHidden, isHeaderScrolled]);
+
+  useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = "hidden";
     } else {
@@ -756,11 +768,11 @@ export default function Header() {
                       <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] leading-none text-brand-gold">
                         DLF SCHOOLS
                       </span>
-                      <h1
-                        className={`font-serif text-${theme.primary} text-sm sm:text-base md:text-lg font-black uppercase tracking-tight leading-tight mt-1`}
+                      <span
+                        className={`block font-serif text-${theme.primary} text-sm sm:text-base md:text-lg font-black uppercase tracking-tight leading-tight mt-1`}
                       >
                         DARBARI LAL FOUNDATION
-                      </h1>
+                      </span>
                       <p className="text-[8px] sm:text-[8.5px] text-brand-muted font-inter uppercase tracking-widest font-semibold mt-0.5">
                         Sahibabad &amp; Greater Noida
                       </p>

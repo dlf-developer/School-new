@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useState, useEffect, useMemo } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import {
@@ -37,6 +39,13 @@ export default function SchoolBlogDetail() {
   }
 
   const isDLWS = schoolId === 'dlf-greater-noida'
+  const fallbackImage = isDLWS ? '/media/dlws.webp' : '/media/DJI_0044.webp'
+  const handleImageError = (e) => {
+    const target = e.target
+    if (!target || target.tagName !== 'IMG' || target.dataset.fallbackApplied) return
+    target.dataset.fallbackApplied = '1'
+    target.src = fallbackImage
+  }
   const schoolName = currentSchool.name || (isDLWS ? 'DLF World School' : 'DLF Public School')
   const locationName = isDLWS ? 'Greater Noida' : 'Sahibabad, Ghaziabad'
 
@@ -74,6 +83,31 @@ export default function SchoolBlogDetail() {
     }
     return getRelatedBlogs(schoolId, blog.slug, 3)
   }, [dbBlogs, schoolId, blog])
+
+  useEffect(() => {
+    if (!blog) return
+    const nextTitle = blog.metaTitle || `${blog.title} | ${schoolName}`
+    const nextDesc = blog.metaDescription || blog.excerpt || ''
+    const nextKeywords = blog.metaKeywords || ''
+    document.title = nextTitle
+    const syncMeta = (attr, key, val) => {
+      let el = document.head.querySelector(`meta[${attr}="${key}"]`)
+      if (!val) {
+        if (el) el.remove()
+        return
+      }
+      if (!el) {
+        el = document.createElement('meta')
+        el.setAttribute(attr, key)
+        document.head.appendChild(el)
+      }
+      el.setAttribute('content', val)
+    }
+    syncMeta('name', 'description', nextDesc)
+    syncMeta('name', 'keywords', nextKeywords)
+    syncMeta('property', 'og:title', nextTitle)
+    syncMeta('property', 'og:description', nextDesc)
+  }, [blog, schoolName])
 
   // Reading progress percentage
   const [scrollProgress, setScrollProgress] = useState(0)
@@ -268,8 +302,9 @@ export default function SchoolBlogDetail() {
         {/* Featured Hero Banner Image */}
         <div className="rounded-3xl overflow-hidden shadow-xl border border-gray-150 bg-gray-100 max-h-[500px] relative">
           <img
-            src={blog.image || (isDLWS ? '/media/dlws.webp' : '/media/DJI_0044.webp')}
+            src={blog.image || fallbackImage}
             alt={blog.title}
+            onError={handleImageError}
             className="w-full h-full object-cover max-h-[500px]"
           />
         </div>
@@ -277,7 +312,7 @@ export default function SchoolBlogDetail() {
         {/* Two-Column Editorial Reading Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Sticky Sidebar (Table of Contents + Campus Quick CTAs) */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-36 space-y-6 order-2 lg:order-1">
+          <aside className="lg:col-span-4 lg:sticky lg:top-[var(--sticky-sidebar-top,9rem)] lg:transition-[top] lg:duration-300 lg:ease-out space-y-6 order-2 lg:order-1">
             {/* Table of Contents Box */}
             {blog.headings && blog.headings.length > 0 && (
               <div className="bg-white rounded-3xl border border-gray-150 p-6 shadow-sm space-y-4">
@@ -376,6 +411,7 @@ export default function SchoolBlogDetail() {
 
             {/* Extended HTML Content Rendering */}
             <div
+              onErrorCapture={handleImageError}
               className="article-rich-content text-brand-charcoal/90 font-inter text-base sm:text-[17px] leading-[1.8] space-y-6"
               dangerouslySetInnerHTML={{ __html: blog.contentHtml }}
             />
@@ -436,8 +472,9 @@ export default function SchoolBlogDetail() {
                 >
                   <div className="aspect-[16/10] overflow-hidden bg-gray-100">
                     <img
-                      src={item.image || (isDLWS ? '/media/dlws.webp' : '/media/DJI_0044.webp')}
+                      src={item.image || fallbackImage}
                       alt={item.title}
+                      onError={handleImageError}
                       className="w-full h-full object-cover "
                       loading="lazy"
                     />

@@ -27,6 +27,9 @@ export async function PUT(request, { params }) {
     if (typeof body?.image === 'string') existing.image = body.image.trim()
     if (typeof body?.contentHtml === 'string') existing.contentHtml = body.contentHtml
     if (typeof body?.plainText === 'string') existing.plainText = body.plainText
+    if (typeof body?.metaTitle === 'string') existing.metaTitle = body.metaTitle.trim()
+    if (typeof body?.metaDescription === 'string') existing.metaDescription = body.metaDescription.trim()
+    if (typeof body?.metaKeywords === 'string') existing.metaKeywords = body.metaKeywords.trim()
     if (body?.status === 'draft' || body?.status === 'published') existing.status = body.status
     existing.updatedBy = user.email || 'admin'
 
@@ -53,6 +56,9 @@ export async function PUT(request, { params }) {
         readTime: existing.readTime,
         image: existing.image,
         contentHtml: existing.contentHtml,
+        metaTitle: existing.metaTitle || '',
+        metaDescription: existing.metaDescription || '',
+        metaKeywords: existing.metaKeywords || '',
         status: existing.status,
       },
     })

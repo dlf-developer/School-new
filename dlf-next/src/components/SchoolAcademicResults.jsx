@@ -95,6 +95,19 @@ export default function SchoolAcademicResults() {
           </Link>
         </div>
 
+        {/* ── PAGE HEADING ── */}
+        <div className="space-y-2">
+          <span className={`text-xs uppercase tracking-widest font-extrabold ${colors.vibrantText}`}>
+            {isDLWS ? 'DLF World School · Greater Noida' : 'DLF Public School · Sahibabad'}
+          </span>
+          <h1 className={`font-serif text-3xl sm:text-4xl font-bold ${colors.primaryText}`}>
+            Academic Results &amp; Board Toppers
+          </h1>
+          <p className="text-xs sm:text-sm text-brand-muted font-inter font-medium max-w-2xl">
+            Celebrating consistent academic excellence and outstanding student performance across board examinations.
+          </p>
+        </div>
+
         {/* ── OFFICIAL BOARD RESULT 2026 FEATURED POSTER SPOTLIGHT ── */}
         <AcademicBoardCards
           activeBoardResults={activeBoardResults}

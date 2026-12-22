@@ -31,6 +31,12 @@ export default function SchoolBlogListing() {
   }
 
   const isDLWS = schoolId === 'dlf-greater-noida'
+  const fallbackImage = isDLWS ? '/media/dlws.webp' : '/media/DJI_0044.webp'
+  const handleImageError = (e) => {
+    if (e.currentTarget.dataset.fallbackApplied) return
+    e.currentTarget.dataset.fallbackApplied = '1'
+    e.currentTarget.src = fallbackImage
+  }
   const schoolName = currentSchool.name || (isDLWS ? 'DLF World School' : 'DLF Public School')
   const locationName = isDLWS ? 'Greater Noida' : 'Sahibabad, Ghaziabad'
 
@@ -218,8 +224,9 @@ export default function SchoolBlogListing() {
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-7 h-64 sm:h-80 lg:h-auto overflow-hidden relative bg-gray-100">
                   <img
-                    src={spotlightBlog.image || (isDLWS ? '/media/dlws.webp' : '/media/DJI_0044.webp')}
+                    src={spotlightBlog.image || fallbackImage}
                     alt={spotlightBlog.title}
+                    onError={handleImageError}
                     className="w-full h-full object-cover "
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent lg:hidden" />
@@ -297,8 +304,9 @@ export default function SchoolBlogListing() {
                   {/* Article Thumbnail */}
                   <div className="aspect-[16/10] overflow-hidden relative bg-gray-100">
                     <img
-                      src={blog.image || (isDLWS ? '/media/dlws.webp' : '/media/DJI_0044.webp')}
+                      src={blog.image || fallbackImage}
                       alt={blog.title}
+                      onError={handleImageError}
                       className="w-full h-full object-cover "
                       loading="lazy"
                     />

@@ -40,7 +40,7 @@ export default function SchoolAdmissions() {
             <span className={`text-xs uppercase tracking-widest font-extrabold text-${theme.vibrant}`}>
               Enrolment
             </span>
-            <h2 className={`font-serif text-3xl sm:text-4xl font-bold text-${theme.primary}`}>Admissions</h2>
+            <h1 className={`font-serif text-3xl sm:text-4xl font-bold text-${theme.primary}`}>Admissions</h1>
             <p className="text-xs sm:text-sm text-brand-muted mt-1 font-inter font-medium">
               Simple, structured, transparent, and digital admission process at {currentSchool?.name}.
             </p>

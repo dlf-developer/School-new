@@ -168,7 +168,7 @@ export default function SchoolKnowledgeCentre() {
         {/* Main 2-Column Editorial Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Sticky Topic Navigation */}
-          <aside className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-36">
+          <aside className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-[var(--sticky-sidebar-top,9rem)] lg:transition-[top] lg:duration-300 lg:ease-out">
             <div className="bg-white rounded-2xl border border-gray-200/80 shadow-sm p-4 sm:p-5 space-y-3">
               <p className={`text-[11px] uppercase tracking-widest font-extrabold text-${theme.primary} px-2`}>
                 Knowledge Centre ({allPages.length} Guides)

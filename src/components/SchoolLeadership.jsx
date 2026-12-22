@@ -28,9 +28,9 @@ export default function SchoolLeadership() {
             <span className={`text-xs uppercase tracking-widest font-extrabold text-${theme.vibrant}`}>
               {currentSchool?.name || 'School'} Governance
             </span>
-            <h2 className={`font-serif text-3xl sm:text-4xl font-bold text-${theme.primary}`}>
+            <h1 className={`font-serif text-3xl sm:text-4xl font-bold text-${theme.primary}`}>
               Leadership &amp; Faculty Excellence
-            </h2>
+            </h1>
             <p className="text-xs sm:text-sm text-brand-muted mt-1 font-inter font-medium">
               Guided by distinguished educational pioneers and powered by rigorous, continuous teacher training.
             </p>

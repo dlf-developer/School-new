@@ -1,5 +1,6 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import PortalLink from './PortalLink'
+import { schoolPath } from '../utils/portalDomain'
 import { ArrowRight, Compass, HeartHandshake, Award, BookOpen, Globe } from 'lucide-react'
 
 export default function PortalHome() {
@@ -29,8 +30,10 @@ export default function PortalHome() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch mt-8">
           
           {/* Card: DLF Public School (Sahibabad) */}
-          <Link 
-            to="/school/dlf-sahibabad" 
+          <PortalLink 
+            portal="dlf-sahibabad"
+            subPath=""
+            to={schoolPath('dlf-sahibabad')} 
             id="link-sahibabad"
             className="group relative bg-white border border-brand-greenDeep/8 rounded-3xl shadow-md hover:shadow-2xl transition-all duration-500 flex flex-col justify-between overflow-hidden"
           >
@@ -66,11 +69,13 @@ export default function PortalHome() {
                 </div>
               </div>
             </div>
-          </Link>
+          </PortalLink>
 
           {/* Card: DLF World School (Greater Noida) */}
-          <Link 
-            to="/school/dlf-greater-noida" 
+          <PortalLink 
+            portal="dlf-greater-noida"
+            subPath=""
+            to={schoolPath('dlf-greater-noida')} 
             id="link-greater-noida"
             className="group relative bg-white border border-brand-purpleDeep/8 rounded-3xl shadow-md hover:shadow-2xl transition-all duration-500 flex flex-col justify-between overflow-hidden"
           >
@@ -106,7 +111,7 @@ export default function PortalHome() {
                 </div>
               </div>
             </div>
-          </Link>
+          </PortalLink>
           
         </div>
       </section>

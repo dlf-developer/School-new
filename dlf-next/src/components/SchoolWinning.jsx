@@ -262,7 +262,7 @@ export default function SchoolWinning({ isHomePage = false }) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-6">
           <div>
             <span className={`text-xs uppercase tracking-widest font-extrabold text-${theme.vibrant}`}>School Accolades</span>
-            <h2 className={`font-serif text-3xl sm:text-4xl font-bold text-${theme.primary}`}>A Winning School</h2>
+            <h1 className={`font-serif text-3xl sm:text-4xl font-bold text-${theme.primary}`}>A Winning School</h1>
             <p className="text-xs sm:text-sm text-brand-muted mt-1 font-inter font-medium">
               Our students have emerged as District, State, and National toppers in academics, earned global innovation grants, represented India at prestigious international platforms, won national hackathons, and built ventures that solve real-world problems. Yet, beyond every accolade lies a culture that teaches children to succeed without losing their sensitivity, individuality, or humanity.
             </p>

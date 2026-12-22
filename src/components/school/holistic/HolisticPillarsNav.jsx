@@ -13,7 +13,7 @@ export default function HolisticPillarsNav({
   keys,
 }) {
   return (
-    <div className="lg:col-span-4 lg:sticky lg:top-36 z-10 bg-white rounded-3xl border border-gray-150 shadow-md p-5 space-y-3">
+    <div className="lg:col-span-4 lg:sticky lg:top-[var(--sticky-sidebar-top,9rem)] lg:transition-[top] lg:duration-300 lg:ease-out z-10 bg-white rounded-3xl border border-gray-150 shadow-md p-5 space-y-3">
       <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 block px-2 mb-1">
         Student Life Wings
       </span>

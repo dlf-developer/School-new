@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import NextLink from 'next/link'
 import {
   usePathname,
@@ -8,9 +8,47 @@ import {
   useParams as useNextParams,
   useSearchParams as useNextSearchParams,
 } from 'next/navigation'
+import { getActivePortal, resolveCanonicalPortalUrl } from '@/utils/portalDomain'
+
+function resolvePortalHref(destination) {
+  if (!destination || typeof destination !== 'string' || !destination.startsWith('/')) {
+    return destination
+  }
+  const activePortal = getActivePortal()
+  if (!activePortal) return destination
+  const [pathAndSearch, hashPart = ''] = destination.split('#')
+  const qIdx = pathAndSearch.indexOf('?')
+  const pathPart = qIdx === -1 ? pathAndSearch : pathAndSearch.slice(0, qIdx)
+  const searchPart = qIdx === -1 ? '' : pathAndSearch.slice(qIdx)
+  const hash = hashPart ? `#${hashPart}` : ''
+  return resolveCanonicalPortalUrl(pathPart, searchPart, hash) || destination
+}
 
 export function Link({ to, href, children, className, style, onClick, target, rel, ...props }) {
-  const destination = href || to || '#'
+  const rawDestination = href || to || '#'
+  const [destination, setDestination] = useState(rawDestination)
+
+  useEffect(() => {
+    setDestination(resolvePortalHref(rawDestination))
+  }, [rawDestination])
+
+  const isExternal = typeof destination === 'string' && /^https?:\/\//i.test(destination)
+  if (isExternal) {
+    return (
+      <a
+        href={destination}
+        className={className}
+        style={style}
+        onClick={onClick}
+        target={target}
+        rel={rel}
+        {...props}
+      >
+        {children}
+      </a>
+    )
+  }
+
   return (
     <NextLink
       href={destination}
@@ -28,7 +66,26 @@ export function Link({ to, href, children, className, style, onClick, target, re
 
 export function useLocation() {
   const pathname = usePathname() || '/'
-  return { pathname, search: '', hash: '', state: null }
+  const [resolvedPath, setResolvedPath] = useState(pathname)
+
+  useEffect(() => {
+    const host = typeof window !== 'undefined' ? window.location.hostname : ''
+    const active = getActivePortal(host)
+    if (
+      active &&
+      active !== 'master' &&
+      !pathname.startsWith('/admin') &&
+      !pathname.startsWith('/media-vault') &&
+      !pathname.startsWith('/school/')
+    ) {
+      const clean = pathname === '/' ? '' : pathname
+      setResolvedPath(`/school/${active}${clean}`)
+    } else {
+      setResolvedPath(pathname)
+    }
+  }, [pathname])
+
+  return { pathname: resolvedPath, search: '', hash: '', state: null }
 }
 
 export function useParams() {
@@ -44,10 +101,16 @@ export function useNavigate() {
       if (to === -1) router.back()
       return
     }
+    const target = resolvePortalHref(to)
+    if (typeof target === 'string' && /^https?:\/\//i.test(target)) {
+      if (options?.replace) window.location.replace(target)
+      else window.location.assign(target)
+      return
+    }
     if (options?.replace) {
-      router.replace(to)
+      router.replace(target)
     } else {
-      router.push(to)
+      router.push(target)
     }
   }
 }

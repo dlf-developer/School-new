@@ -97,13 +97,13 @@ export default function Curriculum({ isHomePage = false }) {
                   ? 'CBSE Pathway'
                   : 'Cambridge International School'}
               </span>
-              <h3 className={`font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-${theme.primary}`}>
+              <h1 className={`font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-${theme.primary}`}>
                 {isDLWS
                   ? 'Academic Progression & Skill Core'
                   : activePathway === 'cbse'
                   ? 'Academic Progression & Skill Core'
                   : 'The Cambridge Pathway'}
-              </h3>
+              </h1>
               <div className={`w-12 h-[2.5px] bg-${theme.accent} mx-auto mt-2`} />
               <div className="text-xs sm:text-sm text-brand-muted leading-relaxed font-inter font-medium text-center max-w-3xl mx-auto pt-1">
                 <p>

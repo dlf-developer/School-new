@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { useParams, useSearchParams, Link } from "react-router-dom";
+import {
+  useParams,
+  useSearchParams,
+  Link,
+} from "react-router-dom";
 import { useSiteData } from "../hooks/useSiteData";
 import { useSchoolId } from "../hooks/useSchoolId";
 import { schoolPath } from "../utils/portalDomain";
@@ -54,7 +58,9 @@ export default function SchoolHolistic() {
   const { schools } = useSiteData();
 
   const activeBranch =
-    schoolId && schools[schoolId] ? schoolId : "dlf-sahibabad";
+    schoolId && schools[schoolId]
+      ? schoolId
+      : "dlf-sahibabad";
   const currentSchool = schools[activeBranch];
 
   const theme = currentSchool?.theme || {
@@ -64,13 +70,15 @@ export default function SchoolHolistic() {
     accentHex: "#C59B27",
   };
 
-  const rawSectionParam = sectionId || searchParams.get("section");
+  const rawSectionParam =
+    sectionId || searchParams.get("section");
   const initialSection =
     rawSectionParam && sectionKeyMap[rawSectionParam]
       ? sectionKeyMap[rawSectionParam]
       : "performingArts";
 
-  const [activeSub, setActiveSub] = useState(initialSection);
+  const [activeSub, setActiveSub] =
+    useState(initialSection);
   const [lightboxImage, setLightboxImage] = useState(null);
 
   useEffect(() => {
@@ -80,10 +88,18 @@ export default function SchoolHolistic() {
   }, [rawSectionParam]);
 
   const isDlws = activeBranch === "dlf-greater-noida";
-  const ethos = isDlws ? dlwsHolisticEthos : dlpsHolisticEthos;
-  const features = isDlws ? dlwsSubsectionFeatures : dlpsSubsectionFeatures;
-  const thumbnails = isDlws ? dlwsCategoryThumbnails : dlpsCategoryThumbnails;
-  const achievements = isDlws ? dlwsAchievementsList : dlpsAchievementsList;
+  const ethos = isDlws
+    ? dlwsHolisticEthos
+    : dlpsHolisticEthos;
+  const features = isDlws
+    ? dlwsSubsectionFeatures
+    : dlpsSubsectionFeatures;
+  const thumbnails = isDlws
+    ? dlwsCategoryThumbnails
+    : dlpsCategoryThumbnails;
+  const achievements = isDlws
+    ? dlwsAchievementsList
+    : dlpsAchievementsList;
 
   const ActiveIcon = iconMap[activeSub];
 
@@ -98,14 +114,15 @@ export default function SchoolHolistic() {
             >
               School Life & Wings
             </span>
-            <h2
+            <h1
               className={`font-serif text-3xl sm:text-4xl font-bold text-${theme.primary}`}
             >
-              Student Life
-            </h2>
+              {sectionTitles[activeSub] || "Student Life"}
+            </h1>
             <p className="text-xs sm:text-sm text-brand-muted mt-1 font-inter font-medium">
-              At DLF Schools, physical stamina, scholastic inquiry, and artistic
-              expression are sculpted equally to nurture well-rounded global
+              At DLF Schools, physical stamina, scholastic
+              inquiry, and artistic expression are sculpted
+              equally to nurture well-rounded global
               citizens.
             </p>
           </div>
@@ -113,7 +130,8 @@ export default function SchoolHolistic() {
             to={schoolPath(activeBranch)}
             className={`flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-${theme.primary} hover:opacity-80 transition-opacity shrink-0`}
           >
-            <ArrowLeft className="w-4 h-4" /> Back to School Home
+            <ArrowLeft className="w-4 h-4" /> Back to School
+            Home
           </Link>
         </div>
 
@@ -157,17 +175,19 @@ export default function SchoolHolistic() {
                     Key Highlights &amp; Offerings
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {features[activeSub]?.map((feat, idx) => (
-                      <HolisticHighlightCard
-                        key={idx}
-                        feat={feat}
-                        idx={idx}
-                        activeBranch={activeBranch}
-                        activeSub={activeSub}
-                        theme={theme}
-                        onOpenLightbox={setLightboxImage}
-                      />
-                    ))}
+                    {features[activeSub]?.map(
+                      (feat, idx) => (
+                        <HolisticHighlightCard
+                          key={idx}
+                          feat={feat}
+                          idx={idx}
+                          activeBranch={activeBranch}
+                          activeSub={activeSub}
+                          theme={theme}
+                          onOpenLightbox={setLightboxImage}
+                        />
+                      ),
+                    )}
                   </div>
                 </div>
               )}

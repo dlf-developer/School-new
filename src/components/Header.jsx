@@ -8,6 +8,7 @@ import { useSiteData } from "../hooks/useSiteData";
 import PortalLink from "./PortalLink";
 import {
   getDomainSchoolId,
+  getCrossPortalHref,
   resolveLogicalPathname,
   schoolPath,
 } from "../utils/portalDomain";
@@ -188,6 +189,18 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
+    const nextTop = isHeaderHidden
+      ? "1.5rem"
+      : isHeaderScrolled
+        ? "7.5rem"
+        : "9rem";
+    document.documentElement.style.setProperty(
+      "--sticky-sidebar-top",
+      nextTop,
+    );
+  }, [isHeaderHidden, isHeaderScrolled]);
+
+  useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = "hidden";
     } else {
@@ -224,8 +237,10 @@ export default function Header() {
           </p>
           <div className="grid grid-cols-2 gap-4">
             {/* Sahibabad Card */}
-            <Link
-              to="/school/dlf-sahibabad"
+            <PortalLink
+              portal="dlf-sahibabad"
+              subPath=""
+              to={schoolPath("dlf-sahibabad")}
               className="group/school-card flex flex-col rounded-xl border border-gray-100 hover:border-brand-greenDeep/30 hover:shadow-md transition-all duration-300 overflow-hidden bg-white text-left"
             >
               <div className="h-28 w-full overflow-hidden relative bg-brand-greenDeep">
@@ -250,10 +265,12 @@ export default function Header() {
                   Flagship Campus
                 </span>
               </div>
-            </Link>
+            </PortalLink>
             {/* Greater Noida Card */}
-            <Link
-              to="/school/dlf-greater-noida"
+            <PortalLink
+              portal="dlf-greater-noida"
+              subPath=""
+              to={schoolPath("dlf-greater-noida")}
               className="group/school-card flex flex-col rounded-xl border border-gray-100 hover:border-brand-purpleDeep/30 hover:shadow-md transition-all duration-300 overflow-hidden bg-white text-left"
             >
               <div className="h-28 w-full overflow-hidden relative bg-brand-purpleDeep">
@@ -278,7 +295,7 @@ export default function Header() {
                   World School Campus
                 </span>
               </div>
-            </Link>
+            </PortalLink>
           </div>
         </div>
       )}
@@ -347,18 +364,24 @@ export default function Header() {
                         "Admissions",
                         "Curriculum",
                       ].map((lbl) => (
-                        <PortalLink
+                        <button
                           key={lbl}
-                          portal="dlf-sahibabad"
-                          subPath={`/${lbl.toLowerCase()}`}
-                          to={schoolPath("dlf-sahibabad", `/${lbl.toLowerCase()}`)}
-                          className="text-[9px] bg-brand-greenDeep/10 text-brand-greenDeep hover:bg-brand-greenDeep hover:text-white px-2 py-0.5 rounded-full font-semibold transition-all"
-                          onClick={(e) =>
-                            e.stopPropagation()
-                          }
+                          type="button"
+                          className="text-[9px] bg-brand-greenDeep/10 text-brand-greenDeep hover:bg-brand-greenDeep hover:text-white px-2 py-0.5 rounded-full font-semibold transition-all cursor-pointer"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const sub = `/${lbl.toLowerCase()}`;
+                            const external = getCrossPortalHref("dlf-sahibabad", sub);
+                            if (external) {
+                              window.location.assign(external);
+                            } else {
+                              navigate(schoolPath("dlf-sahibabad", sub));
+                            }
+                          }}
                         >
                           {lbl}
-                        </PortalLink>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -403,18 +426,24 @@ export default function Header() {
                         "Admissions",
                         "Curriculum",
                       ].map((lbl) => (
-                        <PortalLink
+                        <button
                           key={lbl}
-                          portal="dlf-greater-noida"
-                          subPath={`/${lbl.toLowerCase()}`}
-                          to={schoolPath("dlf-greater-noida", `/${lbl.toLowerCase()}`)}
-                          className="text-[9px] bg-brand-purpleDeep/10 text-brand-purpleDeep hover:bg-brand-purpleDeep hover:text-white px-2 py-0.5 rounded-full font-semibold transition-all"
-                          onClick={(e) =>
-                            e.stopPropagation()
-                          }
+                          type="button"
+                          className="text-[9px] bg-brand-purpleDeep/10 text-brand-purpleDeep hover:bg-brand-purpleDeep hover:text-white px-2 py-0.5 rounded-full font-semibold transition-all cursor-pointer"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const sub = `/${lbl.toLowerCase()}`;
+                            const external = getCrossPortalHref("dlf-greater-noida", sub);
+                            if (external) {
+                              window.location.assign(external);
+                            } else {
+                              navigate(schoolPath("dlf-greater-noida", sub));
+                            }
+                          }}
                         >
                           {lbl}
-                        </PortalLink>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -798,11 +827,11 @@ export default function Header() {
                       <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] leading-none text-brand-gold">
                         DLF SCHOOLS
                       </span>
-                      <h1
-                        className={`font-serif text-${theme.primary} text-sm sm:text-base md:text-lg font-black uppercase tracking-tight leading-tight mt-1`}
+                      <span
+                        className={`block font-serif text-${theme.primary} text-sm sm:text-base md:text-lg font-black uppercase tracking-tight leading-tight mt-1`}
                       >
                         DARBARI LAL FOUNDATION
-                      </h1>
+                      </span>
                       <p className="text-[8px] sm:text-[8.5px] text-brand-muted font-inter uppercase tracking-widest font-semibold mt-0.5">
                         Sahibabad &amp; Greater Noida
                       </p>

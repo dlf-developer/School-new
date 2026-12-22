@@ -45,6 +45,9 @@ export async function GET(request) {
         headings: b.headings || [],
         contentHtml: b.contentHtml,
         plainText: b.plainText,
+        metaTitle: b.metaTitle || '',
+        metaDescription: b.metaDescription || '',
+        metaKeywords: b.metaKeywords || '',
         status: b.status,
       })),
     })
@@ -91,6 +94,9 @@ export async function POST(request) {
       headings: Array.isArray(body?.headings) ? body.headings : [],
       contentHtml: body?.contentHtml || '',
       plainText: body?.plainText || '',
+      metaTitle: body?.metaTitle?.trim() || '',
+      metaDescription: body?.metaDescription?.trim() || '',
+      metaKeywords: body?.metaKeywords?.trim() || '',
       status: body?.status === 'draft' ? 'draft' : 'published',
       updatedBy: user.email || 'admin',
     })

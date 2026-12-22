@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react'
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import { Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom'
 import Header from './components/Header'
 import RouteSeoHead from './components/RouteSeoHead'
 import Hero from './components/Hero'
-import { getDomainSchoolId } from './utils/portalDomain'
+import { getDomainSchoolId, resolveCanonicalPortalUrl } from './utils/portalDomain'
 import { useSchoolId } from './hooks/useSchoolId'
 
 const AdminApp = lazy(() => import('./admin/AdminApp'))
@@ -185,19 +185,44 @@ function Home() {
   )
 }
 
+function LegacyHtmlBlogRedirect() {
+  const { pathname, search, hash } = useLocation()
+  const clean = pathname
+    .replace(/\/blog\.html$/i, '/blogs')
+    .replace(/\/blog\/([^/]+)\.html$/i, '/blogs/$1')
+  return <Navigate to={`${clean}${search}${hash}`} replace />
+}
+
 export default function App() {
   const location = useLocation()
+  const navigate = useNavigate()
   const [displayLocation, setDisplayLocation] = useState(location)
   const [progress, setProgress] = useState(0)
   const [isTransitioning, setIsTransitioning] = useState(false)
 
   const displayLocationRef = useRef(displayLocation)
   const domainSchoolId = getDomainSchoolId()
+  const canonicalRedirectUrl = resolveCanonicalPortalUrl(
+    location.pathname,
+    location.search,
+    location.hash
+  )
+
+  useEffect(() => {
+    if (!canonicalRedirectUrl) return
+    if (/^https?:\/\//i.test(canonicalRedirectUrl)) {
+      window.location.replace(canonicalRedirectUrl)
+    } else {
+      navigate(canonicalRedirectUrl, { replace: true })
+    }
+  }, [canonicalRedirectUrl, navigate])
+
   const isAdminRoute =
     displayLocation.pathname.startsWith('/admin') ||
     displayLocation.pathname.startsWith('/media-vault')
 
   useEffect(() => {
+    if (canonicalRedirectUrl) return
     const prevPath = displayLocationRef.current.pathname
     const nextPath = location.pathname
 
@@ -239,7 +264,11 @@ export default function App() {
       setDisplayLocation(location)
       displayLocationRef.current = location
     }
-  }, [location])
+  }, [location, canonicalRedirectUrl])
+
+  if (canonicalRedirectUrl) {
+    return null
+  }
 
   return (
     <>
@@ -304,6 +333,8 @@ export default function App() {
               <Route path="/editorials" element={<SchoolEditorials />} />
               <Route path="/blogs" element={<SchoolBlogListing />} />
               <Route path="/blogs/:slug" element={<SchoolBlogDetail />} />
+              <Route path="/blog.html" element={<Navigate to="/blogs" replace />} />
+              <Route path="/blog/:slugHtml" element={<LegacyHtmlBlogRedirect />} />
               <Route path="/knowledge-centre" element={<SchoolKnowledgeCentre />} />
               <Route path="/knowledge-centre/:topicSlug" element={<SchoolKnowledgeCentre />} />
               <Route path="/disclosures" element={<Disclosures />} />
@@ -355,6 +386,8 @@ export default function App() {
           <Route path="/school/:schoolId/editorials" element={<SchoolEditorials />} />
           <Route path="/school/:schoolId/blogs" element={<SchoolBlogListing />} />
           <Route path="/school/:schoolId/blogs/:slug" element={<SchoolBlogDetail />} />
+          <Route path="/school/:schoolId/blog.html" element={<LegacyHtmlBlogRedirect />} />
+          <Route path="/school/:schoolId/blog/:slugHtml" element={<LegacyHtmlBlogRedirect />} />
           <Route path="/school/:schoolId/knowledge-centre" element={<SchoolKnowledgeCentre />} />
           <Route path="/school/:schoolId/knowledge-centre/:topicSlug" element={<SchoolKnowledgeCentre />} />
           <Route path="/school/:schoolId/disclosures" element={<Disclosures />} />

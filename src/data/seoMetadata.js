@@ -3,6 +3,7 @@
  * DLPS Sahibabad, and DLWS Greater Noida.
  * Kept strictly separated per website portal under Workspace Rule 1.
  */
+import { getBlogBySlug } from './schools/blogsData.js'
 
 export const masterRouteMetadata = {
   '/': {
@@ -388,7 +389,7 @@ export const dlwsRouteMetadata = {
       'edunext parent login, student portal login, school email login, dlf world school links, parent resources',
   },
   '/school/dlf-greater-noida/blogs': {
-    title: 'Blogs and Insights | DLF World School',
+    title: 'Blogs and Insights | DLF World School | Greater Noida',
     description:
       'Read parenting, admissions and school life insights from DLF World School, Greater Noida on learning, growth and student success.',
     keywords:
@@ -456,7 +457,17 @@ export function resolveSchoolRouteMetadata(pathname, knowledgeCentreTopicMeta = 
     return dlpsRouteMetadata['/school/dlf-sahibabad/holistic-learning']
   }
   if (cleanPath.startsWith('/school/dlf-sahibabad/blogs/')) {
-    return dlpsRouteMetadata['/school/dlf-sahibabad/blogs']
+    const slug = cleanPath.slice('/school/dlf-sahibabad/blogs/'.length)
+    const blog = getBlogBySlug('dlf-sahibabad', slug)
+    const listingMeta = dlpsRouteMetadata['/school/dlf-sahibabad/blogs']
+    if (blog && (blog.metaTitle || blog.metaDescription || blog.metaKeywords)) {
+      return {
+        title: blog.metaTitle || blog.title || listingMeta.title,
+        description: blog.metaDescription || blog.excerpt || listingMeta.description,
+        keywords: blog.metaKeywords || listingMeta.keywords,
+      }
+    }
+    return listingMeta
   }
   if (cleanPath.startsWith('/school/dlf-sahibabad')) {
     return dlpsRouteMetadata['/school/dlf-sahibabad']
@@ -469,7 +480,17 @@ export function resolveSchoolRouteMetadata(pathname, knowledgeCentreTopicMeta = 
     return dlwsRouteMetadata['/school/dlf-greater-noida/holistic-learning']
   }
   if (cleanPath.startsWith('/school/dlf-greater-noida/blogs/')) {
-    return dlwsRouteMetadata['/school/dlf-greater-noida/blogs']
+    const slug = cleanPath.slice('/school/dlf-greater-noida/blogs/'.length)
+    const blog = getBlogBySlug('dlf-greater-noida', slug)
+    const listingMeta = dlwsRouteMetadata['/school/dlf-greater-noida/blogs']
+    if (blog && (blog.metaTitle || blog.metaDescription || blog.metaKeywords)) {
+      return {
+        title: blog.metaTitle || blog.title || listingMeta.title,
+        description: blog.metaDescription || blog.excerpt || listingMeta.description,
+        keywords: blog.metaKeywords || listingMeta.keywords,
+      }
+    }
+    return listingMeta
   }
   if (cleanPath.startsWith('/school/dlf-greater-noida')) {
     return dlwsRouteMetadata['/school/dlf-greater-noida']

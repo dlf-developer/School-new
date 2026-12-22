@@ -346,9 +346,9 @@ export default function CommonPages() {
           <span className={`text-xs uppercase tracking-widest font-extrabold ${isGreaterNoida ? 'text-brand-purpleVibrant bg-brand-purpleDeep/5 border-brand-purpleDeep/10' : 'text-brand-greenVibrant bg-brand-greenDeep/5 border-brand-greenDeep/10'} px-3 py-1.5 rounded-full border inline-block font-inter`}>
             {isSahibabad ? 'Sahibabad Campus' : isGreaterNoida ? 'Greater Noida Campus' : 'Reach Out'}
           </span>
-          <h2 className={`font-serif text-4xl sm:text-5xl font-bold ${isGreaterNoida ? 'text-brand-purpleDeep' : 'text-brand-greenDeep'} tracking-tight`}>
+          <h1 className={`font-serif text-4xl sm:text-5xl font-bold ${isGreaterNoida ? 'text-brand-purpleDeep' : 'text-brand-greenDeep'} tracking-tight`}>
             {isSahibabad ? 'Contact DLF Public School' : isGreaterNoida ? 'Contact DLF World School' : 'Contact Us'}
-          </h2>
+          </h1>
           <div className="w-12 h-[2px] bg-brand-gold mx-auto"></div>
           <p className="text-sm text-brand-muted leading-relaxed font-inter">
             {isSahibabad 

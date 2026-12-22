@@ -95,11 +95,11 @@ export default function SchoolHolistic() {
             >
               School Life & Wings
             </span>
-            <h2
+            <h1
               className={`font-serif text-3xl sm:text-4xl font-bold text-${theme.primary}`}
             >
-              Student Life
-            </h2>
+              {sectionTitles[activeSub] || "Student Life"}
+            </h1>
             <p className="text-xs sm:text-sm text-brand-muted mt-1 font-inter font-medium">
               At DLF Schools, physical stamina, scholastic inquiry, and artistic
               expression are sculpted equally to nurture well-rounded global

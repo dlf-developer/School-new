@@ -74,6 +74,21 @@ const BlogPostSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    metaTitle: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    metaDescription: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    metaKeywords: {
+      type: String,
+      default: '',
+      trim: true,
+    },
     status: {
       type: String,
       default: 'published',
