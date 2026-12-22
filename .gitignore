@@ -44,3 +44,10 @@ dist-ssr
 Content/
 .next/
 dlf-next/.next/
+dlf-next/storage/
+
+# Environment & server deployment scripts
+.env
+.env.*
+!.env.example
+deploy.sh
