@@ -19,6 +19,12 @@ const nextConfig = {
       ...config.resolve.alias,
       'react-router-dom': path.resolve(__dirname, 'src/lib/router-compat.jsx'),
     };
+    // Per-site SEO files (src/seo/<site>/*.txt|*.xml) are imported as plain strings.
+    config.module.rules.push({
+      test: /\.(txt|xml)$/i,
+      include: path.resolve(__dirname, 'src/seo'),
+      type: 'asset/source',
+    });
     return config;
   },
 };

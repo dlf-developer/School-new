@@ -1,0 +1,4391 @@
+{
+  "site": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "School",
+        "@id": "https://www.dlws.edu.in/#school",
+        "name": "DLF World School",
+        "alternateName": [
+          "Darbari Lal Foundation World School",
+          "DLWS"
+        ],
+        "url": "https://www.dlws.edu.in/",
+        "logo": "https://www.dlws.edu.in/media/dlws-logo.webp",
+        "image": "https://www.dlws.edu.in/media/images/dlf-crest.webp",
+        "description": "CBSE-affiliated, co-educational school in Sector Zeta-1, Greater Noida, offering classes from Pre-KG to Class XII.",
+        "foundingDate": "2014-04-01",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "CBSE Affiliation Number",
+          "value": "2133208"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "HS-31, Sector Zeta-1",
+          "addressLocality": "Greater Noida",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201308",
+          "addressCountry": "IN"
+        },
+        "telephone": "+91-9910966700",
+        "email": "contact@dlws.edu.in",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "admissions",
+            "telephone": "+91-9958855700",
+            "email": "admission@dlws.edu.in"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "reception",
+            "telephone": "+91-9910966700",
+            "email": "contact@dlws.edu.in"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "transport",
+            "telephone": "+91-9289915700",
+            "email": "transport@dlws.edu.in"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "fees and accounts",
+            "telephone": "+91-9310106856",
+            "email": "accounts@dlws.edu.in"
+          }
+        ],
+        "parentOrganization": {
+          "@type": "EducationalOrganization",
+          "@id": "https://dlfoundation.co.in/#organization",
+          "name": "Darbari Lal Foundation",
+          "url": "https://dlfoundation.co.in/"
+        },
+        "sameAs": [
+          "https://www.facebook.com/dlwsgn",
+          "https://www.instagram.com/dlfworldschool/",
+          "https://twitter.com/DlfGreaterNoida",
+          "https://www.linkedin.com/company/darbari-lal-foundation-world-school",
+          "https://youtube.com/channel/UCNhBwOlJJAP0PXPv1VKQWVA"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.dlws.edu.in/#website",
+        "url": "https://www.dlws.edu.in/",
+        "name": "DLF World School",
+        "publisher": {
+          "@id": "https://www.dlws.edu.in/#school"
+        },
+        "inLanguage": "en-IN"
+      }
+    ]
+  },
+  "pages": {
+    "/": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/#webpage",
+          "url": "https://www.dlws.edu.in/",
+          "name": "DLF World School, Greater Noida",
+          "description": "Overview of the school",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          }
+        }
+      ]
+    },
+    "/admissions": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/admissions#webpage",
+          "url": "https://www.dlws.edu.in/admissions",
+          "name": "Admissions",
+          "description": "Enquiry form, fee structure, admission process and scholarships",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/admissions#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/admissions#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Admissions",
+              "item": "https://www.dlws.edu.in/admissions"
+            }
+          ]
+        }
+      ]
+    },
+    "/blogs": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://www.dlws.edu.in/blogs#webpage",
+          "url": "https://www.dlws.edu.in/blogs",
+          "name": "All blogs",
+          "description": "Articles on choosing schools, admissions and campus facilities",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "All blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            }
+          ]
+        }
+      ]
+    },
+    "/campus": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/campus#webpage",
+          "url": "https://www.dlws.edu.in/campus",
+          "name": "Our Campus",
+          "description": "5-acre campus, facilities, safety and transport",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/campus#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/campus#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Our Campus",
+              "item": "https://www.dlws.edu.in/campus"
+            }
+          ]
+        }
+      ]
+    },
+    "/contact": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ContactPage",
+          "@id": "https://www.dlws.edu.in/contact#webpage",
+          "url": "https://www.dlws.edu.in/contact",
+          "name": "Contact",
+          "description": "Address, map and department phone numbers and emails",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/contact#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/contact#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Contact",
+              "item": "https://www.dlws.edu.in/contact"
+            }
+          ]
+        }
+      ]
+    },
+    "/curriculum": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/curriculum#webpage",
+          "url": "https://www.dlws.edu.in/curriculum",
+          "name": "Curriculum",
+          "description": "CBSE and NEP 2020 aligned curriculum, skill education and senior streams",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/curriculum#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/curriculum#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Curriculum",
+              "item": "https://www.dlws.edu.in/curriculum"
+            }
+          ]
+        }
+      ]
+    },
+    "/curriculum/academic-results": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/curriculum/academic-results#webpage",
+          "url": "https://www.dlws.edu.in/curriculum/academic-results",
+          "name": "Academic Results",
+          "description": "CBSE board results and toppers",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/curriculum/academic-results#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/curriculum/academic-results#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Curriculum",
+              "item": "https://www.dlws.edu.in/curriculum"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Academic Results",
+              "item": "https://www.dlws.edu.in/curriculum/academic-results"
+            }
+          ]
+        }
+      ]
+    },
+    "/disclosures": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/disclosures#webpage",
+          "url": "https://www.dlws.edu.in/disclosures",
+          "name": "Mandatory Disclosures",
+          "description": "CBSE disclosure page",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/disclosures#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/disclosures#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Mandatory Disclosures",
+              "item": "https://www.dlws.edu.in/disclosures"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/performing-arts": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/holistic-learning/performing-arts#webpage",
+          "url": "https://www.dlws.edu.in/holistic-learning/performing-arts",
+          "name": "Performing Arts",
+          "description": "Dance, music and theatre",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/holistic-learning/performing-arts#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/holistic-learning/performing-arts#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Performing Arts",
+              "item": "https://www.dlws.edu.in/holistic-learning/performing-arts"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/scholastic": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/holistic-learning/scholastic#webpage",
+          "url": "https://www.dlws.edu.in/holistic-learning/scholastic",
+          "name": "Labs and Library",
+          "description": "Learning spaces",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/holistic-learning/scholastic#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/holistic-learning/scholastic#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Labs and Library",
+              "item": "https://www.dlws.edu.in/holistic-learning/scholastic"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/school-excursions": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/holistic-learning/school-excursions#webpage",
+          "url": "https://www.dlws.edu.in/holistic-learning/school-excursions",
+          "name": "School Excursions",
+          "description": "Educational trips",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/holistic-learning/school-excursions#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/holistic-learning/school-excursions#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "School Excursions",
+              "item": "https://www.dlws.edu.in/holistic-learning/school-excursions"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/sports-development": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/holistic-learning/sports-development#webpage",
+          "url": "https://www.dlws.edu.in/holistic-learning/sports-development",
+          "name": "Sports Development",
+          "description": "Sports and athletic facilities",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/holistic-learning/sports-development#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/holistic-learning/sports-development#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Sports Development",
+              "item": "https://www.dlws.edu.in/holistic-learning/sports-development"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/student-achievements": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/holistic-learning/student-achievements#webpage",
+          "url": "https://www.dlws.edu.in/holistic-learning/student-achievements",
+          "name": "Student Achievements",
+          "description": "Awards and recognition",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/holistic-learning/student-achievements#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/holistic-learning/student-achievements#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Student Achievements",
+              "item": "https://www.dlws.edu.in/holistic-learning/student-achievements"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/visual-arts": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/holistic-learning/visual-arts#webpage",
+          "url": "https://www.dlws.edu.in/holistic-learning/visual-arts",
+          "name": "Visual Arts",
+          "description": "Art, clay modelling and design studio",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/holistic-learning/visual-arts#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/holistic-learning/visual-arts#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Visual Arts",
+              "item": "https://www.dlws.edu.in/holistic-learning/visual-arts"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre",
+          "name": "Knowledge Centre",
+          "description": "Index of education guides",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/admission-guides": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/admission-guides#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/admission-guides",
+          "name": "Admission Guides",
+          "description": "Choosing and applying to a school in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/admission-guides#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/admission-guides#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Admission Guides",
+              "item": "https://www.dlws.edu.in/knowledge-centre/admission-guides"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/board-exam-hub": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/board-exam-hub#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/board-exam-hub",
+          "name": "Board Exam Hub",
+          "description": "CBSE exam preparation and study tips",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/board-exam-hub#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/board-exam-hub#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Board Exam Hub",
+              "item": "https://www.dlws.edu.in/knowledge-centre/board-exam-hub"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/career-guidance": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/career-guidance#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/career-guidance",
+          "name": "Career Guidance",
+          "description": "Career choices for students and parents",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/career-guidance#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/career-guidance#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Career Guidance",
+              "item": "https://www.dlws.edu.in/knowledge-centre/career-guidance"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/child-development": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/child-development#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/child-development",
+          "name": "Child Development",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/child-development#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/child-development#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Child Development",
+              "item": "https://www.dlws.edu.in/knowledge-centre/child-development"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/education-glossary": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/education-glossary#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/education-glossary",
+          "name": "Education Glossary",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/education-glossary#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/education-glossary#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Education Glossary",
+              "item": "https://www.dlws.edu.in/knowledge-centre/education-glossary"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/education-statistics": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/education-statistics#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/education-statistics",
+          "name": "Education Statistics",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/education-statistics#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/education-statistics#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Education Statistics",
+              "item": "https://www.dlws.edu.in/knowledge-centre/education-statistics"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/learning-methods": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/learning-methods#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/learning-methods",
+          "name": "Learning Methods",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/learning-methods#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/learning-methods#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Learning Methods",
+              "item": "https://www.dlws.edu.in/knowledge-centre/learning-methods"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/parent-guides": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/parent-guides#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/parent-guides",
+          "name": "Parent Guides",
+          "description": "School and child development",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/parent-guides#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/parent-guides#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Parent Guides",
+              "item": "https://www.dlws.edu.in/knowledge-centre/parent-guides"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/research-insights": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/research-insights#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/research-insights",
+          "name": "Research Insights",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/research-insights#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/research-insights#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Research Insights",
+              "item": "https://www.dlws.edu.in/knowledge-centre/research-insights"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/school-comparisons": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/school-comparisons#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/school-comparisons",
+          "name": "School Comparisons",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/school-comparisons#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/school-comparisons#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "School Comparisons",
+              "item": "https://www.dlws.edu.in/knowledge-centre/school-comparisons"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/student-success-stories": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/student-success-stories#webpage",
+          "url": "https://www.dlws.edu.in/knowledge-centre/student-success-stories",
+          "name": "Student Success Stories",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/knowledge-centre/student-success-stories#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/knowledge-centre/student-success-stories#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlws.edu.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Student Success Stories",
+              "item": "https://www.dlws.edu.in/knowledge-centre/student-success-stories"
+            }
+          ]
+        }
+      ]
+    },
+    "/leadership": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/leadership#webpage",
+          "url": "https://www.dlws.edu.in/leadership",
+          "name": "Leadership and Faculty",
+          "description": "School leadership and faculty",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/leadership#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/leadership#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Leadership and Faculty",
+              "item": "https://www.dlws.edu.in/leadership"
+            }
+          ]
+        }
+      ]
+    },
+    "/principal-desk": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/principal-desk#webpage",
+          "url": "https://www.dlws.edu.in/principal-desk",
+          "name": "Principal's Desk",
+          "description": "Message from the school head",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/principal-desk#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/principal-desk#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Principal's Desk",
+              "item": "https://www.dlws.edu.in/principal-desk"
+            }
+          ]
+        }
+      ]
+    },
+    "/useful-links": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/useful-links#webpage",
+          "url": "https://www.dlws.edu.in/useful-links",
+          "name": "Useful Links",
+          "description": "School portals and related links",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/useful-links#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/useful-links#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Useful Links",
+              "item": "https://www.dlws.edu.in/useful-links"
+            }
+          ]
+        }
+      ]
+    },
+    "/virtual-tour": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/virtual-tour#webpage",
+          "url": "https://www.dlws.edu.in/virtual-tour",
+          "name": "Virtual Tour",
+          "description": "Video tour of the campus",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/virtual-tour#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/virtual-tour#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Virtual Tour",
+              "item": "https://www.dlws.edu.in/virtual-tour"
+            }
+          ]
+        }
+      ]
+    },
+    "/blogs/best-cbse-schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-cbse-schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-cbse-schools-in-noida",
+          "name": "Best CBSE Schools in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-cbse-schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-cbse-schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best CBSE Schools in Noida",
+              "item": "https://www.dlws.edu.in/blogs/best-cbse-schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-cbse-schools-in-noida#article",
+          "headline": "Best CBSE Schools in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-cbse-schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-international-school-in-greater-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-international-school-in-greater-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-international-school-in-greater-noida",
+          "name": "Best International School in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-international-school-in-greater-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-international-school-in-greater-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best International School in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/best-international-school-in-greater-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-international-school-in-greater-noida#article",
+          "headline": "Best International School in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-international-school-in-greater-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-international-school-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-international-school-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-international-school-in-noida",
+          "name": "Best International School in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-international-school-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-international-school-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best International School in Noida",
+              "item": "https://www.dlws.edu.in/blogs/best-international-school-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-international-school-in-noida#article",
+          "headline": "Best International School in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-international-school-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-nursery-school-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-nursery-school-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-nursery-school-in-noida",
+          "name": "Best Nursery School in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-nursery-school-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-nursery-school-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Nursery School in Noida",
+              "item": "https://www.dlws.edu.in/blogs/best-nursery-school-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-nursery-school-in-noida#article",
+          "headline": "Best Nursery School in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-nursery-school-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-play-school-in-greater-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-play-school-in-greater-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-play-school-in-greater-noida",
+          "name": "Best Play Schools in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-play-school-in-greater-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-play-school-in-greater-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Play Schools in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/best-play-school-in-greater-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-play-school-in-greater-noida#article",
+          "headline": "Best Play Schools in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-play-school-in-greater-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-play-schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-play-schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-play-schools-in-noida",
+          "name": "Best Play Schools in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-play-schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-play-schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Play Schools in Noida",
+              "item": "https://www.dlws.edu.in/blogs/best-play-schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-play-schools-in-noida#article",
+          "headline": "Best Play Schools in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-play-schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-primary-schools-near-me": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-primary-schools-near-me#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-primary-schools-near-me",
+          "name": "Best Primary Schools Near Me in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-primary-schools-near-me#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-primary-schools-near-me#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Primary Schools Near Me in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/best-primary-schools-near-me"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-primary-schools-near-me#article",
+          "headline": "Best Primary Schools Near Me in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-primary-schools-near-me#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-school-in-greater-noida-west": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-school-in-greater-noida-west#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-school-in-greater-noida-west",
+          "name": "Best School in Greater Noida West",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-school-in-greater-noida-west#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-school-in-greater-noida-west#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best School in Greater Noida West",
+              "item": "https://www.dlws.edu.in/blogs/best-school-in-greater-noida-west"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-school-in-greater-noida-west#article",
+          "headline": "Best School in Greater Noida West",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-school-in-greater-noida-west#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-school-in-noida-extension": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-school-in-noida-extension#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-school-in-noida-extension",
+          "name": "Best School in Noida Extension",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-school-in-noida-extension#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-school-in-noida-extension#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best School in Noida Extension",
+              "item": "https://www.dlws.edu.in/blogs/best-school-in-noida-extension"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-school-in-noida-extension#article",
+          "headline": "Best School in Noida Extension",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-school-in-noida-extension#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-school-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-school-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-school-in-noida",
+          "name": "Best School in Noida: A Parent and Student Guide",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-school-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-school-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best School in Noida: A Parent and Student Guide",
+              "item": "https://www.dlws.edu.in/blogs/best-school-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-school-in-noida#article",
+          "headline": "Best School in Noida: A Parent and Student Guide",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-school-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-around-me": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-around-me#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-schools-around-me",
+          "name": "Best Schools Near Me in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-around-me#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-around-me#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools Near Me in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/best-schools-around-me"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-around-me#article",
+          "headline": "Best Schools Near Me in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-around-me#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-in-greater-noida-west": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-greater-noida-west#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-schools-in-greater-noida-west",
+          "name": "Best Schools in Greater Noida West",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-in-greater-noida-west#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-greater-noida-west#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools in Greater Noida West",
+              "item": "https://www.dlws.edu.in/blogs/best-schools-in-greater-noida-west"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-greater-noida-west#article",
+          "headline": "Best Schools in Greater Noida West",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-in-greater-noida-west#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-in-noida-expressway": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida-expressway#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-schools-in-noida-expressway",
+          "name": "Best Schools in Noida Expressway",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida-expressway#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida-expressway#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools in Noida Expressway",
+              "item": "https://www.dlws.edu.in/blogs/best-schools-in-noida-expressway"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida-expressway#article",
+          "headline": "Best Schools in Noida Expressway",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida-expressway#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-in-noida-extension-with-fee-structure": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida-extension-with-fee-structure#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-schools-in-noida-extension-with-fee-structure",
+          "name": "Best Schools in Noida Extension with Fee",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida-extension-with-fee-structure#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida-extension-with-fee-structure#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools in Noida Extension with Fee",
+              "item": "https://www.dlws.edu.in/blogs/best-schools-in-noida-extension-with-fee-structure"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida-extension-with-fee-structure#article",
+          "headline": "Best Schools in Noida Extension with Fee",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida-extension-with-fee-structure#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-schools-in-noida",
+          "name": "Best Schools in Noida: What Parents Should Look For",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools in Noida: What Parents Should Look For",
+              "item": "https://www.dlws.edu.in/blogs/best-schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida#article",
+          "headline": "Best Schools in Noida: What Parents Should Look For",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-near-by-me": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-near-by-me#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-schools-near-by-me",
+          "name": "Best Schools Near Me: Top Nearby Schools Guide",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-near-by-me#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-near-by-me#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools Near Me: Top Nearby Schools Guide",
+              "item": "https://www.dlws.edu.in/blogs/best-schools-near-by-me"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-schools-near-by-me#article",
+          "headline": "Best Schools Near Me: Top Nearby Schools Guide",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-schools-near-by-me#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-secondary-schools-in-greater-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/best-secondary-schools-in-greater-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/best-secondary-schools-in-greater-noida",
+          "name": "Best Secondary School in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/best-secondary-schools-in-greater-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/best-secondary-schools-in-greater-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Secondary School in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/best-secondary-schools-in-greater-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/best-secondary-schools-in-greater-noida#article",
+          "headline": "Best Secondary School in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/best-secondary-schools-in-greater-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/cbse-schools-facilities-in-greater-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/cbse-schools-facilities-in-greater-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/cbse-schools-facilities-in-greater-noida",
+          "name": "CBSE Schools Facilities in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/cbse-schools-facilities-in-greater-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/cbse-schools-facilities-in-greater-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "CBSE Schools Facilities in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/cbse-schools-facilities-in-greater-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/cbse-schools-facilities-in-greater-noida#article",
+          "headline": "CBSE Schools Facilities in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/cbse-schools-facilities-in-greater-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/cbse-schools-in-greater-noida-west": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/cbse-schools-in-greater-noida-west#webpage",
+          "url": "https://www.dlws.edu.in/blogs/cbse-schools-in-greater-noida-west",
+          "name": "Top CBSE Schools in Greater Noida West",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/cbse-schools-in-greater-noida-west#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/cbse-schools-in-greater-noida-west#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top CBSE Schools in Greater Noida West",
+              "item": "https://www.dlws.edu.in/blogs/cbse-schools-in-greater-noida-west"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/cbse-schools-in-greater-noida-west#article",
+          "headline": "Top CBSE Schools in Greater Noida West",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/cbse-schools-in-greater-noida-west#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/cbse-schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/cbse-schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/cbse-schools-in-noida",
+          "name": "CBSE Schools in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/cbse-schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/cbse-schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "CBSE Schools in Noida",
+              "item": "https://www.dlws.edu.in/blogs/cbse-schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/cbse-schools-in-noida#article",
+          "headline": "CBSE Schools in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/cbse-schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/choosing-the-right-educational-path-for-your-child": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/choosing-the-right-educational-path-for-your-child#webpage",
+          "url": "https://www.dlws.edu.in/blogs/choosing-the-right-educational-path-for-your-child",
+          "name": "How to Choose the Best Education Path for Your Child",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/choosing-the-right-educational-path-for-your-child#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/choosing-the-right-educational-path-for-your-child#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "How to Choose the Best Education Path for Your Child",
+              "item": "https://www.dlws.edu.in/blogs/choosing-the-right-educational-path-for-your-child"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/choosing-the-right-educational-path-for-your-child#article",
+          "headline": "How to Choose the Best Education Path for Your Child",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/choosing-the-right-educational-path-for-your-child#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/cricket-turf-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/cricket-turf-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/cricket-turf-in-noida",
+          "name": "Cricket Turf in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/cricket-turf-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/cricket-turf-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Cricket Turf in Noida",
+              "item": "https://www.dlws.edu.in/blogs/cricket-turf-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/cricket-turf-in-noida#article",
+          "headline": "Cricket Turf in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/cricket-turf-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/football-turf-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/football-turf-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/football-turf-in-noida",
+          "name": "Football Turf in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/football-turf-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/football-turf-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Football Turf in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/football-turf-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/football-turf-in-noida#article",
+          "headline": "Football Turf in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/football-turf-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/good-schools-in-noida-extension": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/good-schools-in-noida-extension#webpage",
+          "url": "https://www.dlws.edu.in/blogs/good-schools-in-noida-extension",
+          "name": "Good Schools in Noida Extension",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/good-schools-in-noida-extension#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/good-schools-in-noida-extension#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Good Schools in Noida Extension",
+              "item": "https://www.dlws.edu.in/blogs/good-schools-in-noida-extension"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/good-schools-in-noida-extension#article",
+          "headline": "Good Schools in Noida Extension",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/good-schools-in-noida-extension#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/international-schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/international-schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/international-schools-in-noida",
+          "name": "International Schools in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/international-schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/international-schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "International Schools in Noida",
+              "item": "https://www.dlws.edu.in/blogs/international-schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/international-schools-in-noida#article",
+          "headline": "International Schools in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/international-schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/list-of-schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/list-of-schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/list-of-schools-in-noida",
+          "name": "List of Schools in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/list-of-schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/list-of-schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "List of Schools in Noida",
+              "item": "https://www.dlws.edu.in/blogs/list-of-schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/list-of-schools-in-noida#article",
+          "headline": "List of Schools in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/list-of-schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/nursery-admission-in-greater-noida-west": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida-west#webpage",
+          "url": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida-west",
+          "name": "Nursery Admission in Greater Noida West Guide",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida-west#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida-west#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Nursery Admission in Greater Noida West Guide",
+              "item": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida-west"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida-west#article",
+          "headline": "Nursery Admission in Greater Noida West Guide",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida-west#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/nursery-admission-in-greater-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida",
+          "name": "Nursery Admission in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Nursery Admission in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida#article",
+          "headline": "Nursery Admission in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/nursery-admission-in-greater-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/parent-guide-schools-near-paramount-golf-foreste": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/parent-guide-schools-near-paramount-golf-foreste#webpage",
+          "url": "https://www.dlws.edu.in/blogs/parent-guide-schools-near-paramount-golf-foreste",
+          "name": "Parent Guide to Schools Near Paramount Golf Foreste",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/parent-guide-schools-near-paramount-golf-foreste#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/parent-guide-schools-near-paramount-golf-foreste#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Parent Guide to Schools Near Paramount Golf Foreste",
+              "item": "https://www.dlws.edu.in/blogs/parent-guide-schools-near-paramount-golf-foreste"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/parent-guide-schools-near-paramount-golf-foreste#article",
+          "headline": "Parent Guide to Schools Near Paramount Golf Foreste",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/parent-guide-schools-near-paramount-golf-foreste#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/pre-nursery-school": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/pre-nursery-school#webpage",
+          "url": "https://www.dlws.edu.in/blogs/pre-nursery-school",
+          "name": "Pre Nursery School in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/pre-nursery-school#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/pre-nursery-school#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Pre Nursery School in Noida",
+              "item": "https://www.dlws.edu.in/blogs/pre-nursery-school"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/pre-nursery-school#article",
+          "headline": "Pre Nursery School in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/pre-nursery-school#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/pre-schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/pre-schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/pre-schools-in-noida",
+          "name": "Best Pre Schools in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/pre-schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/pre-schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Pre Schools in Noida",
+              "item": "https://www.dlws.edu.in/blogs/pre-schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/pre-schools-in-noida#article",
+          "headline": "Best Pre Schools in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/pre-schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/private-schools-near-me": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/private-schools-near-me#webpage",
+          "url": "https://www.dlws.edu.in/blogs/private-schools-near-me",
+          "name": "Private Schools Near Me in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/private-schools-near-me#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/private-schools-near-me#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Private Schools Near Me in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/private-schools-near-me"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/private-schools-near-me#article",
+          "headline": "Private Schools Near Me in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/private-schools-near-me#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/school-admission-process-in-greater-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/school-admission-process-in-greater-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/school-admission-process-in-greater-noida",
+          "name": "School Admission Process in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/school-admission-process-in-greater-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/school-admission-process-in-greater-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "School Admission Process in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/school-admission-process-in-greater-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/school-admission-process-in-greater-noida#article",
+          "headline": "School Admission Process in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/school-admission-process-in-greater-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/school-fee-structure-by-board-in-greater-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/school-fee-structure-by-board-in-greater-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/school-fee-structure-by-board-in-greater-noida",
+          "name": "School Fee Structure by Board in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/school-fee-structure-by-board-in-greater-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/school-fee-structure-by-board-in-greater-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "School Fee Structure by Board in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/school-fee-structure-by-board-in-greater-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/school-fee-structure-by-board-in-greater-noida#article",
+          "headline": "School Fee Structure by Board in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/school-fee-structure-by-board-in-greater-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/schools-in-greater-noida-west-sector-1": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west-sector-1#webpage",
+          "url": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west-sector-1",
+          "name": "Schools in Greater Noida West Sector 1",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west-sector-1#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west-sector-1#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Schools in Greater Noida West Sector 1",
+              "item": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west-sector-1"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west-sector-1#article",
+          "headline": "Schools in Greater Noida West Sector 1",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west-sector-1#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/schools-in-greater-noida-west": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west#webpage",
+          "url": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west",
+          "name": "Schools in Greater Noida West",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Schools in Greater Noida West",
+              "item": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west#article",
+          "headline": "Schools in Greater Noida West",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-west#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/schools-in-greater-noida-with-fee-structure": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-with-fee-structure#webpage",
+          "url": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-with-fee-structure",
+          "name": "Schools in Greater Noida with Fee Structure",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-with-fee-structure#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-with-fee-structure#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Schools in Greater Noida with Fee Structure",
+              "item": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-with-fee-structure"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-with-fee-structure#article",
+          "headline": "Schools in Greater Noida with Fee Structure",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-greater-noida-with-fee-structure#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/schools-in-noida-expressway": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-noida-expressway#webpage",
+          "url": "https://www.dlws.edu.in/blogs/schools-in-noida-expressway",
+          "name": "Schools in Noida Expressway",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-noida-expressway#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-noida-expressway#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Schools in Noida Expressway",
+              "item": "https://www.dlws.edu.in/blogs/schools-in-noida-expressway"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-noida-expressway#article",
+          "headline": "Schools in Noida Expressway",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-noida-expressway#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/schools-in-noida-extension": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-noida-extension#webpage",
+          "url": "https://www.dlws.edu.in/blogs/schools-in-noida-extension",
+          "name": "Schools in Noida Extension",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-noida-extension#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-noida-extension#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Schools in Noida Extension",
+              "item": "https://www.dlws.edu.in/blogs/schools-in-noida-extension"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-noida-extension#article",
+          "headline": "Schools in Noida Extension",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-noida-extension#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/schools-in-noida",
+          "name": "Schools in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Schools in Noida",
+              "item": "https://www.dlws.edu.in/blogs/schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/schools-in-noida#article",
+          "headline": "Schools in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/schools-near-me": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/schools-near-me#webpage",
+          "url": "https://www.dlws.edu.in/blogs/schools-near-me",
+          "name": "Schools Near Me: Find Top Nearby Schools",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-near-me#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/schools-near-me#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Schools Near Me: Find Top Nearby Schools",
+              "item": "https://www.dlws.edu.in/blogs/schools-near-me"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/schools-near-me#article",
+          "headline": "Schools Near Me: Find Top Nearby Schools",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/schools-near-me#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/senior-secondary-schools-in-greater-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/senior-secondary-schools-in-greater-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/senior-secondary-schools-in-greater-noida",
+          "name": "Senior Secondary Schools in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/senior-secondary-schools-in-greater-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/senior-secondary-schools-in-greater-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Senior Secondary Schools in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/senior-secondary-schools-in-greater-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/senior-secondary-schools-in-greater-noida#article",
+          "headline": "Senior Secondary Schools in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/senior-secondary-schools-in-greater-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-10-schools-in-greater": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/top-10-schools-in-greater#webpage",
+          "url": "https://www.dlws.edu.in/blogs/top-10-schools-in-greater",
+          "name": "Top 10 Schools in Greater Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/top-10-schools-in-greater#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/top-10-schools-in-greater#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top 10 Schools in Greater Noida",
+              "item": "https://www.dlws.edu.in/blogs/top-10-schools-in-greater"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/top-10-schools-in-greater#article",
+          "headline": "Top 10 Schools in Greater Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/top-10-schools-in-greater#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-20-schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/top-20-schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/top-20-schools-in-noida",
+          "name": "Top 20 Schools in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/top-20-schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/top-20-schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top 20 Schools in Noida",
+              "item": "https://www.dlws.edu.in/blogs/top-20-schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/top-20-schools-in-noida#article",
+          "headline": "Top 20 Schools in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/top-20-schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-5-cbse-schools": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/top-5-cbse-schools#webpage",
+          "url": "https://www.dlws.edu.in/blogs/top-5-cbse-schools",
+          "name": "Top 5 CBSE Schools in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/top-5-cbse-schools#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/top-5-cbse-schools#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top 5 CBSE Schools in Noida",
+              "item": "https://www.dlws.edu.in/blogs/top-5-cbse-schools"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/top-5-cbse-schools#article",
+          "headline": "Top 5 CBSE Schools in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/top-5-cbse-schools#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-5-schools-in-noida-extension": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida-extension#webpage",
+          "url": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida-extension",
+          "name": "Top 5 Schools in Noida Extension",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida-extension#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida-extension#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top 5 Schools in Noida Extension",
+              "item": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida-extension"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida-extension#article",
+          "headline": "Top 5 Schools in Noida Extension",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida-extension#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-5-schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida",
+          "name": "Top 5 Schools in Noida for Quality Education",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top 5 Schools in Noida for Quality Education",
+              "item": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida#article",
+          "headline": "Top 5 Schools in Noida for Quality Education",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/top-5-schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-schools-in-greater-noida-west": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-in-greater-noida-west#webpage",
+          "url": "https://www.dlws.edu.in/blogs/top-schools-in-greater-noida-west",
+          "name": "Top Schools in Greater Noida West",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/top-schools-in-greater-noida-west#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-in-greater-noida-west#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top Schools in Greater Noida West",
+              "item": "https://www.dlws.edu.in/blogs/top-schools-in-greater-noida-west"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-in-greater-noida-west#article",
+          "headline": "Top Schools in Greater Noida West",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/top-schools-in-greater-noida-west#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-schools-in-noida-extension": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-in-noida-extension#webpage",
+          "url": "https://www.dlws.edu.in/blogs/top-schools-in-noida-extension",
+          "name": "Top Schools in Noida Extension",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/top-schools-in-noida-extension#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-in-noida-extension#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top Schools in Noida Extension",
+              "item": "https://www.dlws.edu.in/blogs/top-schools-in-noida-extension"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-in-noida-extension#article",
+          "headline": "Top Schools in Noida Extension",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/top-schools-in-noida-extension#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-schools-in-noida": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-in-noida#webpage",
+          "url": "https://www.dlws.edu.in/blogs/top-schools-in-noida",
+          "name": "Top Schools in Noida",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/top-schools-in-noida#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-in-noida#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top Schools in Noida",
+              "item": "https://www.dlws.edu.in/blogs/top-schools-in-noida"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-in-noida#article",
+          "headline": "Top Schools in Noida",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/top-schools-in-noida#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-schools-near-me": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-near-me#webpage",
+          "url": "https://www.dlws.edu.in/blogs/top-schools-near-me",
+          "name": "Top Schools Near Me in Noida Extension",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlws.edu.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlws.edu.in/blogs/top-schools-near-me#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-near-me#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlws.edu.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlws.edu.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top Schools Near Me in Noida Extension",
+              "item": "https://www.dlws.edu.in/blogs/top-schools-near-me"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlws.edu.in/blogs/top-schools-near-me#article",
+          "headline": "Top Schools Near Me in Noida Extension",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlws.edu.in/blogs/top-schools-near-me#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlws.edu.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    }
+  }
+}

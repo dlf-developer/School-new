@@ -1,5 +1,7 @@
 import './globals.css'
+import { headers } from 'next/headers'
 import AppShell from '@/components/AppShell'
+import { getPageSchemas } from '@/seo'
 
 export const metadata = {
   title: 'DLF Public School, Ghaziabad | Redefining Education',
@@ -11,10 +13,21 @@ export const metadata = {
   },
 }
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const requestHeaders = await headers()
+  const host = (requestHeaders.get('host') || '').split(':')[0].toLowerCase()
+  const schemas = getPageSchemas(host, requestHeaders.get('x-seo-path'))
+
   return (
     <html lang="en" className="scroll-smooth">
       <head>
+        {schemas.map((schema, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
+          />
+        ))}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
