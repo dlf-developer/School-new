@@ -1,0 +1,3632 @@
+{
+  "site": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "School",
+        "@id": "https://www.dlps.co.in/#school",
+        "name": "DLF Public School",
+        "alternateName": "DLPS",
+        "url": "https://www.dlps.co.in/",
+        "logo": "https://www.dlps.co.in/media/images/dlf-crest.webp",
+        "description": "Co-educational school in Sahibabad, Ghaziabad, offering Pre-Nursery to Class XII with a CBSE curriculum and a Cambridge Pathway.",
+        "foundingDate": "1996",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Sector-II, Rajendra Nagar, Sahibabad",
+          "addressLocality": "Ghaziabad",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201005",
+          "addressCountry": "IN"
+        },
+        "telephone": "+91-8130971400",
+        "email": "contactus@dlps.co.in",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "admissions",
+            "telephone": "+91-9818166400",
+            "email": "admission@dlps.co.in"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "reception",
+            "telephone": "+91-8130971400",
+            "email": "contactus@dlps.co.in"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "transport",
+            "telephone": "+91-9311386400",
+            "email": "transport@dlps.co.in"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "fees and accounts",
+            "telephone": "+91-9311387400",
+            "email": "accounts@dlps.co.in"
+          }
+        ],
+        "parentOrganization": {
+          "@type": "EducationalOrganization",
+          "@id": "https://dlfoundation.co.in/#organization",
+          "name": "Darbari Lal Foundation",
+          "url": "https://dlfoundation.co.in/"
+        },
+        "sameAs": [
+          "https://www.facebook.com/dlfps/",
+          "https://www.instagram.com/dlfpublicschool/",
+          "https://twitter.com/DLFPS1996",
+          "https://www.linkedin.com/company/dlfps"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.dlps.co.in/#website",
+        "url": "https://www.dlps.co.in/",
+        "name": "DLF Public School",
+        "publisher": {
+          "@id": "https://www.dlps.co.in/#school"
+        },
+        "inLanguage": "en-IN"
+      }
+    ]
+  },
+  "pages": {
+    "/": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/#webpage",
+          "url": "https://www.dlps.co.in/",
+          "name": "DLF Public School, Sahibabad",
+          "description": "DLF Public School, among the best schools in Ghaziabad, offers a CBSE curriculum and modern facilities for students from Pre-Nursery to Class XII.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          }
+        }
+      ]
+    },
+    "/admissions": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/admissions#webpage",
+          "url": "https://www.dlps.co.in/admissions",
+          "name": "Admissions",
+          "description": "Looking for admission in Ghaziabad schools? Fill DLF Public School's enquiry form to secure your child's future with top-quality CBSE education.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/admissions#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/admissions#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Admissions",
+              "item": "https://www.dlps.co.in/admissions"
+            }
+          ]
+        }
+      ]
+    },
+    "/blogs": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://www.dlps.co.in/blogs#webpage",
+          "url": "https://www.dlps.co.in/blogs",
+          "name": "Blogs and Insights",
+          "description": "Blog articles from DLF Public School, Sahibabad on schools, admissions and student life.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs and Insights",
+              "item": "https://www.dlps.co.in/blogs"
+            }
+          ]
+        }
+      ]
+    },
+    "/campus": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/campus#webpage",
+          "url": "https://www.dlps.co.in/campus",
+          "name": "Our Campus",
+          "description": "Tour the DLF Public School campus in Sahibabad, Ghaziabad: inspiring learning spaces, facilities and a visual portfolio of school life.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/campus#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/campus#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Our Campus",
+              "item": "https://www.dlps.co.in/campus"
+            }
+          ]
+        }
+      ]
+    },
+    "/contact": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ContactPage",
+          "@id": "https://www.dlps.co.in/contact#webpage",
+          "url": "https://www.dlps.co.in/contact",
+          "name": "Contact DLF Public School",
+          "description": "Contact DLF Public School, Sector-II, Rajendra Nagar, Sahibabad. Call +91-8130971400 or email contactus@dlps.co.in for admissions.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/contact#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/contact#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Contact DLF Public School",
+              "item": "https://www.dlps.co.in/contact"
+            }
+          ]
+        }
+      ]
+    },
+    "/curriculum/academic-results": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/curriculum/academic-results#webpage",
+          "url": "https://www.dlps.co.in/curriculum/academic-results",
+          "name": "Academic Results",
+          "description": "See the board exam toppers and results of DLF Public School, Sahibabad, a record of consistent academic excellence year after year.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/curriculum/academic-results#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/curriculum/academic-results#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Academic Results",
+              "item": "https://www.dlps.co.in/curriculum/academic-results"
+            }
+          ]
+        }
+      ]
+    },
+    "/curriculum/cambridge": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/curriculum/cambridge#webpage",
+          "url": "https://www.dlps.co.in/curriculum/cambridge",
+          "name": "Cambridge Pathway",
+          "description": "DLF Public School, Sahibabad offers the Cambridge Pathway, an internationally recognised curriculum for future-ready global leaders.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/curriculum/cambridge#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/curriculum/cambridge#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Cambridge Pathway",
+              "item": "https://www.dlps.co.in/curriculum/cambridge"
+            }
+          ]
+        }
+      ]
+    },
+    "/curriculum/cbse": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/curriculum/cbse#webpage",
+          "url": "https://www.dlps.co.in/curriculum/cbse",
+          "name": "CBSE Curriculum",
+          "description": "CBSE-affiliated curriculum at DLF Public School, Sahibabad, with clear academic progression and a strong skill core for every stage.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/curriculum/cbse#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/curriculum/cbse#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "CBSE Curriculum",
+              "item": "https://www.dlps.co.in/curriculum/cbse"
+            }
+          ]
+        }
+      ]
+    },
+    "/disclosures": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/disclosures#webpage",
+          "url": "https://www.dlps.co.in/disclosures",
+          "name": "Mandatory Public Disclosures",
+          "description": "CBSE mandatory public disclosure documents of DLF Public School, Sahibabad.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/disclosures#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/disclosures#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Mandatory Public Disclosures",
+              "item": "https://www.dlps.co.in/disclosures"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/performing-arts": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/holistic-learning/performing-arts#webpage",
+          "url": "https://www.dlps.co.in/holistic-learning/performing-arts",
+          "name": "Performing Arts",
+          "description": "Dance, music, theatre and stagecraft at DLF Public School, Sahibabad help students build confidence, creativity and artistic expression.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/holistic-learning/performing-arts#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/holistic-learning/performing-arts#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Performing Arts",
+              "item": "https://www.dlps.co.in/holistic-learning/performing-arts"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/scholastic": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/holistic-learning/scholastic#webpage",
+          "url": "https://www.dlps.co.in/holistic-learning/scholastic",
+          "name": "Labs and Library",
+          "description": "Scholastic learning spaces, labs and a library at DLF Public School, Sahibabad support inquiry, research and a love of reading.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/holistic-learning/scholastic#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/holistic-learning/scholastic#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Labs and Library",
+              "item": "https://www.dlps.co.in/holistic-learning/scholastic"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/school-excursions": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/holistic-learning/school-excursions#webpage",
+          "url": "https://www.dlps.co.in/holistic-learning/school-excursions",
+          "name": "School Excursions",
+          "description": "Experiential excursions and learning journeys from DLF Public School, Sahibabad take students beyond classrooms into real-world discovery.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/holistic-learning/school-excursions#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/holistic-learning/school-excursions#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "School Excursions",
+              "item": "https://www.dlps.co.in/holistic-learning/school-excursions"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/sports-development": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/holistic-learning/sports-development#webpage",
+          "url": "https://www.dlps.co.in/holistic-learning/sports-development",
+          "name": "Sports Development",
+          "description": "Athletic facilities and structured sports training at DLF Public School, Sahibabad build stamina, teamwork and champions on and off the field.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/holistic-learning/sports-development#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/holistic-learning/sports-development#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Sports Development",
+              "item": "https://www.dlps.co.in/holistic-learning/sports-development"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/student-achievements": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/holistic-learning/student-achievements#webpage",
+          "url": "https://www.dlps.co.in/holistic-learning/student-achievements",
+          "name": "Student Achievements",
+          "description": "Celebrate the Delfite trailblazers of DLF Public School, Sahibabad: sports podiums, scholastic wins and national and global recognition.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/holistic-learning/student-achievements#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/holistic-learning/student-achievements#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Student Achievements",
+              "item": "https://www.dlps.co.in/holistic-learning/student-achievements"
+            }
+          ]
+        }
+      ]
+    },
+    "/holistic-learning/visual-arts": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/holistic-learning/visual-arts#webpage",
+          "url": "https://www.dlps.co.in/holistic-learning/visual-arts",
+          "name": "Visual Arts and Design Studio",
+          "description": "Visual arts, clay modelling and a design studio at DLF Public School, Sahibabad give students room to create, experiment and express ideas.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/holistic-learning/visual-arts#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/holistic-learning/visual-arts#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Visual Arts and Design Studio",
+              "item": "https://www.dlps.co.in/holistic-learning/visual-arts"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre",
+          "name": "Knowledge Centre",
+          "description": "Explore parent guides, learning methods, child development, career guidance, board exam tips, and educational resources at DLF Public School.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/ai-learning-hub": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/ai-learning-hub#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/ai-learning-hub",
+          "name": "AI Learning Hub",
+          "description": "Learn about artificial intelligence, responsible AI use, AI tools, prompt engineering, digital safety, ethics and future AI careers.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/ai-learning-hub#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/ai-learning-hub#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "AI Learning Hub",
+              "item": "https://www.dlps.co.in/knowledge-centre/ai-learning-hub"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/alumni-stories": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/alumni-stories#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/alumni-stories",
+          "name": "Alumni Stories",
+          "description": "Explore alumni journeys in higher education, professional careers, entrepreneurship, research and public service.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/alumni-stories#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/alumni-stories#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Alumni Stories",
+              "item": "https://www.dlps.co.in/knowledge-centre/alumni-stories"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/board-exam-hub": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/board-exam-hub#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/board-exam-hub",
+          "name": "Board Exam Hub",
+          "description": "Find board exam preparation tips, revision plans, study strategies, sample paper guidance and ways to manage exam stress.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/board-exam-hub#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/board-exam-hub#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Board Exam Hub",
+              "item": "https://www.dlps.co.in/knowledge-centre/board-exam-hub"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/career-guidance": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/career-guidance#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/career-guidance",
+          "name": "Career Guidance",
+          "description": "Explore career options, subject choices, future skills, higher education pathways and practical career planning advice for students.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/career-guidance#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/career-guidance#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Career Guidance",
+              "item": "https://www.dlps.co.in/knowledge-centre/career-guidance"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/child-development": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/child-development#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/child-development",
+          "name": "Child Development",
+          "description": "Explore child development, confidence, communication, emotional intelligence, creativity and practical ways to support healthy growth.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/child-development#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/child-development#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Child Development",
+              "item": "https://www.dlps.co.in/knowledge-centre/child-development"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/education-glossary": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/education-glossary#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/education-glossary",
+          "name": "Education Glossary",
+          "description": "Understand education terms such as CBSE, NEP, STEM, STEAM, SEL and experiential learning through simple definitions and examples.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/education-glossary#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/education-glossary#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Education Glossary",
+              "item": "https://www.dlps.co.in/knowledge-centre/education-glossary"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/education-statistics": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/education-statistics#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/education-statistics",
+          "name": "Education Statistics",
+          "description": "Explore education statistics, CBSE data, digital learning trends, STEM education and student learning indicators with reliable sources.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/education-statistics#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/education-statistics#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Education Statistics",
+              "item": "https://www.dlps.co.in/knowledge-centre/education-statistics"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/faqs": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/faqs#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/faqs",
+          "name": "FAQs",
+          "description": "Find answers to common questions about school admissions, academics, curriculum, fees, transport, facilities, safety and student life.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/faqs#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/faqs#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "FAQs",
+              "item": "https://www.dlps.co.in/knowledge-centre/faqs"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/learning-methods": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/learning-methods#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/learning-methods",
+          "name": "Learning Methods",
+          "description": "Understand experiential, project-based, inquiry-based and activity-based learning, along with STEM, STEAM and digital education.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/learning-methods#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/learning-methods#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Learning Methods",
+              "item": "https://www.dlps.co.in/knowledge-centre/learning-methods"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/parent-guides": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/parent-guides#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/parent-guides",
+          "name": "Parent Guides",
+          "description": "Explore practical parent guides on school selection, study habits, child development, online safety and helping children learn with confidence.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/parent-guides#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/parent-guides#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Parent Guides",
+              "item": "https://www.dlps.co.in/knowledge-centre/parent-guides"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/parent-stories": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/parent-stories#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/parent-stories",
+          "name": "Parent Stories",
+          "description": "Read parent experiences, family journeys, interviews and testimonials about education, student growth and school life at DLPS.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/parent-stories#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/parent-stories#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Parent Stories",
+              "item": "https://www.dlps.co.in/knowledge-centre/parent-stories"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/research-insights": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/research-insights#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/research-insights",
+          "name": "Research and Insights",
+          "description": "Explore education research, learning trends, parent surveys, student perspectives, future skills and evidence-based educational insights.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/research-insights#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/research-insights#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Research and Insights",
+              "item": "https://www.dlps.co.in/knowledge-centre/research-insights"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/resources-downloads": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/resources-downloads#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/resources-downloads",
+          "name": "Resources and Downloads",
+          "description": "Explore educational downloads, admission checklists, parent guides, worksheets, study planners, reading lists and school resources.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/resources-downloads#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/resources-downloads#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Resources and Downloads",
+              "item": "https://www.dlps.co.in/knowledge-centre/resources-downloads"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/school-comparisons": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/school-comparisons#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/school-comparisons",
+          "name": "School Comparisons",
+          "description": "Compare school curricula, teaching approaches, school types and learning environments to make informed education decisions for your child.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/school-comparisons#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/school-comparisons#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "School Comparisons",
+              "item": "https://www.dlps.co.in/knowledge-centre/school-comparisons"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/student-success-stories": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/student-success-stories#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/student-success-stories",
+          "name": "Student Success Stories",
+          "description": "Discover student achievement stories, academic progress, sports accomplishments, innovation projects, leadership and community service.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/student-success-stories#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/student-success-stories#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Student Success Stories",
+              "item": "https://www.dlps.co.in/knowledge-centre/student-success-stories"
+            }
+          ]
+        }
+      ]
+    },
+    "/knowledge-centre/teacher-insights": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/knowledge-centre/teacher-insights#webpage",
+          "url": "https://www.dlps.co.in/knowledge-centre/teacher-insights",
+          "name": "Teacher Insights",
+          "description": "Explore teacher insights on classroom learning, teaching strategies, student engagement, assessment and educational practice.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/knowledge-centre/teacher-insights#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/knowledge-centre/teacher-insights#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Knowledge Centre",
+              "item": "https://www.dlps.co.in/knowledge-centre"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Teacher Insights",
+              "item": "https://www.dlps.co.in/knowledge-centre/teacher-insights"
+            }
+          ]
+        }
+      ]
+    },
+    "/leadership": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/leadership#webpage",
+          "url": "https://www.dlps.co.in/leadership",
+          "name": "Leadership and Faculty",
+          "description": "Meet the leadership of DLF Public School, Sahibabad and the faculty behind it, backed by 160 hours of teacher training every year.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/leadership#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/leadership#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Leadership and Faculty",
+              "item": "https://www.dlps.co.in/leadership"
+            }
+          ]
+        }
+      ]
+    },
+    "/principal-desk": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/principal-desk#webpage",
+          "url": "https://www.dlps.co.in/principal-desk",
+          "name": "Principal's Desk",
+          "description": "Message from the Principal's Desk at DLF Public School, Sahibabad.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/principal-desk#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/principal-desk#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Principal's Desk",
+              "item": "https://www.dlps.co.in/principal-desk"
+            }
+          ]
+        }
+      ]
+    },
+    "/useful-links": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/useful-links#webpage",
+          "url": "https://www.dlps.co.in/useful-links",
+          "name": "Useful Links",
+          "description": "Quick access for DLF Public School families: Edunext parent and student portal, Office 365 email login, assessments and school resources.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/useful-links#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/useful-links#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Useful Links",
+              "item": "https://www.dlps.co.in/useful-links"
+            }
+          ]
+        }
+      ]
+    },
+    "/virtual-tour": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/virtual-tour#webpage",
+          "url": "https://www.dlps.co.in/virtual-tour",
+          "name": "Virtual Tour",
+          "description": "Take a virtual tour of DLF Public School, Sahibabad, Ghaziabad and explore the campus and facilities from home before you visit.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/virtual-tour#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/virtual-tour#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Virtual Tour",
+              "item": "https://www.dlps.co.in/virtual-tour"
+            }
+          ]
+        }
+      ]
+    },
+    "/blogs/a-trusted-destination-for-quality-education-and-values": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/a-trusted-destination-for-quality-education-and-values#webpage",
+          "url": "https://www.dlps.co.in/blogs/a-trusted-destination-for-quality-education-and-values",
+          "name": "A Trusted Destination for Quality Education and Values",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/a-trusted-destination-for-quality-education-and-values#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/a-trusted-destination-for-quality-education-and-values#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "A Trusted Destination for Quality Education and Values",
+              "item": "https://www.dlps.co.in/blogs/a-trusted-destination-for-quality-education-and-values"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/a-trusted-destination-for-quality-education-and-values#article",
+          "headline": "A Trusted Destination for Quality Education and Values",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/a-trusted-destination-for-quality-education-and-values#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-cbse-schools-in-ghaziabad-with-fees": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad-with-fees#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad-with-fees",
+          "name": "Best CBSE Schools in Ghaziabad with Fees",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad-with-fees#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad-with-fees#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best CBSE Schools in Ghaziabad with Fees",
+              "item": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad-with-fees"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad-with-fees#article",
+          "headline": "Best CBSE Schools in Ghaziabad with Fees",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad-with-fees#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-cbse-schools-in-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad",
+          "name": "Best CBSE Schools in Ghaziabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best CBSE Schools in Ghaziabad",
+              "item": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad#article",
+          "headline": "Best CBSE Schools in Ghaziabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-cbse-schools-in-indirapuram": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-indirapuram#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-cbse-schools-in-indirapuram",
+          "name": "Best CBSE Schools in Indirapuram",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-indirapuram#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-indirapuram#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best CBSE Schools in Indirapuram",
+              "item": "https://www.dlps.co.in/blogs/best-cbse-schools-in-indirapuram"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-indirapuram#article",
+          "headline": "Best CBSE Schools in Indirapuram",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-cbse-schools-in-indirapuram#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-international-schools-in-ghaziabad-for-sports": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad-for-sports#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad-for-sports",
+          "name": "Best International Schools in Ghaziabad for Sports",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad-for-sports#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad-for-sports#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best International Schools in Ghaziabad for Sports",
+              "item": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad-for-sports"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad-for-sports#article",
+          "headline": "Best International Schools in Ghaziabad for Sports",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad-for-sports#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-international-schools-in-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad",
+          "name": "Best International Schools in Ghaziabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best International Schools in Ghaziabad",
+              "item": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad#article",
+          "headline": "Best International Schools in Ghaziabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-international-schools-in-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-school-in-ghaziabad-cbse-board": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-school-in-ghaziabad-cbse-board#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-school-in-ghaziabad-cbse-board",
+          "name": "Best School in Ghaziabad CBSE Board",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-school-in-ghaziabad-cbse-board#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-school-in-ghaziabad-cbse-board#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best School in Ghaziabad CBSE Board",
+              "item": "https://www.dlps.co.in/blogs/best-school-in-ghaziabad-cbse-board"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-school-in-ghaziabad-cbse-board#article",
+          "headline": "Best School in Ghaziabad CBSE Board",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-school-in-ghaziabad-cbse-board#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-in-ghaziabad-with-fee-structure": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-ghaziabad-with-fee-structure#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-schools-in-ghaziabad-with-fee-structure",
+          "name": "Best Schools in Ghaziabad with Fee Structure",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-ghaziabad-with-fee-structure#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-ghaziabad-with-fee-structure#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools in Ghaziabad with Fee Structure",
+              "item": "https://www.dlps.co.in/blogs/best-schools-in-ghaziabad-with-fee-structure"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-ghaziabad-with-fee-structure#article",
+          "headline": "Best Schools in Ghaziabad with Fee Structure",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-ghaziabad-with-fee-structure#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-in-indirapuram": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-indirapuram#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-schools-in-indirapuram",
+          "name": "Best Schools in Indirapuram",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-indirapuram#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-indirapuram#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools in Indirapuram",
+              "item": "https://www.dlps.co.in/blogs/best-schools-in-indirapuram"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-indirapuram#article",
+          "headline": "Best Schools in Indirapuram",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-indirapuram#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-in-loni-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-loni-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-schools-in-loni-ghaziabad",
+          "name": "Best Schools in Loni Ghaziabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-loni-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-loni-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools in Loni Ghaziabad",
+              "item": "https://www.dlps.co.in/blogs/best-schools-in-loni-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-loni-ghaziabad#article",
+          "headline": "Best Schools in Loni Ghaziabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-loni-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-in-raj-nagar-extension-for-nurturing-talent": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension-for-nurturing-talent#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension-for-nurturing-talent",
+          "name": "Best Schools in Raj Nagar Extension for Nurturing Talent",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension-for-nurturing-talent#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension-for-nurturing-talent#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools in Raj Nagar Extension for Nurturing Talent",
+              "item": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension-for-nurturing-talent"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension-for-nurturing-talent#article",
+          "headline": "Best Schools in Raj Nagar Extension for Nurturing Talent",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension-for-nurturing-talent#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-in-raj-nagar-extension": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension",
+          "name": "Best Schools in Raj Nagar Extension",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools in Raj Nagar Extension",
+              "item": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension#article",
+          "headline": "Best Schools in Raj Nagar Extension",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-raj-nagar-extension#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/best-schools-in-vaishali": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-vaishali#webpage",
+          "url": "https://www.dlps.co.in/blogs/best-schools-in-vaishali",
+          "name": "Best Schools in Vaishali",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-vaishali#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-vaishali#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Best Schools in Vaishali",
+              "item": "https://www.dlps.co.in/blogs/best-schools-in-vaishali"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/best-schools-in-vaishali#article",
+          "headline": "Best Schools in Vaishali",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/best-schools-in-vaishali#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/cbse-schools-in-indirapuram": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-indirapuram#webpage",
+          "url": "https://www.dlps.co.in/blogs/cbse-schools-in-indirapuram",
+          "name": "Parent-Teacher Partnership: CBSE Schools in Indirapuram",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-indirapuram#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-indirapuram#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Parent-Teacher Partnership: CBSE Schools in Indirapuram",
+              "item": "https://www.dlps.co.in/blogs/cbse-schools-in-indirapuram"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-indirapuram#article",
+          "headline": "Parent-Teacher Partnership: CBSE Schools in Indirapuram",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-indirapuram#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/cbse-schools-in-raj-nagar": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-raj-nagar#webpage",
+          "url": "https://www.dlps.co.in/blogs/cbse-schools-in-raj-nagar",
+          "name": "CBSE Schools in Raj Nagar",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-raj-nagar#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-raj-nagar#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "CBSE Schools in Raj Nagar",
+              "item": "https://www.dlps.co.in/blogs/cbse-schools-in-raj-nagar"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-raj-nagar#article",
+          "headline": "CBSE Schools in Raj Nagar",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-raj-nagar#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/cbse-schools-in-sahibabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-sahibabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/cbse-schools-in-sahibabad",
+          "name": "CBSE Schools in Sahibabad: Board Toppers",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-sahibabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-sahibabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "CBSE Schools in Sahibabad: Board Toppers",
+              "item": "https://www.dlps.co.in/blogs/cbse-schools-in-sahibabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-sahibabad#article",
+          "headline": "CBSE Schools in Sahibabad: Board Toppers",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/cbse-schools-in-sahibabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/cricket-turf-in-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/cricket-turf-in-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/cricket-turf-in-ghaziabad",
+          "name": "Cricket Turf in Ghaziabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/cricket-turf-in-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/cricket-turf-in-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Cricket Turf in Ghaziabad",
+              "item": "https://www.dlps.co.in/blogs/cricket-turf-in-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/cricket-turf-in-ghaziabad#article",
+          "headline": "Cricket Turf in Ghaziabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/cricket-turf-in-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/good-schools-in-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/good-schools-in-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/good-schools-in-ghaziabad",
+          "name": "Good Schools in Ghaziabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/good-schools-in-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/good-schools-in-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Good Schools in Ghaziabad",
+              "item": "https://www.dlps.co.in/blogs/good-schools-in-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/good-schools-in-ghaziabad#article",
+          "headline": "Good Schools in Ghaziabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/good-schools-in-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/list-of-schools-in-indirapuram-vaishali-vasundhara": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-indirapuram-vaishali-vasundhara#webpage",
+          "url": "https://www.dlps.co.in/blogs/list-of-schools-in-indirapuram-vaishali-vasundhara",
+          "name": "Parenting Tips: Schools in Indirapuram, Vaishali and Vasundhara",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-indirapuram-vaishali-vasundhara#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-indirapuram-vaishali-vasundhara#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Parenting Tips: Schools in Indirapuram, Vaishali and Vasundhara",
+              "item": "https://www.dlps.co.in/blogs/list-of-schools-in-indirapuram-vaishali-vasundhara"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-indirapuram-vaishali-vasundhara#article",
+          "headline": "Parenting Tips: Schools in Indirapuram, Vaishali and Vasundhara",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-indirapuram-vaishali-vasundhara#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/list-of-schools-in-sahibabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-sahibabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/list-of-schools-in-sahibabad",
+          "name": "Summer Vacation Activities (List of Schools in Sahibabad)",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-sahibabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-sahibabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Summer Vacation Activities (List of Schools in Sahibabad)",
+              "item": "https://www.dlps.co.in/blogs/list-of-schools-in-sahibabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-sahibabad#article",
+          "headline": "Summer Vacation Activities (List of Schools in Sahibabad)",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-sahibabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/list-of-schools-in-vaishali": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-vaishali#webpage",
+          "url": "https://www.dlps.co.in/blogs/list-of-schools-in-vaishali",
+          "name": "Summer Vacation Spots (List of Schools in Vaishali)",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-vaishali#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-vaishali#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Summer Vacation Spots (List of Schools in Vaishali)",
+              "item": "https://www.dlps.co.in/blogs/list-of-schools-in-vaishali"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-vaishali#article",
+          "headline": "Summer Vacation Spots (List of Schools in Vaishali)",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/list-of-schools-in-vaishali#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/schools-in-indirapuram": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/schools-in-indirapuram#webpage",
+          "url": "https://www.dlps.co.in/blogs/schools-in-indirapuram",
+          "name": "Schools in Indirapuram",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/schools-in-indirapuram#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/schools-in-indirapuram#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Schools in Indirapuram",
+              "item": "https://www.dlps.co.in/blogs/schools-in-indirapuram"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/schools-in-indirapuram#article",
+          "headline": "Schools in Indirapuram",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/schools-in-indirapuram#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/schools-in-raj-nagar": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/schools-in-raj-nagar#webpage",
+          "url": "https://www.dlps.co.in/blogs/schools-in-raj-nagar",
+          "name": "Schools in Raj Nagar",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/schools-in-raj-nagar#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/schools-in-raj-nagar#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Schools in Raj Nagar",
+              "item": "https://www.dlps.co.in/blogs/schools-in-raj-nagar"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/schools-in-raj-nagar#article",
+          "headline": "Schools in Raj Nagar",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/schools-in-raj-nagar#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/schools-in-rajendra-nagar-sahibabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/schools-in-rajendra-nagar-sahibabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/schools-in-rajendra-nagar-sahibabad",
+          "name": "Schools in Rajendra Nagar Sahibabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/schools-in-rajendra-nagar-sahibabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/schools-in-rajendra-nagar-sahibabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Schools in Rajendra Nagar Sahibabad",
+              "item": "https://www.dlps.co.in/blogs/schools-in-rajendra-nagar-sahibabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/schools-in-rajendra-nagar-sahibabad#article",
+          "headline": "Schools in Rajendra Nagar Sahibabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/schools-in-rajendra-nagar-sahibabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-10-schools-in-ghaziabad-list": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad-list#webpage",
+          "url": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad-list",
+          "name": "Top 10 Schools in Ghaziabad List",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad-list#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad-list#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top 10 Schools in Ghaziabad List",
+              "item": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad-list"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad-list#article",
+          "headline": "Top 10 Schools in Ghaziabad List",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad-list#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-10-schools-in-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad",
+          "name": "Top 10 Schools in Ghaziabad: 21st-Century Skills",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top 10 Schools in Ghaziabad: 21st-Century Skills",
+              "item": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad#article",
+          "headline": "Top 10 Schools in Ghaziabad: 21st-Century Skills",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-10-schools-in-loni-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-loni-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/top-10-schools-in-loni-ghaziabad",
+          "name": "Summer Camps (Top 10 Schools in Loni Ghaziabad)",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-loni-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-loni-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Summer Camps (Top 10 Schools in Loni Ghaziabad)",
+              "item": "https://www.dlps.co.in/blogs/top-10-schools-in-loni-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-loni-ghaziabad#article",
+          "headline": "Summer Camps (Top 10 Schools in Loni Ghaziabad)",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-loni-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-10-schools-in-raj-nagar-extension": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-raj-nagar-extension#webpage",
+          "url": "https://www.dlps.co.in/blogs/top-10-schools-in-raj-nagar-extension",
+          "name": "Top 10 Schools in Raj Nagar Extension",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-raj-nagar-extension#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-raj-nagar-extension#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top 10 Schools in Raj Nagar Extension",
+              "item": "https://www.dlps.co.in/blogs/top-10-schools-in-raj-nagar-extension"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-raj-nagar-extension#article",
+          "headline": "Top 10 Schools in Raj Nagar Extension",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/top-10-schools-in-raj-nagar-extension#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-20-schools-in-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/top-20-schools-in-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/top-20-schools-in-ghaziabad",
+          "name": "Top 20 Schools in Ghaziabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/top-20-schools-in-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/top-20-schools-in-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top 20 Schools in Ghaziabad",
+              "item": "https://www.dlps.co.in/blogs/top-20-schools-in-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/top-20-schools-in-ghaziabad#article",
+          "headline": "Top 20 Schools in Ghaziabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/top-20-schools-in-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-5-schools-in-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/top-5-schools-in-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/top-5-schools-in-ghaziabad",
+          "name": "Top 5 Schools in Ghaziabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/top-5-schools-in-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/top-5-schools-in-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top 5 Schools in Ghaziabad",
+              "item": "https://www.dlps.co.in/blogs/top-5-schools-in-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/top-5-schools-in-ghaziabad#article",
+          "headline": "Top 5 Schools in Ghaziabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/top-5-schools-in-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-cbse-schools-in-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/top-cbse-schools-in-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/top-cbse-schools-in-ghaziabad",
+          "name": "Top CBSE Schools in Ghaziabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/top-cbse-schools-in-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/top-cbse-schools-in-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top CBSE Schools in Ghaziabad",
+              "item": "https://www.dlps.co.in/blogs/top-cbse-schools-in-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/top-cbse-schools-in-ghaziabad#article",
+          "headline": "Top CBSE Schools in Ghaziabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/top-cbse-schools-in-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-schools-in-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/top-schools-in-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/top-schools-in-ghaziabad",
+          "name": "Top Schools in Ghaziabad: From Classrooms to Careers",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/top-schools-in-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/top-schools-in-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top Schools in Ghaziabad: From Classrooms to Careers",
+              "item": "https://www.dlps.co.in/blogs/top-schools-in-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/top-schools-in-ghaziabad#article",
+          "headline": "Top Schools in Ghaziabad: From Classrooms to Careers",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/top-schools-in-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-schools-in-sahibabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/top-schools-in-sahibabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/top-schools-in-sahibabad",
+          "name": "Top Schools in Sahibabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/top-schools-in-sahibabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/top-schools-in-sahibabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top Schools in Sahibabad",
+              "item": "https://www.dlps.co.in/blogs/top-schools-in-sahibabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/top-schools-in-sahibabad#article",
+          "headline": "Top Schools in Sahibabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/top-schools-in-sahibabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    },
+    "/blogs/top-senior-secondary-schools-in-ghaziabad": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://www.dlps.co.in/blogs/top-senior-secondary-schools-in-ghaziabad#webpage",
+          "url": "https://www.dlps.co.in/blogs/top-senior-secondary-schools-in-ghaziabad",
+          "name": "Top Senior Secondary Schools in Ghaziabad",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://www.dlps.co.in/#website"
+          },
+          "about": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "breadcrumb": {
+            "@id": "https://www.dlps.co.in/blogs/top-senior-secondary-schools-in-ghaziabad#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.dlps.co.in/blogs/top-senior-secondary-schools-in-ghaziabad#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.dlps.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blogs",
+              "item": "https://www.dlps.co.in/blogs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Top Senior Secondary Schools in Ghaziabad",
+              "item": "https://www.dlps.co.in/blogs/top-senior-secondary-schools-in-ghaziabad"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://www.dlps.co.in/blogs/top-senior-secondary-schools-in-ghaziabad#article",
+          "headline": "Top Senior Secondary Schools in Ghaziabad",
+          "mainEntityOfPage": {
+            "@id": "https://www.dlps.co.in/blogs/top-senior-secondary-schools-in-ghaziabad#webpage"
+          },
+          "author": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "publisher": {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          "inLanguage": "en-IN"
+        }
+      ]
+    }
+  }
+}

@@ -46,6 +46,10 @@ export async function middleware(request) {
     return NextResponse.redirect(adminUrl)
   }
 
+  // Pass the public path on to the root layout so it can add that page's JSON-LD schema
+  const seoHeaders = new Headers(request.headers)
+  seoHeaders.set('x-seo-path', pathname)
+
   // Enforce strict Master vs DLPS vs DLWS domain isolation on live portal hosts
   const host = (request.headers.get('host') || '').split(':')[0].toLowerCase()
   const activePortal = getActivePortal(host)
@@ -77,11 +81,13 @@ export async function middleware(request) {
 
     if (activePortal !== 'master' && isSchoolCleanPath(pathname)) {
       const rewritePath = `/school/${activePortal}${pathname === '/' ? '' : pathname}`
-      return NextResponse.rewrite(new URL(`${rewritePath}${search}`, request.url))
+      return NextResponse.rewrite(new URL(`${rewritePath}${search}`, request.url), {
+        request: { headers: seoHeaders },
+      })
     }
   }
 
-  return NextResponse.next()
+  return NextResponse.next({ request: { headers: seoHeaders } })
 }
 
 export const config = {

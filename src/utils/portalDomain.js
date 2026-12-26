@@ -15,8 +15,8 @@ export const MASTER_HOSTS = new Set([
 export const MASTER_ORIGIN = 'https://dlfoundation.co.in'
 
 export const LIVE_SCHOOL_ORIGINS = {
-  'dlf-sahibabad': 'https://dlps.co.in',
-  'dlf-greater-noida': 'https://dlws.edu.in',
+  'dlf-sahibabad': 'https://www.dlps.co.in',
+  'dlf-greater-noida': 'https://www.dlws.edu.in',
 }
 
 const MASTER_ONLY_EXACT_PATHS = new Set([

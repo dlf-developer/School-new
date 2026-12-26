@@ -8,9 +8,51 @@ import { fileURLToPath } from 'node:url'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
+const SEO_FILES = {
+  '/sitemap.xml': { file: 'sitemap.xml', type: 'application/xml; charset=utf-8' },
+  '/robots.txt': { file: 'robots.txt', type: 'text/plain; charset=utf-8' },
+  '/llms.txt': { file: 'llms.txt', type: 'text/plain; charset=utf-8' },
+}
+
+function resolveSeoSite(req) {
+  const url = new URL(req.url || '/', 'http://localhost')
+  const siteParam = url.searchParams.get('site')
+  if (siteParam && ['dlfgroup', 'dlps', 'dlws'].includes(siteParam)) {
+    return siteParam
+  }
+  const host = String(req.headers.host || '').split(':')[0].toLowerCase()
+  if (host === 'dlps.co.in' || host === 'www.dlps.co.in') return 'dlps'
+  if (host === 'dlws.edu.in' || host === 'www.dlws.edu.in') return 'dlws'
+  return 'dlfgroup'
+}
+
+function dlfSeoFilesPlugin() {
+  const handler = (req, res, next) => {
+    const reqUrl = new URL(req.url || '/', 'http://localhost')
+    const spec = SEO_FILES[reqUrl.pathname]
+    if (!spec) return next()
+    const site = resolveSeoSite(req)
+    const filePath = path.join(__dirname, 'public', 'seo', site, spec.file)
+    if (!fs.existsSync(filePath)) return next()
+    res.setHeader('Content-Type', spec.type)
+    res.setHeader('Cache-Control', 'public, max-age=3600')
+    res.setHeader('Vary', 'Host')
+    res.end(fs.readFileSync(filePath))
+  }
+  return {
+    name: 'dlf-seo-files',
+    configureServer(server) {
+      server.middlewares.use(handler)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(handler)
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), dlfSeoFilesPlugin()],
   server: {
     proxy: {
       '/media': {
