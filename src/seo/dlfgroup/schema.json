@@ -1,0 +1,891 @@
+{
+  "site": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://dlfoundation.co.in/#organization",
+        "name": "Darbari Lal Foundation",
+        "alternateName": "DLF Schools",
+        "url": "https://dlfoundation.co.in/",
+        "logo": "https://dlfoundation.co.in/media/images/dlf-crest.webp",
+        "description": "Darbari Lal Foundation runs DLF Public School, Sahibabad and DLF World School, Greater Noida.",
+        "foundingDate": "1996",
+        "subOrganization": [
+          {
+            "@id": "https://www.dlps.co.in/#school"
+          },
+          {
+            "@id": "https://www.dlws.edu.in/#school"
+          }
+        ]
+      },
+      {
+        "@type": "School",
+        "@id": "https://www.dlps.co.in/#school",
+        "name": "DLF Public School",
+        "url": "https://www.dlps.co.in/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Sector-II, Rajendra Nagar, Sahibabad",
+          "addressLocality": "Ghaziabad",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201005",
+          "addressCountry": "IN"
+        },
+        "telephone": "+91-8130971400",
+        "email": "contactus@dlps.co.in",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "admissions",
+          "telephone": "+91-9818166400",
+          "email": "admission@dlps.co.in"
+        },
+        "parentOrganization": {
+          "@id": "https://dlfoundation.co.in/#organization"
+        }
+      },
+      {
+        "@type": "School",
+        "@id": "https://www.dlws.edu.in/#school",
+        "name": "DLF World School",
+        "alternateName": "Darbari Lal Foundation World School",
+        "url": "https://www.dlws.edu.in/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "HS-31, Sector Zeta-1",
+          "addressLocality": "Greater Noida",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201308",
+          "addressCountry": "IN"
+        },
+        "telephone": "+91-9910966700",
+        "email": "contact@dlws.edu.in",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "admissions",
+          "telephone": "+91-9958855700",
+          "email": "admission@dlws.edu.in"
+        },
+        "parentOrganization": {
+          "@id": "https://dlfoundation.co.in/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dlfoundation.co.in/#website",
+        "url": "https://dlfoundation.co.in/",
+        "name": "Darbari Lal Foundation",
+        "publisher": {
+          "@id": "https://dlfoundation.co.in/#organization"
+        },
+        "inLanguage": "en-IN"
+      }
+    ]
+  },
+  "pages": {
+    "/": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/#webpage",
+          "url": "https://dlfoundation.co.in/",
+          "name": "DLF Schools | Darbari Lal Foundation",
+          "description": "Darbari Lal Foundation runs DLF Public School, Sahibabad and DLF World School, Greater Noida. 30+ years of learning excellence. Admissions 2026-27.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          }
+        }
+      ]
+    },
+    "/admission-enquiry": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/admission-enquiry#webpage",
+          "url": "https://dlfoundation.co.in/admission-enquiry",
+          "name": "Online Admission Enquiry 2026-27",
+          "description": "Start your child's journey with DLF. Fill the online admission enquiry for DLF Public School Sahibabad or DLF World School Greater Noida.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/admission-enquiry#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/admission-enquiry#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Online Admission Enquiry 2026-27",
+              "item": "https://dlfoundation.co.in/admission-enquiry"
+            }
+          ]
+        }
+      ]
+    },
+    "/alumni": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/alumni#webpage",
+          "url": "https://dlfoundation.co.in/alumni",
+          "name": "Alumni Network",
+          "description": "Connect with the DLF alumni community of Delfites worldwide. Reach the Alumni Secretariat for mentorship, reunions and network updates.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/alumni#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/alumni#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Alumni Network",
+              "item": "https://dlfoundation.co.in/alumni"
+            }
+          ]
+        }
+      ]
+    },
+    "/awards": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/awards#webpage",
+          "url": "https://dlfoundation.co.in/awards",
+          "name": "School Awards and Achievements",
+          "description": "See the rankings, sustainability honours and national recognition earned by DLF Schools, including British Council and Wipro Earthian awards.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/awards#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/awards#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "School Awards and Achievements",
+              "item": "https://dlfoundation.co.in/awards"
+            }
+          ]
+        }
+      ]
+    },
+    "/careers": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/careers#webpage",
+          "url": "https://dlfoundation.co.in/careers",
+          "name": "Careers at DLF Schools",
+          "description": "Explore careers and teaching jobs at DLF Public School Sahibabad and DLF World School Greater Noida. Join a thinking school with a soul.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/careers#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/careers#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Careers at DLF Schools",
+              "item": "https://dlfoundation.co.in/careers"
+            }
+          ]
+        }
+      ]
+    },
+    "/contact": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ContactPage",
+          "@id": "https://dlfoundation.co.in/contact#webpage",
+          "url": "https://dlfoundation.co.in/contact",
+          "name": "Contact DLF Schools",
+          "description": "Contact DLF Public School, Sahibabad and DLF World School, Greater Noida for admissions, curriculum and campus queries. Phones, emails, addresses.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/contact#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/contact#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Contact DLF Schools",
+              "item": "https://dlfoundation.co.in/contact"
+            }
+          ]
+        }
+      ]
+    },
+    "/counselling": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/counselling#webpage",
+          "url": "https://dlfoundation.co.in/counselling",
+          "name": "Counselling and Wellness",
+          "description": "Student counselling, emotional wellness and career navigation resources at DLF Schools. Reach the counselling desk for guidance and support.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/counselling#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/counselling#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Counselling and Wellness",
+              "item": "https://dlfoundation.co.in/counselling"
+            }
+          ]
+        }
+      ]
+    },
+    "/management": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/management#webpage",
+          "url": "https://dlfoundation.co.in/management",
+          "name": "Our Management",
+          "description": "Meet the leadership of Darbari Lal Foundation and read the genesis and legacy behind DLF Public School and DLF World School since 1996.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/management#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/management#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Our Management",
+              "item": "https://dlfoundation.co.in/management"
+            }
+          ]
+        }
+      ]
+    },
+    "/mandatory-disclosures": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/mandatory-disclosures#webpage",
+          "url": "https://dlfoundation.co.in/mandatory-disclosures",
+          "name": "CBSE Mandatory Public Disclosures",
+          "description": "Access CBSE mandatory public disclosures, statutory documents, regulatory certificates and trust registration details for DLF Schools.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/mandatory-disclosures#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/mandatory-disclosures#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "CBSE Mandatory Public Disclosures",
+              "item": "https://dlfoundation.co.in/mandatory-disclosures"
+            }
+          ]
+        }
+      ]
+    },
+    "/news": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://dlfoundation.co.in/news#webpage",
+          "url": "https://dlfoundation.co.in/news",
+          "name": "School in News",
+          "description": "Press releases, newspaper coverage and institutional accolades of DLF Public School and DLF World School, together in one media room.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/news#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/news#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "School in News",
+              "item": "https://dlfoundation.co.in/news"
+            }
+          ]
+        }
+      ]
+    },
+    "/parent-partners": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/parent-partners#webpage",
+          "url": "https://dlfoundation.co.in/parent-partners",
+          "name": "Parents as Partners",
+          "description": "At DLF, parents are partners in learning. Explore Cambridge Day, induction sessions and the ways families stay connected with the school.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/parent-partners#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/parent-partners#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Parents as Partners",
+              "item": "https://dlfoundation.co.in/parent-partners"
+            }
+          ]
+        }
+      ]
+    },
+    "/pedagogy": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/pedagogy#webpage",
+          "url": "https://dlfoundation.co.in/pedagogy",
+          "name": "Our Pedagogy",
+          "description": "DLF's stage-wise pedagogy, from Early Years to Senior Years, follows NEP 2020 with experiential, child-centric learning and thoughtful assessment.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/pedagogy#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/pedagogy#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Our Pedagogy",
+              "item": "https://dlfoundation.co.in/pedagogy"
+            }
+          ]
+        }
+      ]
+    },
+    "/pedagogy/early-years": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/pedagogy/early-years#webpage",
+          "url": "https://dlfoundation.co.in/pedagogy/early-years",
+          "name": "Early Years",
+          "description": "Play-based Early Years at DLF follow NEP 2020 and NCF-FS, with storytelling, toy-based discovery and sensory learning for young children.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/pedagogy/early-years#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/pedagogy/early-years#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Our Pedagogy",
+              "item": "https://dlfoundation.co.in/pedagogy"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Early Years",
+              "item": "https://dlfoundation.co.in/pedagogy/early-years"
+            }
+          ]
+        }
+      ]
+    },
+    "/pedagogy/middle-years": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/pedagogy/middle-years#webpage",
+          "url": "https://dlfoundation.co.in/pedagogy/middle-years",
+          "name": "Middle Years",
+          "description": "The Middle Years stage at DLF builds critical thinking, projects and subject depth, preparing students for Class X in line with NEP 2020.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/pedagogy/middle-years#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/pedagogy/middle-years#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Our Pedagogy",
+              "item": "https://dlfoundation.co.in/pedagogy"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Middle Years",
+              "item": "https://dlfoundation.co.in/pedagogy/middle-years"
+            }
+          ]
+        }
+      ]
+    },
+    "/pedagogy/primary-years": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/pedagogy/primary-years#webpage",
+          "url": "https://dlfoundation.co.in/pedagogy/primary-years",
+          "name": "Primary Years",
+          "description": "DLF's Primary Years pedagogy builds literacy, numeracy and curiosity through experiential, activity-based learning in the primary stage.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/pedagogy/primary-years#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/pedagogy/primary-years#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Our Pedagogy",
+              "item": "https://dlfoundation.co.in/pedagogy"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Primary Years",
+              "item": "https://dlfoundation.co.in/pedagogy/primary-years"
+            }
+          ]
+        }
+      ]
+    },
+    "/pedagogy/senior-years": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/pedagogy/senior-years#webpage",
+          "url": "https://dlfoundation.co.in/pedagogy/senior-years",
+          "name": "Senior Years",
+          "description": "DLF's Senior Years prepare students for Class X and XII with strong academics, skill building and career guidance in a supportive setting.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/pedagogy/senior-years#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/pedagogy/senior-years#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Our Pedagogy",
+              "item": "https://dlfoundation.co.in/pedagogy"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Senior Years",
+              "item": "https://dlfoundation.co.in/pedagogy/senior-years"
+            }
+          ]
+        }
+      ]
+    },
+    "/thinking-school": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/thinking-school#webpage",
+          "url": "https://dlfoundation.co.in/thinking-school",
+          "name": "A Thinking School with a Soul",
+          "description": "Discover DLF's Thinking School approach: Thinkrooms, Thinkline questions and values-led learning that teaches children how to think.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/thinking-school#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/thinking-school#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "A Thinking School with a Soul",
+              "item": "https://dlfoundation.co.in/thinking-school"
+            }
+          ]
+        }
+      ]
+    },
+    "/useful-links": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/useful-links#webpage",
+          "url": "https://dlfoundation.co.in/useful-links",
+          "name": "Useful Links and School Portals",
+          "description": "Quick links for DLF families and staff: alumni network, careers, mandatory disclosures, admissions and campus resources in one place.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/useful-links#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/useful-links#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Useful Links and School Portals",
+              "item": "https://dlfoundation.co.in/useful-links"
+            }
+          ]
+        }
+      ]
+    },
+    "/vision-mission": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/vision-mission#webpage",
+          "url": "https://dlfoundation.co.in/vision-mission",
+          "name": "Vision and Mission",
+          "description": "Read the vision and mission of Darbari Lal Foundation: nurturing thinkers with a scientific temperament, strong values and a global outlook.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/vision-mission#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/vision-mission#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Vision and Mission",
+              "item": "https://dlfoundation.co.in/vision-mission"
+            }
+          ]
+        }
+      ]
+    },
+    "/what-sets-us-apart": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://dlfoundation.co.in/what-sets-us-apart#webpage",
+          "url": "https://dlfoundation.co.in/what-sets-us-apart",
+          "name": "What Sets DLF Schools Apart",
+          "description": "Plastic-neutral campus, global exchanges, student enterprise wins and the Happy Fridge: see what makes DLF Schools different.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://dlfoundation.co.in/#website"
+          },
+          "about": {
+            "@id": "https://dlfoundation.co.in/#organization"
+          },
+          "breadcrumb": {
+            "@id": "https://dlfoundation.co.in/what-sets-us-apart#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://dlfoundation.co.in/what-sets-us-apart#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://dlfoundation.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "What Sets DLF Schools Apart",
+              "item": "https://dlfoundation.co.in/what-sets-us-apart"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
