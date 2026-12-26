@@ -3,6 +3,8 @@ import { Fira_Sans } from 'next/font/google'
 import { headers } from 'next/headers'
 import AppShell from '@/components/AppShell'
 import { getPageSchemas, getSeoSite, getSeoSiteKey } from '@/seo'
+import { connectToDatabase } from '@/lib/mongodb'
+import SeoOverride from '@/models/SeoOverride'
 
 const firaSans = Fira_Sans({
   subsets: ['latin'],
@@ -82,21 +84,39 @@ export async function generateMetadata() {
     : null
 
   const rawTitle = pageNode?.name?.trim()
-  const title = rawTitle
-    ? defaults.brandRegex.test(rawTitle)
-      ? rawTitle
-      : `${rawTitle} | ${defaults.shortBrand}`
-    : defaults.title
-
   const rawDesc = pageNode?.description?.trim()
-  const description = rawDesc && rawDesc.length >= 40 ? rawDesc : defaults.description
+  const baseDescription = rawDesc && rawDesc.length >= 40 ? rawDesc : defaults.description
   const canonicalUrl = pageNode?.url || `${defaults.origin}${path === '/' ? '/' : path}`
-  const ogImageUrl = `${defaults.origin}${defaults.ogImage}`
+
+  // Layer optional MongoDB SEO override on top of coworker's bundled schema.json baseline
+  let override = null
+  try {
+    await connectToDatabase()
+    override = await SeoOverride.findOne({ siteKey, path }).lean()
+  } catch {
+    override = null
+  }
+
+  const title = override?.metaTitle?.trim() || (
+    rawTitle
+      ? defaults.brandRegex.test(rawTitle)
+        ? rawTitle
+        : `${rawTitle} | ${defaults.shortBrand}`
+      : defaults.title
+  )
+  const description = override?.metaDescription?.trim() || baseDescription
+  const rawOgImage = override?.ogImage?.trim() || defaults.ogImage
+  const ogImageUrl = /^https?:\/\//i.test(rawOgImage)
+    ? rawOgImage
+    : `${defaults.origin}${rawOgImage.startsWith('/') ? rawOgImage : `/${rawOgImage}`}`
+  const shouldNoIndex = Boolean(override?.noIndex)
+  const keywords = override?.metaKeywords?.trim()
 
   return {
     metadataBase: new URL(defaults.origin),
     title,
     description,
+    ...(keywords ? { keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
     },
@@ -116,8 +136,8 @@ export async function generateMetadata() {
       images: [ogImageUrl],
     },
     robots: {
-      index: true,
-      follow: true,
+      index: !shouldNoIndex,
+      follow: !shouldNoIndex,
     },
     icons: {
       icon: defaults.icon,

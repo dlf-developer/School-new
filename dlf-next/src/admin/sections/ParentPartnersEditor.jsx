@@ -4,86 +4,179 @@ import FieldEditor from '../components/FieldEditor'
 import CardRepeater from '../components/CardRepeater'
 import ImageUrlPicker from '../components/ImageUrlPicker'
 import SaveBar from '../components/SaveBar'
+import AdminModal from '../components/AdminModal'
+import SectionSummaryCard from '../components/SectionSummaryCard'
 import { Handshake, Film } from 'lucide-react'
+import { useFeedback } from '../context/FeedbackContext'
 
 export default function ParentPartnersEditor() {
-  const { global, saveGlobal, resetGlobal } = useSiteData()
+  const { toast, confirm } = useFeedback()
+  const { global, saveGlobal, resetGlobal, setSectionDirty, lastSavedMap } = useSiteData()
   const [parentData, setParentData] = useState(global.parentPartners)
   const [isDirty, setIsDirty] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
+  const [saveError, setSaveError] = useState('')
+  const [lastSavedAt, setLastSavedAt] = useState(lastSavedMap?.['global:parentPartners'] || null)
+  const [isIntroModalOpen, setIsIntroModalOpen] = useState(false)
+  const [introDraft, setIntroDraft] = useState(null)
 
   useEffect(() => {
-    setParentData(global.parentPartners)
-    setIsDirty(false)
-  }, [global.parentPartners])
+    if (!isDirty) {
+      setParentData(global.parentPartners)
+    }
+  }, [global.parentPartners, isDirty])
+
+  useEffect(() => {
+    setSectionDirty('parentPartners', isDirty)
+    return () => setSectionDirty('parentPartners', false)
+  }, [isDirty, setSectionDirty])
 
   const handleFieldChange = (field, value) => {
     setParentData(prev => ({ ...prev, [field]: value }))
     setIsDirty(true)
+    setSaveError('')
   }
 
   const handleUpdatePlaylist = (updatedPlaylist) => {
     setParentData(prev => ({ ...prev, playlist: updatedPlaylist }))
     setIsDirty(true)
+    setSaveError('')
   }
 
   const handleUpdateInitiatives = (updatedInits) => {
     setParentData(prev => ({ ...prev, initiatives: updatedInits }))
     setIsDirty(true)
+    setSaveError('')
   }
 
-  const handleSave = () => {
-    setIsSaving(true)
-    setTimeout(() => {
-      saveGlobal('parentPartners', parentData)
+  const handleSave = async () => {
+    try {
+      setIsSaving(true)
+      setSaveError('')
+      const res = await saveGlobal('parentPartners', parentData)
+      if (res?.data !== undefined) setParentData(res.data)
+      setLastSavedAt(res?.savedAt || new Date())
+      setIsDirty(false)
+      toast.success('Parents as Partners saved.')
+    } catch (err) {
+      setSaveError(err.message || 'Failed to save Parent Partners.')
+      toast.error(err.message || 'Failed to save Parent Partners.')
+    } finally {
       setIsSaving(false)
-      setIsDirty(false)
-    }, 400)
+    }
   }
 
-  const handleReset = () => {
-    if (confirm('Reset Parent Partners section defaults?')) {
-      resetGlobal('parentPartners')
-      setParentData(global.parentPartners)
+  const handleReset = async () => {
+    const ok = await confirm({
+      title: 'Reset Parents as Partners?',
+      message: 'Restore default Parents as Partners content and overwrite current saved data?',
+      confirmLabel: 'Reset Defaults',
+      tone: 'danger',
+    })
+    if (!ok) return
+    try {
+      setIsSaving(true)
+      setSaveError('')
+      const res = await resetGlobal('parentPartners')
+      if (res?.data !== undefined) setParentData(res.data)
+      setLastSavedAt(res?.savedAt || new Date())
       setIsDirty(false)
+      toast.success('Parents as Partners reset to defaults.')
+    } catch (err) {
+      setSaveError(err.message || 'Failed to reset Parent Partners.')
+      toast.error(err.message || 'Failed to reset Parent Partners.')
+    } finally {
+      setIsSaving(false)
     }
   }
 
   return (
     <div className="space-y-6 pb-28">
-      <div className="flex items-center justify-between pb-4 border-b border-gray-800">
+      <div className="flex items-center justify-between pb-4 border-b border-gray-200">
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Handshake className="h-5 w-5 text-brand-gold" />
+          <h2 className="text-xl font-bold text-brand-charcoal flex items-center gap-2">
+            <Handshake className="h-5 w-5 text-brand-greenDeep" />
             Parents as Partners Editor
           </h2>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-brand-muted mt-1">
             Manage page introductions, video playlists, and parent-school initiatives.
           </p>
         </div>
       </div>
 
-      {/* Hero Header */}
-      <div className="bg-[#0c0c14]/80 backdrop-blur-md border border-gray-800 rounded-xl p-6 space-y-4">
-        <h3 className="text-xs font-bold text-brand-gold uppercase tracking-wider mb-2">Intro Content</h3>
-        <FieldEditor
-          label="Hero Title"
-          value={parentData?.heroTitle}
-          onChange={(val) => handleFieldChange('heroTitle', val)}
-          placeholder="e.g. Parents as Partners"
-        />
-        <FieldEditor
-          label="Hero Subtitle / Description"
-          type="textarea"
-          value={parentData?.heroSubtitle}
-          onChange={(val) => handleFieldChange('heroSubtitle', val)}
-          placeholder="Brief intro details..."
-          rows={3}
-        />
-      </div>
+      {/* Hero Header Summary Card */}
+      <SectionSummaryCard
+        title="Intro Content"
+        subtitle="Displayed at the top of the Parents as Partners page."
+        icon={Handshake}
+        actionLabel="Edit Intro"
+        onEdit={() => {
+          setIntroDraft({
+            heroTitle: parentData?.heroTitle || '',
+            heroSubtitle: parentData?.heroSubtitle || '',
+          })
+          setIsIntroModalOpen(true)
+        }}
+        fields={[
+          { label: 'Hero Title', value: parentData?.heroTitle, full: true },
+          { label: 'Subtitle', value: parentData?.heroSubtitle, full: true },
+        ]}
+      />
+
+      <AdminModal
+        isOpen={isIntroModalOpen && introDraft !== null}
+        onClose={() => setIsIntroModalOpen(false)}
+        isDirty={
+          Boolean(introDraft) &&
+          (introDraft.heroTitle !== (parentData?.heroTitle || '') ||
+            introDraft.heroSubtitle !== (parentData?.heroSubtitle || ''))
+        }
+        title="Edit Parents as Partners Intro"
+        size="md"
+        footer={
+          <>
+            <button
+              type="button"
+              onClick={() => setIsIntroModalOpen(false)}
+              className="px-4 py-2 rounded-xl border border-gray-200 bg-white hover:bg-brand-bg text-xs font-semibold text-brand-charcoal cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setParentData((prev) => ({ ...prev, ...introDraft }))
+                setIsDirty(true)
+                setSaveError('')
+                setIsIntroModalOpen(false)
+              }}
+              className="px-5 py-2 rounded-xl bg-brand-greenDeep hover:bg-[#22421e] text-white text-xs font-semibold cursor-pointer"
+            >
+              Apply Changes
+            </button>
+          </>
+        }
+      >
+        {introDraft && (
+          <div className="space-y-4">
+            <FieldEditor
+              label="Hero Title"
+              value={introDraft.heroTitle}
+              onChange={(val) => setIntroDraft((p) => ({ ...p, heroTitle: val }))}
+            />
+            <FieldEditor
+              label="Hero Subtitle / Description"
+              type="textarea"
+              rows={4}
+              value={introDraft.heroSubtitle}
+              onChange={(val) => setIntroDraft((p) => ({ ...p, heroSubtitle: val }))}
+            />
+          </div>
+        )}
+      </AdminModal>
 
       {/* Video Playlist */}
-      <div className="bg-[#0c0c14]/80 backdrop-blur-md border border-gray-800 rounded-xl p-6">
+      <div className="bg-white border border-brand-greenDeep/12 shadow-sm rounded-xl p-6">
         <CardRepeater
           items={parentData?.playlist || []}
           onUpdate={handleUpdatePlaylist}
@@ -100,8 +193,8 @@ export default function ParentPartnersEditor() {
                   placeholder="e.g. Cambridge Day Celebration"
                 />
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold text-gray-300 tracking-wider uppercase flex items-center gap-1.5">
-                    <Film className="h-3.5 w-3.5 text-brand-gold" />
+                  <label className="text-xs font-semibold text-brand-charcoal tracking-wider uppercase flex items-center gap-1.5">
+                    <Film className="h-3.5 w-3.5 text-brand-greenDeep" />
                     Video Filename/URL
                   </label>
                   <input
@@ -109,9 +202,9 @@ export default function ParentPartnersEditor() {
                     value={item.filename || ''}
                     onChange={(e) => updateField('filename', e.target.value)}
                     placeholder="e.g. /Cambridge Day.mp4"
-                    className="w-full bg-[#12121a]/90 text-white border border-gray-800 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-gold/60 focus:ring-1 focus:ring-brand-gold/40 transition-all placeholder-gray-600"
+                    className="w-full bg-white text-brand-charcoal border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-greenDeep focus:ring-2 focus:ring-brand-greenDeep/10 transition-all placeholder:text-brand-muted/70"
                   />
-                  <span className="text-[10px] text-gray-500">Relative name in public folder starting with /</span>
+                  <span className="text-[10px] text-brand-muted">Relative name in public folder starting with /</span>
                 </div>
               </div>
               <FieldEditor
@@ -128,7 +221,7 @@ export default function ParentPartnersEditor() {
       </div>
 
       {/* Initiatives */}
-      <div className="bg-[#0c0c14]/80 backdrop-blur-md border border-gray-800 rounded-xl p-6">
+      <div className="bg-white border border-brand-greenDeep/12 shadow-sm rounded-xl p-6">
         <CardRepeater
           items={parentData?.initiatives || []}
           onUpdate={handleUpdateInitiatives}
@@ -187,6 +280,8 @@ export default function ParentPartnersEditor() {
         onReset={handleReset}
         isDirty={isDirty}
         isSaving={isSaving}
+        error={saveError}
+        lastSavedAt={lastSavedAt}
       />
     </div>
   )

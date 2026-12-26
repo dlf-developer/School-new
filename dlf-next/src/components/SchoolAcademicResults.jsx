@@ -51,7 +51,11 @@ export default function SchoolAcademicResults() {
   const [showGazetteModal, setShowGazetteModal] = useState(false)
   const [selectedPoster, setSelectedPoster] = useState(null)
 
-  const activeBoardResults = isDLWS ? dlwsBoardResults2026 : dlpsBoardResults2026
+  const fallbackBoardResults = isDLWS ? dlwsBoardResults2026 : dlpsBoardResults2026
+  const activeBoardResults =
+    Array.isArray(currentSchool?.boardResults) && currentSchool.boardResults.length > 0
+      ? currentSchool.boardResults
+      : fallbackBoardResults
 
   return (
     <div className="pt-40 sm:pt-44 pb-20 min-h-screen text-brand-charcoal selection:bg-brand-gold/30 relative overflow-hidden font-sans">

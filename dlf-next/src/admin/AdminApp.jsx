@@ -1,8 +1,9 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React, { useState, useEffect, useMemo, useCallback } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import {
+  LayoutDashboard,
   School,
   Megaphone,
   BarChart3,
@@ -15,7 +16,6 @@ import {
   Trophy,
   LogOut,
   ExternalLink,
-  Lock,
   ChevronRight,
   Newspaper,
   Image as ImageIcon,
@@ -26,10 +26,19 @@ import {
   Award,
   FileText,
   FileCheck,
-  Inbox
+  Inbox,
+  Menu,
+  X,
+  AlertCircle,
+  RefreshCw,
+  Settings2,
+  Globe,
 } from 'lucide-react'
 
-// Import all editors
+import { SiteDataProvider, useSiteDataContext } from './context/SiteDataContext'
+import { FeedbackProvider, useFeedback } from './context/FeedbackContext'
+import { isAnyAdminModalOpen } from './components/AdminModal'
+import DashboardOverview from './sections/DashboardOverview'
 import SchoolsEditor from './sections/SchoolsEditor'
 import TickerEditor from './sections/TickerEditor'
 import StatsEditor from './sections/StatsEditor'
@@ -49,136 +58,247 @@ import AchievementsEditor from './sections/AchievementsEditor'
 import BlogsEditor from './sections/BlogsEditor'
 import DisclosuresEditor from './sections/DisclosuresEditor'
 import SubmissionsEditor from './sections/SubmissionsEditor'
+import AcademicResultsEditor from './sections/AcademicResultsEditor'
+import SiteSettingsEditor from './sections/SiteSettingsEditor'
+import SeoManagerEditor from './sections/SeoManagerEditor'
 
-export default function AdminApp() {
-  const navigate = useNavigate()
-  const [activeSection, setActiveSection] = useState('schools')
-  const [user, setUser] = useState(null)
-  const [isVerifying, setIsVerifying] = useState(true)
+const ALL_SECTIONS = [
+  { id: 'dashboard', label: 'Overview', icon: LayoutDashboard, component: DashboardOverview, category: 'Overview' },
+  { id: 'schools', label: 'Branch Schools', icon: School, component: SchoolsEditor, category: 'School Branches' },
+  { id: 'academicResults', label: 'Academic Results', icon: Trophy, component: AcademicResultsEditor, category: 'School Branches' },
+  { id: 'faqs', label: 'FAQs Manager', icon: HelpCircle, component: FaqsEditor, category: 'School Branches' },
+  { id: 'achievements', label: 'Achievements & Winning', icon: Award, component: AchievementsEditor, category: 'School Branches' },
+  { id: 'blogs', label: 'School Blogs', icon: FileText, component: BlogsEditor, category: 'School Branches' },
+  { id: 'disclosures', label: 'Statutory Disclosures', icon: FileCheck, component: DisclosuresEditor, category: 'School Branches' },
+  { id: 'submissions', label: 'Counselling Inbox', icon: Inbox, component: SubmissionsEditor, category: 'School Branches' },
+  { id: 'thinkingSchool', label: 'Thinking School', icon: Brain, component: ThinkingSchoolEditor, category: 'Master Pages', masterOnly: true },
+  { id: 'visionMission', label: 'Vision & Mission', icon: Target, component: VisionMissionEditor, category: 'Master Pages', masterOnly: true },
+  { id: 'parentPartners', label: 'Parent Partners', icon: Handshake, component: ParentPartnersEditor, category: 'Master Pages', masterOnly: true },
+  { id: 'awards', label: 'Master Awards', icon: Trophy, component: AwardsEditor, category: 'Master Pages', masterOnly: true },
+  { id: 'news', label: 'News & Press', icon: Newspaper, component: NewsEditor, category: 'Master Pages', masterOnly: true },
+  { id: 'management', label: 'Management Team', icon: Users2, component: ManagementEditor, category: 'Shared Sections', masterOnly: true },
+  { id: 'pillars', label: 'Pillars (Apart)', icon: Columns, component: PillarsEditor, category: 'Shared Sections', masterOnly: true },
+  { id: 'stats', label: 'Key Statistics', icon: BarChart3, component: StatsEditor, category: 'Shared Sections', masterOnly: true },
+  { id: 'ticker', label: 'Marquee Ticker', icon: Megaphone, component: TickerEditor, category: 'Shared Sections', masterOnly: true },
+  { id: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote, component: TestimonialsEditor, category: 'Shared Sections', masterOnly: true },
+  { id: 'videoTestimonials', label: 'Video Testimonials', icon: Video, component: VideoTestimonialsEditor, category: 'Shared Sections', masterOnly: true },
+  { id: 'mediaLibrary', label: 'Media Library', icon: ImageIcon, component: MediaLibraryEditor, category: 'Assets' },
+  { id: 'siteSettings', label: 'Site Settings', icon: Settings2, component: SiteSettingsEditor, category: 'System' },
+  { id: 'seoManager', label: 'SEO Manager', icon: Globe, component: SeoManagerEditor, category: 'System' },
+  { id: 'accountSecurity', label: 'Account & Security', icon: ShieldCheck, component: AccountSecurityEditor, category: 'System' },
+]
 
-  // Real Backend Auth Guard
-  useEffect(() => {
-    fetch('/api/auth/me')
-      .then(res => {
-        if (!res.ok) {
-          navigate('/admin/login')
-        } else {
-          return res.json()
-        }
-      })
-      .then(data => {
-        if (data?.user) {
-          setUser(data.user)
-        }
-      })
-      .catch(() => {
-        navigate('/admin/login')
-      })
-      .finally(() => {
-        setIsVerifying(false)
-      })
-  }, [navigate])
+const CATEGORY_ORDER = ['Overview', 'School Branches', 'Master Pages', 'Shared Sections', 'Assets', 'System']
 
-  const handleLogout = async () => {
-    try {
-      await fetch('/api/auth/logout', { method: 'POST' })
-    } catch {
-      // Proceed even if request fails
-    }
-    navigate('/admin/login')
-  }
+function getScopeLabel(user) {
+  if (!user || user.role === 'superadmin' || user.schoolScope === 'all') return 'All Sites'
+  if (user.schoolScope === 'dlf-sahibabad') return 'DLPS Only'
+  if (user.schoolScope === 'dlf-greater-noida') return 'DLWS Only'
+  if (user.schoolScope === 'master') return 'Master Only'
+  return user.schoolScope
+}
+
+function AdminWorkspace({ user }) {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const { confirm } = useFeedback()
+  const {
+    isLoading: isDataLoading,
+    loadError,
+    hasFetched,
+    hasUnsavedChanges,
+    setSectionDirty,
+    refresh,
+  } = useSiteDataContext()
 
   const isBranchScopedEditor =
     user?.role !== 'superadmin' &&
     ['dlf-sahibabad', 'dlf-greater-noida'].includes(user?.schoolScope)
 
-  const sections = [
-    { id: 'schools', label: 'Branch Schools', icon: School, component: SchoolsEditor, category: 'School Branches' },
-    { id: 'faqs', label: 'FAQs Manager', icon: HelpCircle, component: FaqsEditor, category: 'School Branches' },
-    { id: 'achievements', label: 'Achievements & Winning', icon: Award, component: AchievementsEditor, category: 'School Branches' },
-    { id: 'blogs', label: 'School Blogs', icon: FileText, component: BlogsEditor, category: 'School Branches' },
-    { id: 'disclosures', label: 'Statutory Disclosures', icon: FileCheck, component: DisclosuresEditor, category: 'School Branches' },
-    { id: 'submissions', label: 'Counselling Inbox', icon: Inbox, component: SubmissionsEditor, category: 'School Branches' },
-    { id: 'thinkingSchool', label: 'Thinking School', icon: Brain, component: ThinkingSchoolEditor, category: 'Master Pages', masterOnly: true },
-    { id: 'visionMission', label: 'Vision & Mission', icon: Target, component: VisionMissionEditor, category: 'Master Pages', masterOnly: true },
-    { id: 'parentPartners', label: 'Parent Partners', icon: Handshake, component: ParentPartnersEditor, category: 'Master Pages', masterOnly: true },
-    { id: 'awards', label: 'Master Awards', icon: Trophy, component: AwardsEditor, category: 'Master Pages', masterOnly: true },
-    { id: 'news', label: 'News & Press', icon: Newspaper, component: NewsEditor, category: 'Master Pages', masterOnly: true },
-    { id: 'management', label: 'Management Team', icon: Users2, component: ManagementEditor, category: 'Shared Sections', masterOnly: true },
-    { id: 'pillars', label: 'Pillars (Apart)', icon: Columns, component: PillarsEditor, category: 'Shared Sections', masterOnly: true },
-    { id: 'stats', label: 'Key Statistics', icon: BarChart3, component: StatsEditor, category: 'Shared Sections', masterOnly: true },
-    { id: 'ticker', label: 'Marquee Ticker', icon: Megaphone, component: TickerEditor, category: 'Shared Sections', masterOnly: true },
-    { id: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote, component: TestimonialsEditor, category: 'Shared Sections', masterOnly: true },
-    { id: 'videoTestimonials', label: 'Video Testimonials', icon: Video, component: VideoTestimonialsEditor, category: 'Shared Sections', masterOnly: true },
-    { id: 'mediaLibrary', label: 'Media Library', icon: ImageIcon, component: MediaLibraryEditor, category: 'Assets' },
-    { id: 'accountSecurity', label: 'Account & Security', icon: ShieldCheck, component: AccountSecurityEditor, category: 'System' }
-  ].filter((sec) => !(isBranchScopedEditor && sec.masterOnly))
-
-  const ActiveComponent = sections.find(s => s.id === activeSection)?.component || SchoolsEditor
-  const categories = ['School Branches', 'Master Pages', 'Shared Sections', 'Assets', 'System'].filter(
-    (cat) => sections.some((s) => s.category === cat)
+  const sections = useMemo(
+    () => ALL_SECTIONS.filter((sec) => !(isBranchScopedEditor && sec.masterOnly)),
+    [isBranchScopedEditor]
   )
 
-  if (isVerifying) {
-    return (
-      <div className="min-h-screen bg-[#07070c] flex items-center justify-center text-gray-400 font-sans">
-        <div className="flex items-center gap-3">
-          <div className="w-5 h-5 border-2 border-brand-gold border-t-transparent rounded-full animate-spin"></div>
-          <span className="text-xs uppercase tracking-widest font-semibold">Verifying Secure Admin Session...</span>
-        </div>
-      </div>
-    )
-  }
+  const categories = useMemo(
+    () => CATEGORY_ORDER.filter((cat) => sections.some((s) => s.category === cat)),
+    [sections]
+  )
+
+  const tabParam = searchParams.get('tab')
+  const [activeSection, setActiveSection] = useState(() => {
+    if (tabParam && sections.some((s) => s.id === tabParam)) return tabParam
+    return sections[0]?.id || 'schools'
+  })
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+
+  // Validate URL ?tab= against allowed RBAC sections on initial load or query change
+  useEffect(() => {
+    if (!tabParam) return
+    const allowed = sections.find((s) => s.id === tabParam)
+    if (allowed) {
+      setActiveSection((prev) => (prev === allowed.id ? prev : allowed.id))
+    } else {
+      const fallback = sections[0]?.id || 'schools'
+      setActiveSection(fallback)
+      router.replace(`/admin?tab=${fallback}`, { scroll: false })
+    }
+  }, [tabParam, sections, router])
+
+  // Warn before closing or reloading browser tab with unsaved changes
+  useEffect(() => {
+    if (!hasUnsavedChanges) return
+    const handleBeforeUnload = (e) => {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+    window.addEventListener('beforeunload', handleBeforeUnload)
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload)
+  }, [hasUnsavedChanges])
+
+  // Global Cmd/Ctrl + S shortcut -> dispatch to active SaveBar (only when no modal is open)
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+        if (isAnyAdminModalOpen()) return
+        e.preventDefault()
+        window.dispatchEvent(new CustomEvent('dlf-admin-save'))
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
+  const handleLogout = useCallback(async () => {
+    if (hasUnsavedChanges) {
+      const ok = await confirm({
+        title: 'Unsaved Changes',
+        message: 'You have unsaved changes. Sign out and discard them?',
+        confirmLabel: 'Sign Out',
+        cancelLabel: 'Stay Here',
+        tone: 'danger',
+      })
+      if (!ok) return
+    }
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' })
+    } catch {
+      // Proceed even if request fails
+    }
+    router.push('/admin/login')
+  }, [hasUnsavedChanges, confirm, router])
+
+  const handleSelectSection = useCallback(
+    async (id) => {
+      if (id === activeSection) {
+        setIsSidebarOpen(false)
+        return
+      }
+      if (hasUnsavedChanges) {
+        const ok = await confirm({
+          title: 'Discard Unsaved Changes?',
+          message: 'You have unsaved changes in this section. Switch tabs and discard them?',
+          confirmLabel: 'Discard & Switch',
+          cancelLabel: 'Keep Editing',
+          tone: 'danger',
+        })
+        if (!ok) {
+          setIsSidebarOpen(false)
+          return
+        }
+      }
+      setSectionDirty(activeSection, false)
+      setActiveSection(id)
+      setIsSidebarOpen(false)
+      router.replace(`/admin?tab=${id}`, { scroll: false })
+    },
+    [activeSection, hasUnsavedChanges, confirm, setSectionDirty, router]
+  )
+
+  const activeMeta = sections.find((s) => s.id === activeSection) || sections[0]
+  const ActiveComponent = activeMeta?.component || SchoolsEditor
 
   return (
-    <div className="min-h-screen bg-[#07070c] text-white flex font-sans select-none overflow-hidden">
-      {/* Sidebar Navigation */}
-      <aside className="w-64 bg-[#0a0a10] border-r border-gray-800/80 flex flex-col fixed h-screen z-30 shrink-0">
-        {/* Brand/Logo Area */}
-        <div className="p-6 border-b border-gray-800/80 flex items-center gap-3">
-          <div className="h-8 w-8 rounded-lg bg-gradient-to-r from-brand-gold to-yellow-600 flex items-center justify-center text-black font-bold">
-            D
+    <div className="min-h-screen bg-brand-bg text-brand-charcoal flex font-sans">
+      {/* Mobile Drawer Backdrop */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 bg-brand-charcoal/40 z-30 lg:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+
+      {/* Forest Green Sidebar matching DLF Schools Header/Footer Identity */}
+      <aside
+        className={`w-68 max-w-[82vw] lg:w-64 bg-brand-greenDeep text-white flex flex-col fixed inset-y-0 left-0 z-40 shadow-xl transition-transform duration-200 ease-out lg:translate-x-0 ${
+          isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        {/* Crest & Brand Identity */}
+        <div className="p-5 border-b border-white/10 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="h-10 w-10 rounded-xl bg-white shadow-sm flex items-center justify-center p-1 shrink-0">
+              <img
+                src="/media/images/dlf-crest.webp"
+                alt="DLF Schools Crest"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="min-w-0">
+              <h1 className="text-sm font-bold tracking-tight text-white truncate">
+                DLF Schools Admin
+              </h1>
+              <p className="text-[11px] text-brand-goldlight font-medium truncate">
+                Darbari Lal Foundation
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-sm font-bold tracking-tight text-white flex items-center gap-1.5">
-              DLF CMS <span className="text-[10px] bg-brand-gold/15 text-brand-gold px-1.5 py-0.5 rounded border border-brand-gold/30">Next.js</span>
-            </h1>
-            <p className="text-[10px] text-emerald-400 font-semibold uppercase tracking-widest mt-0.5 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              MongoDB Active
-            </p>
-          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsSidebarOpen(false)}
+            aria-label="Close navigation"
+            className="lg:hidden p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/10 cursor-pointer"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
 
-        {/* Navigation items by category */}
-        <nav className="flex-1 px-4 py-6 overflow-y-auto space-y-6 scrollbar-thin">
-          {categories.map(catName => (
-            <div key={catName} className="space-y-1.5">
-              <span className="text-[10px] font-bold text-gray-600 uppercase tracking-widest px-3">
+        {/* Categorized Navigation */}
+        <nav className="flex-1 px-3 py-5 overflow-y-auto space-y-5 no-scrollbar">
+          {categories.map((catName) => (
+            <div key={catName} className="space-y-1">
+              <span className="block text-[11px] font-semibold text-white/60 px-3 mb-1">
                 {catName}
               </span>
-              <div className="space-y-1">
+              <div className="space-y-0.5">
                 {sections
-                  .filter(s => s.category === catName)
-                  .map(s => {
+                  .filter((s) => s.category === catName)
+                  .map((s) => {
                     const Icon = s.icon
                     const isActive = activeSection === s.id
                     return (
                       <button
                         key={s.id}
-                        onClick={() => setActiveSection(s.id)}
-                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold tracking-wide transition-all group ${
+                        onClick={() => handleSelectSection(s.id)}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           isActive
-                            ? 'bg-brand-gold/10 border border-brand-gold/40 text-brand-gold shadow-[0_0_12px_rgba(197,155,39,0.1)]'
-                            : 'border border-transparent text-gray-400 hover:text-gray-200 hover:bg-gray-800/40'
+                            ? 'bg-white text-brand-greenDeep shadow-sm'
+                            : 'text-white/85 hover:text-white hover:bg-white/10'
                         }`}
                         type="button"
                       >
-                        <span className="flex items-center gap-2.5">
-                          <Icon className={`h-4 w-4 transition-colors ${isActive ? 'text-brand-gold' : 'text-gray-500 group-hover:text-gray-400'}`} />
-                          {s.label}
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <Icon
+                            className={`h-4 w-4 shrink-0 ${
+                              isActive ? 'text-brand-greenDeep' : 'text-white/65'
+                            }`}
+                          />
+                          <span className="truncate">{s.label}</span>
                         </span>
-                        <ChevronRight className={`h-3 w-3 transition-transform ${isActive ? 'text-brand-gold translate-x-0.5' : 'text-transparent group-hover:text-gray-600'}`} />
+                        {isActive && (
+                          <ChevronRight className="h-3.5 w-3.5 text-brand-greenDeep shrink-0" />
+                        )}
                       </button>
                     )
                   })}
@@ -187,18 +307,20 @@ export default function AdminApp() {
           ))}
         </nav>
 
-        {/* Sidebar Footer Controls */}
-        <div className="p-4 border-t border-gray-800/80 space-y-2 bg-[#09090e]">
-          <div className="px-3 py-2 rounded-lg bg-gray-900/80 border border-gray-800/60 mb-2">
-            <p className="text-[10px] text-gray-500 uppercase tracking-wider">Logged in as</p>
-            <p className="text-xs font-semibold text-gray-200 truncate">{user?.email || 'admin@dlfschools.com'}</p>
+        {/* Sidebar Footer */}
+        <div className="p-4 border-t border-white/10 space-y-2 bg-[#22421e]">
+          <div className="px-3 py-2 rounded-xl bg-white/10 border border-white/10">
+            <p className="text-[10px] text-white/65 font-medium">Signed in as</p>
+            <p className="text-xs font-semibold text-white truncate">
+              {user?.email || 'admin@dlfschools.com'}
+            </p>
           </div>
 
           <a
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-2 px-3 rounded-lg bg-black/40 border border-gray-800 text-gray-400 hover:text-white hover:border-gray-700 flex items-center justify-center gap-2 text-[11px] font-semibold tracking-wide transition-all"
+            className="w-full py-2 px-3 rounded-xl bg-brand-gold hover:bg-brand-goldlight text-brand-charcoal flex items-center justify-center gap-2 text-xs font-bold transition-colors"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             Visit Live Site
@@ -206,7 +328,7 @@ export default function AdminApp() {
 
           <button
             onClick={handleLogout}
-            className="w-full py-2 px-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 hover:text-red-300 flex items-center justify-center gap-2 text-[11px] font-semibold tracking-wide transition-all"
+            className="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-red-600 text-white border border-white/15 flex items-center justify-center gap-2 text-xs font-semibold transition-colors cursor-pointer"
             type="button"
           >
             <LogOut className="h-3.5 w-3.5" />
@@ -215,35 +337,140 @@ export default function AdminApp() {
         </div>
       </aside>
 
-      {/* Main Workspace Layout */}
-      <main className="flex-1 ml-64 min-h-screen bg-[#07070c] overflow-y-auto">
-        {/* Workspace Top Header */}
-        <header className="h-16 border-b border-gray-800/60 px-8 flex items-center justify-between sticky top-0 bg-[#07070c]/80 backdrop-blur-md z-20">
-          <div className="flex items-center gap-2 text-xs font-semibold text-gray-400">
-            <span>Administration</span>
-            <ChevronRight className="h-3.5 w-3.5 text-gray-600" />
-            <span className="text-gray-200 uppercase tracking-wider font-bold">
-              {sections.find(s => s.id === activeSection)?.label}
-            </span>
+      {/* Main Content Workspace */}
+      <main className="flex-1 lg:ml-64 min-h-screen bg-brand-bg min-w-0 flex flex-col">
+        {/* Crisp White Top Bar matching public Floating Navbar */}
+        <header className="h-16 border-b border-brand-greenDeep/10 px-4 sm:px-8 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-20 shadow-xs">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsSidebarOpen(true)}
+              aria-label="Open navigation"
+              className="lg:hidden p-2 rounded-xl border border-gray-200 text-brand-charcoal hover:bg-brand-bg cursor-pointer"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+            <div className="flex items-center gap-2 text-xs sm:text-sm min-w-0">
+              <span className="text-brand-muted font-medium hidden sm:inline">
+                {activeMeta?.category || 'Administration'}
+              </span>
+              <ChevronRight className="h-3.5 w-3.5 text-brand-muted/60 hidden sm:inline shrink-0" />
+              <span className="text-brand-greenDeep font-bold truncate">
+                {activeMeta?.label}
+              </span>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-emerald-400 flex items-center gap-1.5 bg-emerald-950/30 border border-emerald-800/40 px-3 py-1.5 rounded-lg font-semibold uppercase tracking-wider">
-              <Database className="h-3.5 w-3.5 text-emerald-400" />
-              Dynamic DB Sync
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-brand-bg border border-gray-200 text-brand-charcoal">
+              {getScopeLabel(user)}
             </span>
-            <span className="text-xs text-gray-400 flex items-center gap-1.5 bg-gray-900 px-3 py-1.5 rounded-lg border border-gray-800 font-semibold uppercase tracking-wider">
-              <Lock className="h-3 w-3 text-brand-gold animate-pulse" />
-              JWT Cookie Guard
-            </span>
+
+            {loadError && !hasFetched ? (
+              <button
+                type="button"
+                onClick={refresh}
+                className="inline-flex items-center gap-1.5 text-xs text-red-700 bg-red-50 border border-red-200 px-3 py-1.5 rounded-full font-semibold hover:bg-red-100 cursor-pointer"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                Retry Connection
+              </button>
+            ) : isDataLoading && !hasFetched ? (
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-brand-muted bg-brand-bg border border-gray-200 px-3 py-1.5 rounded-full font-semibold">
+                <Database className="h-3.5 w-3.5" />
+                Loading...
+              </span>
+            ) : (
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-brand-greenDeep bg-brand-greenDeep/8 border border-brand-greenDeep/15 px-3 py-1.5 rounded-full font-semibold">
+                <Database className="h-3.5 w-3.5 text-brand-greenDeep" />
+                Connected
+              </span>
+            )}
           </div>
         </header>
 
-        {/* Editor Wrapper Content Area */}
-        <div className="p-8 max-w-5xl mx-auto">
-          <ActiveComponent currentUser={user} />
+        {/* Connection Warning Banner */}
+        {loadError && !hasFetched && (
+          <div className="mx-4 sm:mx-8 mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
+              <span>
+                <strong>Database sync unavailable:</strong> {loadError} Saving is temporarily paused so stored data is not overwritten.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={refresh}
+              className="px-3 py-1 rounded-lg bg-white border border-red-200 text-red-700 font-semibold hover:bg-red-100 shrink-0 cursor-pointer"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
+        {/* Editor Area */}
+        <div className="flex-1 p-4 sm:p-8 pb-28 max-w-6xl w-full mx-auto">
+          <ActiveComponent currentUser={user} onNavigateSection={handleSelectSection} />
         </div>
       </main>
     </div>
+  )
+}
+
+export default function AdminApp() {
+  const router = useRouter()
+  const [user, setUser] = useState(null)
+  const [isVerifying, setIsVerifying] = useState(true)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    let cancelled = false
+
+    fetch('/api/auth/me', { signal: controller.signal, cache: 'no-store' })
+      .then((res) => {
+        if (!res.ok) {
+          if (!cancelled) router.replace('/admin/login')
+          return null
+        }
+        return res.json()
+      })
+      .then((data) => {
+        if (!cancelled && data?.user) {
+          setUser(data.user)
+        }
+      })
+      .catch((err) => {
+        if (err?.name === 'AbortError') return
+        if (!cancelled) router.replace('/admin/login')
+      })
+      .finally(() => {
+        if (!cancelled) setIsVerifying(false)
+      })
+
+    return () => {
+      cancelled = true
+      controller.abort()
+    }
+  }, [router])
+
+  if (isVerifying) {
+    return (
+      <div className="min-h-screen bg-brand-bg flex items-center justify-center text-brand-muted font-sans">
+        <div className="flex items-center gap-3 bg-white border border-brand-greenDeep/10 px-6 py-4 rounded-2xl shadow-sm">
+          <div className="w-5 h-5 border-2 border-brand-greenDeep border-t-transparent rounded-full animate-spin" />
+          <span className="text-xs uppercase tracking-wider font-semibold text-brand-charcoal">
+            Verifying admin session...
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <FeedbackProvider>
+      <SiteDataProvider>
+        <AdminWorkspace user={user} />
+      </SiteDataProvider>
+    </FeedbackProvider>
   )
 }

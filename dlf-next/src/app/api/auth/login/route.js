@@ -8,6 +8,7 @@ import {
   recordRateLimitHit,
   clearRateLimit,
 } from '@/lib/rate-limit'
+import { logAdminAction } from '@/lib/audit-log'
 
 export async function POST(request) {
   try {
@@ -82,6 +83,15 @@ export async function POST(request) {
     }
 
     clearRateLimit(rateKey)
+
+    await logAdminAction({
+      user: { email: user.email, role: user.role, schoolScope: user.schoolScope || 'all' },
+      action: 'login',
+      resourceType: 'auth',
+      resourceId: user._id.toString(),
+      scope: user.schoolScope || 'all',
+      summary: `Admin signed in (${user.email})`,
+    })
 
     const token = signToken({
       userId: user._id.toString(),

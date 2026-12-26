@@ -8,12 +8,15 @@ export default function AdmissionsFeeStructure({ theme, currentSchool, onGoToEnq
   const customFees = currentSchool?.feeStructure
   const [selectedGrade, setSelectedGrade] = useState(null)
 
-  const notesList =
-    customFees?.notes && Array.isArray(customFees.notes) && customFees.notes.length > 0
-      ? customFees.notes
-      : isDLWS
-      ? defaultDLWSFeeNotes
-      : defaultDLPSFeeNotes
+  const adminFeeNotes = currentSchool?.admissionsDetails?.feeNotes
+  const hasAdminFeeNotes = Array.isArray(adminFeeNotes) && adminFeeNotes.length > 0
+  const notesList = hasAdminFeeNotes
+    ? adminFeeNotes
+    : customFees?.notes && Array.isArray(customFees.notes) && customFees.notes.length > 0
+    ? customFees.notes
+    : isDLWS
+    ? defaultDLWSFeeNotes
+    : defaultDLPSFeeNotes
 
   const feeRows = customFees?.rows || [
     { grade: 'Class - Foundation', composite: '10,407', assessment: '—', total: '10,407', qtrTotal: '31,221' },
@@ -331,7 +334,7 @@ export default function AdmissionsFeeStructure({ theme, currentSchool, onGoToEnq
             <h4 className="font-serif text-base sm:text-lg font-bold italic">Note:</h4>
           </div>
 
-          {isDLWS ? (
+          {isDLWS && !hasAdminFeeNotes ? (
             <div className="space-y-3.5 text-xs sm:text-sm text-brand-charcoal font-inter leading-relaxed pl-1">
               <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8 pb-3 border-b border-gray-100">
                 <span className="font-bold text-brand-charcoal w-48 shrink-0">Nutrition Meal (Qtr)</span>

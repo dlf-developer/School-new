@@ -10,16 +10,22 @@ export default function HolisticHighlightCard({
   activeBranch,
   activeSub,
   theme,
+  currentSchool,
   onOpenLightbox,
 }) {
   const match = feat.match(/^([^(—–]+)(.*)$/);
   const title = match ? match[1].trim() : feat;
   const details = match ? match[2].trim() : "";
 
-  const cardPhoto =
+  const dbPhotos = currentSchool?.holisticDetails?.subsectionPhotos?.[activeSub];
+  const fallbackPhoto =
     activeBranch === "dlf-greater-noida"
       ? getDlwsCardPhoto(activeSub, title, idx)
       : getDlpsCardPhoto(activeSub, title, idx);
+  const cardPhoto =
+    Array.isArray(dbPhotos) && dbPhotos[idx]?.src
+      ? { src: dbPhotos[idx].src, caption: dbPhotos[idx].caption || title }
+      : fallbackPhoto;
 
   return (
     <div className="bg-white rounded-2xl border border-gray-150 p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-3 group">

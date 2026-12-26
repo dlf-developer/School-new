@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Lock, Eye, EyeOff, AlertCircle, ShieldCheck } from 'lucide-react'
+import { Eye, EyeOff, AlertCircle, ArrowLeft, Lock, KeyRound } from 'lucide-react'
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('admin@dlfschools.com')
@@ -13,9 +13,8 @@ export default function AdminLoginPage() {
   const router = useRouter()
 
   useEffect(() => {
-    // Check if already authenticated via session
     fetch('/api/auth/me')
-      .then(res => {
+      .then((res) => {
         if (res.ok) router.push('/admin')
       })
       .catch(() => {})
@@ -39,7 +38,6 @@ export default function AdminLoginPage() {
         throw new Error(data.error || 'Authentication failed. Please verify credentials.')
       }
 
-      // Success
       router.push('/admin')
       router.refresh()
     } catch (err) {
@@ -49,95 +47,141 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#06060a] flex items-center justify-center p-4 font-sans select-none relative overflow-hidden">
-      {/* Decorative Ambient Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-brand-gold/5 blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-green-950/10 blur-[120px] pointer-events-none"></div>
+    <div className="min-h-screen bg-brand-bg text-brand-charcoal flex flex-col font-sans relative overflow-hidden">
+      {/* Subtle Brand Ambient Glows matching public site */}
+      <div className="absolute top-0 left-1/4 w-[460px] h-[460px] ambient-glow-1 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[460px] h-[460px] ambient-glow-2 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="w-full max-w-md bg-[#0a0a0f]/80 backdrop-blur-xl border border-gray-800/80 rounded-2xl p-8 shadow-[0_20px_50px_rgba(0,0,0,0.7)] relative z-10">
-        {/* Brand Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center p-3 rounded-full bg-brand-gold/10 border border-brand-gold/30 text-brand-gold mb-4 shadow-[0_0_15px_rgba(197,155,39,0.15)]">
-            <ShieldCheck className="h-7 w-7 text-brand-gold" />
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
-            DLF Schools <span className="text-brand-gold">CMS</span>
-          </h1>
-          <p className="text-xs text-gray-500 mt-1 uppercase tracking-widest font-semibold">
-            Backend Administrative Portal
-          </p>
-          <div className="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] text-emerald-400 font-medium">
-            MongoDB Database Active
-          </div>
-        </div>
+      {/* Matching Top Utility Strip */}
+      <div className="w-full bg-brand-greenDeep text-white/90 text-xs py-2.5 px-6 flex items-center justify-between relative z-10">
+        <span className="font-semibold tracking-wide">Darbari Lal Foundation &middot; Content Portal</span>
+        <a
+          href="/"
+          className="inline-flex items-center gap-1.5 text-brand-goldlight hover:text-white transition-colors font-semibold"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Website
+        </a>
+      </div>
 
-        {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {error && (
-            <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-3.5 rounded-lg flex items-start gap-2.5 text-xs">
-              <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-              Admin Email
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@dlfschools.com"
-              className="w-full bg-[#12121a]/95 text-white border border-gray-800 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-brand-gold/60 focus:ring-1 focus:ring-brand-gold/40 transition-all placeholder-gray-700"
-              required
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-              Security Password
-            </label>
-            <div className="relative flex items-center">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••••••••"
-                className="w-full bg-[#12121a]/95 text-white border border-gray-800 rounded-lg pl-4 pr-10 py-3 text-sm focus:outline-none focus:border-brand-gold/60 focus:ring-1 focus:ring-brand-gold/40 transition-all placeholder-gray-700"
-                required
-                autoFocus
+      {/* Centered Login Card */}
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-8 relative z-10">
+        <div className="w-full max-w-md bg-white border border-brand-greenDeep/12 rounded-3xl p-8 sm:p-10 shadow-xl shadow-brand-greenDeep/5">
+          {/* Crest & Title */}
+          <div className="text-center mb-8 space-y-3">
+            <div className="mx-auto w-16 h-16 rounded-2xl bg-brand-bg border border-brand-gold/30 shadow-sm flex items-center justify-center p-2">
+              <img
+                src="/media/images/dlf-crest.webp"
+                alt="Darbari Lal Foundation Crest"
+                className="w-full h-full object-contain"
               />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-brand-greenDeep">
+                DLF Schools Admin
+              </h1>
+              <p className="text-xs text-brand-muted mt-1 font-medium">
+                Sign in to manage Darbari Lal Foundation, DLPS &amp; DLWS content
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {error && (
+              <div className="bg-red-50 border border-red-200 text-red-700 p-3.5 rounded-xl flex items-start gap-2.5 text-xs font-medium">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
+                <span>{error}</span>
+              </div>
+            )}
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="admin-email"
+                className="block text-xs font-semibold text-brand-charcoal"
+              >
+                Admin Email
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@dlfschools.com"
+                className="w-full bg-white text-brand-charcoal border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-greenDeep focus:ring-2 focus:ring-brand-greenDeep/15 transition-colors placeholder:text-brand-muted/70"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="admin-password"
+                className="block text-xs font-semibold text-brand-charcoal"
+              >
+                Password
+              </label>
+              <div className="relative flex items-center">
+                <input
+                  id="admin-password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="w-full bg-white text-brand-charcoal border border-gray-200 rounded-xl pl-4 pr-11 py-3 text-sm focus:outline-none focus:border-brand-greenDeep focus:ring-2 focus:ring-brand-greenDeep/15 transition-colors placeholder:text-brand-muted/70"
+                  required
+                  autoFocus
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-3 text-brand-muted hover:text-brand-greenDeep transition-colors cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+
+            {process.env.NODE_ENV === 'development' &&
+              process.env.NEXT_PUBLIC_DEV_ADMIN_EMAIL &&
+              process.env.NEXT_PUBLIC_DEV_ADMIN_PASSWORD && (
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 text-gray-500 hover:text-gray-300"
+                onClick={() => {
+                  setEmail(process.env.NEXT_PUBLIC_DEV_ADMIN_EMAIL)
+                  setPassword(process.env.NEXT_PUBLIC_DEV_ADMIN_PASSWORD)
+                  setError('')
+                }}
+                className="w-full py-2.5 rounded-xl bg-brand-greenDeep/8 border border-brand-greenDeep/25 text-brand-greenDeep hover:bg-brand-greenDeep/15 text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                {showPassword ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
+                <KeyRound className="h-3.5 w-3.5" />
+                Fill Dev Credentials
               </button>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full py-3 rounded-lg bg-gradient-to-r from-brand-gold to-yellow-600 text-black font-semibold hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_4px_20px_rgba(197,155,39,0.25)] flex items-center justify-center gap-2 text-sm disabled:opacity-50 mt-2"
-          >
-            {isSubmitting ? (
-              <span className="flex items-center gap-2">
-                <span className="h-4 w-4 border-2 border-black border-t-transparent rounded-full animate-spin"></span>
-                Authenticating with Backend...
-              </span>
-            ) : (
-              'Enter Admin Dashboard'
             )}
-          </button>
-        </form>
 
-        <div className="mt-6 pt-4 border-t border-gray-800/60 text-center">
-          <p className="text-[11px] text-gray-500">
-            Protected with bcrypt hashing & HTTP-only JWT sessions.
-          </p>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full py-3 rounded-xl bg-brand-greenDeep hover:bg-[#22421e] text-white font-semibold transition-colors shadow-md shadow-brand-greenDeep/15 flex items-center justify-center gap-2 text-sm disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer mt-2"
+            >
+              {isSubmitting ? (
+                <>
+                  <span className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span>Signing in...</span>
+                </>
+              ) : (
+                <>
+                  <Lock className="h-4 w-4 text-brand-goldlight" />
+                  <span>Sign In to Dashboard</span>
+                </>
+              )}
+            </button>
+          </form>
+
+          <div className="mt-6 pt-5 border-t border-gray-100 text-center">
+            <p className="text-xs text-brand-muted">
+              Secured with encrypted password hashing &amp; HTTP-only sessions.
+            </p>
+          </div>
         </div>
       </div>
     </div>

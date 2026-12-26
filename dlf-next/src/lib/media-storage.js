@@ -11,12 +11,17 @@ export const UPLOAD_ROOT = path.resolve(process.cwd(), 'storage', 'uploads')
 
 const ALLOWED_MIME_TYPES = new Map([
   ['image/webp', '.webp'],
+  ['image/avif', '.avif'],
   ['image/png', '.png'],
   ['image/jpeg', '.jpg'],
   ['image/jpg', '.jpg'],
   ['image/gif', '.gif'],
   ['image/svg+xml', '.svg'],
   ['application/pdf', '.pdf'],
+  ['video/mp4', '.mp4'],
+  ['video/webm', '.webm'],
+  ['video/quicktime', '.mov'],
+  ['video/ogg', '.ogv'],
 ])
 
 export function isAllowedMimeType(mimeType) {
@@ -24,9 +29,10 @@ export function isAllowedMimeType(mimeType) {
 }
 
 export function getMaxSizeForMime(mimeType) {
-  return String(mimeType).toLowerCase() === 'application/pdf'
-    ? 15 * 1024 * 1024
-    : 8 * 1024 * 1024
+  const lower = String(mimeType).toLowerCase()
+  if (lower.startsWith('video/')) return 50 * 1024 * 1024
+  if (lower === 'application/pdf') return 15 * 1024 * 1024
+  return 8 * 1024 * 1024
 }
 
 export function sanitizeBaseName(filename) {

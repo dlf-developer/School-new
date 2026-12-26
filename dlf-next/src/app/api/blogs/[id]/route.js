@@ -3,6 +3,15 @@ import { revalidatePath } from 'next/cache'
 import { connectToDatabase } from '@/lib/mongodb'
 import { requireAdminUser } from '@/lib/auth'
 import BlogPost from '@/models/BlogPost'
+import { logAdminAction } from '@/lib/audit-log'
+
+function slugify(input) {
+  return String(input || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+}
 
 export async function PUT(request, { params }) {
   try {
@@ -18,6 +27,27 @@ export async function PUT(request, { params }) {
     if (errorResponse) return errorResponse
 
     const body = await request.json()
+    const prevSlug = existing.slug
+    if (typeof body?.slug === 'string' && body.slug.trim()) {
+      const nextSlug = slugify(body.slug)
+      if (!nextSlug) {
+        return NextResponse.json({ error: 'Invalid URL slug.' }, { status: 400 })
+      }
+      if (nextSlug !== existing.slug) {
+        const collision = await BlogPost.findOne({
+          schoolId: existing.schoolId,
+          slug: nextSlug,
+          _id: { $ne: existing._id },
+        })
+        if (collision) {
+          return NextResponse.json(
+            { error: `Slug '${nextSlug}' is already in use by another post in this school.` },
+            { status: 409 }
+          )
+        }
+        existing.slug = nextSlug
+      }
+    }
     if (typeof body?.title === 'string') existing.title = body.title.trim()
     if (typeof body?.excerpt === 'string') existing.excerpt = body.excerpt.trim()
     if (typeof body?.date === 'string') existing.date = body.date.trim()
@@ -35,9 +65,21 @@ export async function PUT(request, { params }) {
 
     await existing.save()
 
+    await logAdminAction({
+      user,
+      action: 'update',
+      resourceType: 'blog',
+      resourceId: existing.blogId,
+      scope: existing.schoolId,
+      summary: `Updated blog "${existing.title}" (${existing.status})`,
+    })
+
     try {
       revalidatePath(`/school/${existing.schoolId}/blogs`)
       revalidatePath(`/school/${existing.schoolId}/blogs/${existing.slug}`)
+      if (prevSlug !== existing.slug) {
+        revalidatePath(`/school/${existing.schoolId}/blogs/${prevSlug}`)
+      }
     } catch {
       // ignore
     }
@@ -77,10 +119,18 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ error: 'Blog post not found.' }, { status: 404 })
     }
 
-    const { errorResponse } = await requireAdminUser({ requiredScope: existing.schoolId })
+    const { user, errorResponse } = await requireAdminUser({ requiredScope: existing.schoolId })
     if (errorResponse) return errorResponse
 
     await BlogPost.deleteOne({ _id: existing._id })
+    await logAdminAction({
+      user,
+      action: 'delete',
+      resourceType: 'blog',
+      resourceId: id,
+      scope: existing.schoolId,
+      summary: `Deleted blog "${existing.title}"`,
+    })
     return NextResponse.json({ success: true, deletedId: id })
   } catch (error) {
     return NextResponse.json({ error: error.message || 'Failed to delete blog post.' }, { status: 500 })

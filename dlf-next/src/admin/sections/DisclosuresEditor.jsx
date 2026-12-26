@@ -7,7 +7,6 @@ import {
   Trash2,
   Edit3,
   Save,
-  X,
   Upload,
   CheckCircle2,
   AlertCircle,
@@ -15,16 +14,24 @@ import {
 } from 'lucide-react'
 import CustomSelect from '../components/CustomSelect'
 import FieldEditor from '../components/FieldEditor'
+import AdminModal from '../components/AdminModal'
+import { useFeedback } from '../context/FeedbackContext'
 
 export default function DisclosuresEditor({ currentUser }) {
+  const { toast, confirm } = useFeedback()
   const userScope = currentUser?.schoolScope || 'all'
-  const isScoped = currentUser?.role !== 'superadmin' && ['dlf-sahibabad', 'dlf-greater-noida'].includes(userScope)
+  const isScoped =
+    currentUser?.role !== 'superadmin' &&
+    ['dlf-sahibabad', 'dlf-greater-noida'].includes(userScope)
 
   const [schoolId, setSchoolId] = useState(isScoped ? userScope : 'dlf-sahibabad')
   const [docs, setDocs] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [status, setStatus] = useState({ type: '', text: '' })
+
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
+  const [formError, setFormError] = useState('')
   const [isUploadingPdf, setIsUploadingPdf] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const pdfInputRef = useRef(null)
@@ -57,8 +64,15 @@ export default function DisclosuresEditor({ currentUser }) {
     fetchDocs()
   }, [fetchDocs])
 
-  const resetForm = () => {
+  const closeModal = () => {
+    setIsModalOpen(false)
     setEditingId(null)
+    setFormError('')
+  }
+
+  const openAddModal = () => {
+    setEditingId(null)
+    setFormError('')
     setFormState({
       title: '',
       code: '',
@@ -67,10 +81,12 @@ export default function DisclosuresEditor({ currentUser }) {
       order: docs.length,
       isPublished: true,
     })
+    setIsModalOpen(true)
   }
 
-  const startEdit = (doc) => {
+  const openEditModal = (doc) => {
     setEditingId(doc.id)
+    setFormError('')
     setFormState({
       title: doc.title || '',
       code: doc.code || '',
@@ -79,17 +95,19 @@ export default function DisclosuresEditor({ currentUser }) {
       order: doc.order || 0,
       isPublished: doc.isPublished !== false,
     })
+    setIsModalOpen(true)
   }
 
   const handleUploadPdf = async (e) => {
     const file = e.target?.files?.[0]
     if (!file) return
     if (file.type !== 'application/pdf') {
-      setStatus({ type: 'error', text: 'Please select a valid PDF file.' })
+      setFormError('Please select a valid PDF file.')
       return
     }
     try {
       setIsUploadingPdf(true)
+      setFormError('')
       const formData = new FormData()
       formData.append('file', file)
       formData.append('scope', schoolId)
@@ -97,9 +115,10 @@ export default function DisclosuresEditor({ currentUser }) {
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || 'PDF upload failed')
       setFormState((prev) => ({ ...prev, pdfUrl: json.url }))
-      setStatus({ type: 'success', text: `Uploaded ${file.name}. Click Save to attach it.` })
+      toast.success(`Uploaded ${file.name}. Click Save to attach it.`)
     } catch (err) {
-      setStatus({ type: 'error', text: err.message })
+      setFormError(err.message)
+      toast.error(err.message)
     } finally {
       setIsUploadingPdf(false)
       if (pdfInputRef.current) pdfInputRef.current.value = ''
@@ -107,14 +126,15 @@ export default function DisclosuresEditor({ currentUser }) {
   }
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    if (e) e.preventDefault()
     if (!formState.title.trim() || !formState.code.trim()) {
-      setStatus({ type: 'error', text: 'Title and document code are required.' })
+      setFormError('Title and document code are required.')
       return
     }
 
     try {
       setIsSaving(true)
+      setFormError('')
       setStatus({ type: '', text: '' })
 
       const url = editingId ? `/api/disclosures/${editingId}` : '/api/disclosures'
@@ -127,27 +147,39 @@ export default function DisclosuresEditor({ currentUser }) {
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || 'Failed to save disclosure')
 
-      setStatus({ type: 'success', text: 'Disclosure document saved.' })
-      resetForm()
+      const msg = editingId ? 'Disclosure document updated.' : 'Disclosure document added.'
+      setStatus({ type: 'success', text: msg })
+      toast.success(msg)
+      closeModal()
       await fetchDocs()
     } catch (err) {
-      setStatus({ type: 'error', text: err.message })
+      setFormError(err.message)
+      toast.error(err.message)
     } finally {
       setIsSaving(false)
     }
   }
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Delete this disclosure record?')) return
+  const handleDelete = async (doc) => {
+    const ok = await confirm({
+      title: 'Delete Disclosure?',
+      message: `Do you want to delete "${doc.title}" (${doc.code}) from MongoDB?`,
+      confirmLabel: 'Delete Document',
+      cancelLabel: 'Cancel',
+      tone: 'danger',
+    })
+    if (!ok) return
     try {
-      const res = await fetch(`/api/disclosures/${id}`, { method: 'DELETE' })
+      const res = await fetch(`/api/disclosures/${doc.id}`, { method: 'DELETE' })
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || 'Delete failed')
       setStatus({ type: 'success', text: 'Disclosure deleted.' })
-      if (editingId === id) resetForm()
+      toast.success('Disclosure deleted.')
+      if (editingId === doc.id) closeModal()
       await fetchDocs()
     } catch (err) {
       setStatus({ type: 'error', text: err.message })
+      toast.error(err.message)
     }
   }
 
@@ -157,22 +189,34 @@ export default function DisclosuresEditor({ currentUser }) {
   ].filter((opt) => !isScoped || opt.value === userScope)
 
   return (
-    <div className="space-y-8 pb-12">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-800 pb-4">
+    <div className="space-y-6 pb-12">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 pb-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-brand-gold/10 rounded-xl border border-brand-gold/20">
-            <FileCheck className="h-5 w-5 text-brand-gold" />
+          <div className="p-2.5 bg-brand-greenDeep/8 rounded-xl border border-brand-greenDeep/15">
+            <FileCheck className="h-5 w-5 text-brand-greenDeep" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-white tracking-wide">Statutory Disclosures</h2>
-            <p className="text-xs text-gray-400 mt-0.5">
-              Upload and manage CBSE compliance PDFs per campus branch.
+            <h2 className="text-lg font-bold text-brand-charcoal tracking-wide">
+              Statutory Disclosures
+            </h2>
+            <p className="text-xs text-brand-muted mt-0.5">
+              Browse, upload, edit, and remove CBSE compliance PDFs per campus branch.
             </p>
           </div>
         </div>
 
-        <div className="min-w-[260px]">
-          <CustomSelect value={schoolId} onChange={setSchoolId} options={schoolOptions} disabled={isScoped} />
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="min-w-[230px]">
+            <CustomSelect value={schoolId} onChange={setSchoolId} options={schoolOptions} disabled={isScoped} />
+          </div>
+          <button
+            type="button"
+            onClick={openAddModal}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-greenDeep hover:bg-[#22421e] text-white text-xs font-semibold transition-colors shadow-xs cursor-pointer"
+          >
+            <Plus className="h-4 w-4 text-brand-goldlight" />
+            Add Document
+          </button>
         </div>
       </div>
 
@@ -180,8 +224,8 @@ export default function DisclosuresEditor({ currentUser }) {
         <div
           className={`p-3.5 rounded-xl border text-xs flex items-center gap-2.5 ${
             status.type === 'success'
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-              : 'bg-red-500/10 border-red-500/30 text-red-300'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-red-50 border-red-200 text-red-800'
           }`}
         >
           {status.type === 'success' ? (
@@ -193,122 +237,42 @@ export default function DisclosuresEditor({ currentUser }) {
         </div>
       )}
 
-      <form
-        onSubmit={handleSubmit}
-        className="bg-[#0a0a10] border border-gray-800/80 rounded-2xl p-6 space-y-4"
-      >
-        <div className="flex items-center justify-between border-b border-gray-800/70 pb-3">
-          <h3 className="text-xs font-bold text-brand-gold uppercase tracking-wider flex items-center gap-2">
-            {editingId ? <Edit3 className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-            {editingId ? 'Edit Disclosure Document' : 'Add Disclosure Document'}
-          </h3>
-          {editingId && (
-            <button
-              type="button"
-              onClick={resetForm}
-              className="text-xs text-gray-400 hover:text-white flex items-center gap-1"
-            >
-              <X className="h-3.5 w-3.5" /> Cancel Edit
-            </button>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <FieldEditor
-            label="Certificate / Document Title"
-            value={formState.title}
-            onChange={(val) => setFormState((prev) => ({ ...prev, title: val }))}
-            placeholder="e.g. Fire Safety Certificate"
-          />
-          <FieldEditor
-            label="Document Code"
-            value={formState.code}
-            onChange={(val) => setFormState((prev) => ({ ...prev, code: val }))}
-            placeholder="e.g. FIRE-SAFE-2026"
-          />
-          <FieldEditor
-            label="Academic Year"
-            value={formState.academicYear}
-            onChange={(val) => setFormState((prev) => ({ ...prev, academicYear: val }))}
-          />
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-gray-300 tracking-wider uppercase">
-              Status
-            </label>
-            <CustomSelect
-              value={formState.isPublished ? 'published' : 'hidden'}
-              onChange={(val) =>
-                setFormState((prev) => ({ ...prev, isPublished: val === 'published' }))
-              }
-              options={[
-                { value: 'published', label: 'Published' },
-                { value: 'hidden', label: 'Hidden' },
-              ]}
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-          <FieldEditor
-            className="md:col-span-2"
-            label="PDF URL"
-            value={formState.pdfUrl}
-            onChange={(val) => setFormState((prev) => ({ ...prev, pdfUrl: val }))}
-            placeholder="/api/media/file/... or https://..."
-          />
-          <div>
-            <input
-              type="file"
-              ref={pdfInputRef}
-              onChange={handleUploadPdf}
-              accept="application/pdf"
-              className="hidden"
-            />
-            <button
-              type="button"
-              disabled={isUploadingPdf}
-              onClick={() => pdfInputRef.current?.click()}
-              className="w-full py-2.5 px-4 rounded-lg bg-brand-gold/15 border border-brand-gold/40 text-brand-gold hover:bg-brand-gold/25 text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all disabled:opacity-50"
-            >
-              <Upload className="h-3.5 w-3.5" />
-              {isUploadingPdf ? 'Uploading PDF...' : 'Upload PDF'}
-            </button>
-          </div>
-        </div>
-
-        <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={isSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-gold to-yellow-600 text-black text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50"
-          >
-            <Save className="h-3.5 w-3.5" />
-            {isSaving ? 'Saving...' : editingId ? 'Update Document' : 'Save Document'}
-          </button>
-        </div>
-      </form>
-
       {isLoading ? (
-        <p className="text-xs text-gray-500 text-center py-8">Loading disclosure records...</p>
+        <p className="text-xs text-brand-muted text-center py-8">Loading disclosure records...</p>
       ) : docs.length === 0 ? (
-        <div className="text-center py-10 border border-gray-800/60 rounded-2xl bg-[#0a0a0f]/50 text-xs text-gray-500">
-          No disclosure records in MongoDB yet for this branch.
+        <div className="text-center py-12 border border-dashed border-gray-300 rounded-2xl bg-white space-y-3">
+          <p className="text-xs text-brand-muted">
+            No disclosure records in MongoDB yet for this branch.
+          </p>
+          <button
+            type="button"
+            onClick={openAddModal}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-greenDeep hover:bg-[#22421e] text-white text-xs font-semibold cursor-pointer"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add First Document
+          </button>
         </div>
       ) : (
         <div className="space-y-3">
           {docs.map((doc) => (
             <div
               key={doc.id}
-              className="bg-[#0a0a10] border border-gray-800/80 rounded-xl p-4 flex items-center justify-between gap-4"
+              className="bg-white border border-brand-greenDeep/12 shadow-sm rounded-xl p-4 flex items-center justify-between gap-4"
             >
-              <div className="space-y-1">
+              <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-sm font-semibold text-white">{doc.title}</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-gray-800 text-gray-300 font-mono">
+                  <span className="text-sm font-semibold text-brand-charcoal">{doc.title}</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-gray-100 text-brand-charcoal/80 border border-gray-200 font-mono">
                     {doc.code}
                   </span>
+                  {doc.isPublished === false && (
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-bold uppercase">
+                      Hidden
+                    </span>
+                  )}
                 </div>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-brand-muted truncate">
                   {doc.pdfUrl ? doc.pdfUrl : 'No PDF attached yet'}
                 </p>
               </div>
@@ -318,7 +282,7 @@ export default function DisclosuresEditor({ currentUser }) {
                     href={doc.pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-gray-900 border border-gray-800 text-gray-300 hover:text-white"
+                    className="p-2 rounded-lg bg-white border border-gray-200 text-brand-muted hover:text-brand-charcoal hover:bg-gray-50 transition-colors"
                     title="Open PDF"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -326,16 +290,17 @@ export default function DisclosuresEditor({ currentUser }) {
                 )}
                 <button
                   type="button"
-                  onClick={() => startEdit(doc)}
-                  className="p-2 rounded-lg bg-gray-900 border border-gray-800 text-gray-300 hover:text-brand-gold"
+                  onClick={() => openEditModal(doc)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-brand-charcoal hover:text-brand-greenDeep hover:border-brand-greenDeep/40 hover:bg-brand-greenDeep/5 transition-colors cursor-pointer"
                   title="Edit"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
+                  Edit
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleDelete(doc.id)}
-                  className="p-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20"
+                  onClick={() => handleDelete(doc)}
+                  className="p-2 rounded-lg bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 transition-colors cursor-pointer"
                   title="Delete"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -345,6 +310,108 @@ export default function DisclosuresEditor({ currentUser }) {
           ))}
         </div>
       )}
+
+      {/* Add / Edit Disclosure Modal */}
+      <AdminModal
+        isOpen={isModalOpen}
+        onClose={closeModal}
+        title={editingId ? 'Edit Disclosure Document' : 'Add Disclosure Document'}
+        subtitle="Upload or link an official compliance PDF and save to MongoDB."
+        size="lg"
+        footer={
+          <>
+            <button
+              type="button"
+              onClick={closeModal}
+              disabled={isSaving}
+              className="px-4 py-2 rounded-xl border border-gray-200 bg-white hover:bg-brand-bg text-xs font-semibold text-brand-charcoal cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleSubmit}
+              disabled={isSaving}
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-brand-greenDeep hover:bg-[#22421e] text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+            >
+              <Save className="h-3.5 w-3.5 text-brand-goldlight" />
+              {isSaving ? 'Saving...' : editingId ? 'Update Document' : 'Save Document'}
+            </button>
+          </>
+        }
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {formError && (
+            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-center gap-2">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>{formError}</span>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <FieldEditor
+              label="Certificate / Document Title"
+              value={formState.title}
+              onChange={(val) => setFormState((prev) => ({ ...prev, title: val }))}
+              placeholder="e.g. Fire Safety Certificate"
+            />
+            <FieldEditor
+              label="Document Code"
+              value={formState.code}
+              onChange={(val) => setFormState((prev) => ({ ...prev, code: val }))}
+              placeholder="e.g. FIRE-SAFE-2026"
+            />
+            <FieldEditor
+              label="Academic Year"
+              value={formState.academicYear}
+              onChange={(val) => setFormState((prev) => ({ ...prev, academicYear: val }))}
+            />
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-brand-charcoal tracking-wider uppercase">
+                Status
+              </label>
+              <CustomSelect
+                value={formState.isPublished ? 'published' : 'hidden'}
+                onChange={(val) =>
+                  setFormState((prev) => ({ ...prev, isPublished: val === 'published' }))
+                }
+                options={[
+                  { value: 'published', label: 'Published' },
+                  { value: 'hidden', label: 'Hidden' },
+                ]}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <FieldEditor
+              className="md:col-span-2"
+              label="PDF URL"
+              value={formState.pdfUrl}
+              onChange={(val) => setFormState((prev) => ({ ...prev, pdfUrl: val }))}
+              placeholder="/api/media/file/... or https://..."
+            />
+            <div>
+              <input
+                type="file"
+                ref={pdfInputRef}
+                onChange={handleUploadPdf}
+                accept="application/pdf"
+                className="hidden"
+              />
+              <button
+                type="button"
+                disabled={isUploadingPdf}
+                onClick={() => pdfInputRef.current?.click()}
+                className="w-full py-2.5 px-4 rounded-lg bg-brand-greenDeep/8 border border-brand-greenDeep/25 text-brand-greenDeep hover:bg-brand-greenDeep/15 text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                {isUploadingPdf ? 'Uploading PDF...' : 'Upload PDF'}
+              </button>
+            </div>
+          </div>
+        </form>
+      </AdminModal>
     </div>
   )
 }

@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { Image as ImageIcon, Link as LinkIcon, Check, AlertCircle } from 'lucide-react'
+import React, { useState, useEffect } from 'react'
+import { Image as ImageIcon, Link as LinkIcon, Check, AlertCircle, RefreshCw } from 'lucide-react'
 import ImageLibraryModal from './ImageLibraryModal'
 
 export default function ImageUrlPicker({
@@ -11,7 +11,18 @@ export default function ImageUrlPicker({
   scope = 'all',
 }) {
   const [isValid, setIsValid] = useState(true)
+  const [retryKey, setRetryKey] = useState(0)
   const [isModalOpen, setIsModalOpen] = useState(false)
+
+  useEffect(() => {
+    if (!value) {
+      setIsValid(true)
+      return
+    }
+    const isPath = value.startsWith('/')
+    const isUrl = value.startsWith('http://') || value.startsWith('https://')
+    setIsValid(isPath || isUrl)
+  }, [value])
 
   const handleUrlChange = (val) => {
     onChange(val)
@@ -31,80 +42,92 @@ export default function ImageUrlPicker({
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       {label && (
-        <label className="text-xs font-semibold text-gray-300 tracking-wider uppercase flex items-center gap-1.5">
-          <ImageIcon className="h-3.5 w-3.5 text-brand-gold" />
+        <label className="text-xs font-semibold text-brand-charcoal flex items-center gap-1.5">
+          <ImageIcon className="h-3.5 w-3.5 text-brand-greenDeep" />
           {label}
         </label>
       )}
       {description && (
-        <span className="text-xs text-gray-500 mb-1">{description}</span>
+        <span className="text-xs text-brand-muted">{description}</span>
       )}
 
-      <div className="relative rounded-xl border border-gray-800 bg-[#0a0a0f]/50 transition-all">
-        {/* Text Input Row */}
-        <div className="relative flex items-center border-b border-gray-800/60">
-          <span className="absolute left-3 text-gray-600">
+      <div className="relative rounded-xl border border-gray-200 bg-white overflow-hidden">
+        <div className="relative flex items-center border-b border-gray-100">
+          <span className="absolute left-3 text-brand-muted">
             <LinkIcon className="h-4 w-4" />
           </span>
           <input
             type="text"
             value={value || ''}
             onChange={(e) => handleUrlChange(e.target.value)}
-            placeholder="e.g. /images/cover.jpg or https://..."
-            className="w-full bg-transparent text-white pl-9 pr-32 py-2.5 text-xs focus:outline-none placeholder-gray-600"
+            placeholder="e.g. /media/images/cover.webp or https://..."
+            className="w-full bg-transparent text-brand-charcoal pl-9 pr-28 py-2.5 text-xs focus:outline-none placeholder:text-brand-muted/70"
           />
-          <button 
+          <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="absolute right-2 px-3 py-1.5 rounded bg-brand-gold/10 hover:bg-brand-gold/20 text-brand-gold text-[10px] font-bold uppercase tracking-wider cursor-pointer border border-brand-gold/20 transition-all flex items-center gap-1"
+            className="absolute right-2 px-3 py-1.5 rounded-lg bg-brand-greenDeep/8 hover:bg-brand-greenDeep text-brand-greenDeep hover:text-white text-xs font-semibold cursor-pointer border border-brand-greenDeep/15 transition-colors flex items-center gap-1"
           >
-            <ImageIcon className="h-3 w-3" />
+            <ImageIcon className="h-3.5 w-3.5" />
             Library
           </button>
         </div>
 
-        {/* Preview Zone */}
-        <div className="p-3 min-h-[140px] flex flex-col items-center justify-center relative overflow-hidden">
+        <div className="p-4 min-h-[140px] bg-brand-bg/60 flex flex-col items-center justify-center relative">
           {value ? (
             isValid ? (
-              <div className="relative group max-w-full">
+              <div className="relative group max-w-full flex flex-col items-center gap-2">
                 <img
+                  key={retryKey}
                   src={value}
                   alt="Preview"
-                  className="max-h-[160px] max-w-full object-contain rounded border border-gray-800"
+                  className="max-h-[160px] max-w-full object-contain rounded-lg border border-gray-200 bg-white"
                   onError={() => setIsValid(false)}
                 />
-                <div className="absolute top-2 right-2 bg-green-500/80 text-white px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-1">
-                  <Check className="h-3 w-3" /> Ready
-                </div>
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-200 rounded">
-                  <button 
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1 bg-brand-greenDeep/10 text-brand-greenDeep px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                    <Check className="h-3 w-3" /> Loaded
+                  </span>
+                  <button
                     type="button"
                     onClick={() => setIsModalOpen(true)}
-                    className="px-4 py-2 bg-brand-gold text-black text-[10px] font-bold uppercase tracking-wider rounded shadow-lg transition-transform scale-95 group-hover:scale-100"
+                    className="px-3 py-1 bg-white hover:bg-brand-greenDeep hover:text-white border border-gray-200 text-brand-charcoal text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                   >
-                    Select Different Image
+                    Change Image
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="text-center py-6 flex flex-col items-center justify-center text-red-400 gap-1.5">
+              <div className="text-center py-4 flex flex-col items-center justify-center text-red-600 gap-1.5">
                 <AlertCircle className="h-6 w-6" />
-                <span className="text-xs font-medium">Unable to load image preview</span>
-                <span className="text-[10px] text-gray-500 max-w-[240px]">Ensure path is relative (e.g. /image.png) or starts with http/https</span>
+                <span className="text-xs font-semibold">Unable to load image preview</span>
+                <span className="text-xs text-brand-muted max-w-[260px]">
+                  Ensure the path starts with / or http/https
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRetryKey((k) => k + 1)
+                    setIsValid(true)
+                  }}
+                  className="mt-1 inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-brand-charcoal hover:border-brand-greenDeep/40 hover:text-brand-greenDeep cursor-pointer"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  Retry Preview
+                </button>
               </div>
             )
           ) : (
-            <div className="text-center py-6 flex flex-col items-center justify-center text-gray-500 gap-2">
-              <ImageIcon className="h-8 w-8 text-gray-700" />
+            <div className="text-center py-4 flex flex-col items-center justify-center text-brand-muted gap-2">
+              <ImageIcon className="h-8 w-8 text-gray-300" />
               <div>
-                <p className="text-xs font-semibold text-gray-400">No Image Selected</p>
-                <button 
+                <p className="text-xs font-semibold text-brand-charcoal">No image selected</p>
+                <button
                   type="button"
                   onClick={() => setIsModalOpen(true)}
-                  className="text-[10px] text-brand-gold hover:text-brand-gold/80 mt-1 uppercase tracking-wider font-bold"
+                  className="text-xs text-brand-greenDeep hover:underline mt-1 font-semibold cursor-pointer"
                 >
-                  Click to select from Library
+                  Choose from Media Library
                 </button>
               </div>
             </div>

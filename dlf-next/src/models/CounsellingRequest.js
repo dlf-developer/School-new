@@ -39,6 +39,16 @@ const CounsellingRequestSchema = new mongoose.Schema(
       enum: ['new', 'reviewed', 'contacted', 'archived'],
       index: true,
     },
+    adminNotes: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    updatedBy: {
+      type: String,
+      default: '',
+      trim: true,
+    },
   },
   {
     timestamps: true,

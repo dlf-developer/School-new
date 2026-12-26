@@ -26,7 +26,10 @@ export default function Curriculum({ isHomePage = false }) {
     accentHex: '#C59B27',
   }
 
-  const curriculumStats = isDLWS ? dlwsCurriculumStats : dlpsCurriculumStats
+  const staticStats = isDLWS ? dlwsCurriculumStats : dlpsCurriculumStats
+  const dbStats = currentSchool?.curriculumDetails?.stats
+  const curriculumStats =
+    Array.isArray(dbStats) && dbStats.length > 0 ? dbStats : staticStats
 
   return (
     <section

@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache'
 import { connectToDatabase } from '@/lib/mongodb'
 import { requireAdminUser } from '@/lib/auth'
 import Faq from '@/models/Faq'
+import { logAdminAction } from '@/lib/audit-log'
 
 export async function GET(request) {
   try {
@@ -73,6 +74,15 @@ export async function POST(request) {
     } catch {
       // ignore
     }
+
+    await logAdminAction({
+      user,
+      action: 'create',
+      resourceType: 'faq',
+      resourceId: created.faqId,
+      scope,
+      summary: `Created FAQ (${created.category}): "${created.question.slice(0, 80)}"`,
+    })
 
     return NextResponse.json(
       {

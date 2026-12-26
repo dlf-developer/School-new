@@ -1,8 +1,11 @@
 import React from 'react'
 import { ChevronDown, CheckCircle2 } from 'lucide-react'
-import { childProtectionSections } from '../../../data/schools/dlps/counsellingData'
+import { childProtectionSections as defaultCpp } from '../../../data/schools/dlps/counsellingData'
 
-export default function CounsellingChildProtection({ theme }) {
+export default function CounsellingChildProtection({ theme, currentSchool }) {
+  const dbSections = currentSchool?.counsellingContent?.childProtectionSections
+  const childProtectionSections =
+    Array.isArray(dbSections) && dbSections.length > 0 ? dbSections : defaultCpp
   return (
     <div className="space-y-6 pt-4 border-t border-gray-100 mt-12">
       <div className="text-center max-w-2xl mx-auto space-y-3">

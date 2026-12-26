@@ -5,6 +5,7 @@ import { requireAdminUser } from '@/lib/auth'
 import MediaAsset from '@/models/MediaAsset'
 import GlobalSection from '@/models/GlobalSection'
 import { saveBufferToUploads, isAllowedMimeType } from '@/lib/media-storage'
+import { logAdminAction } from '@/lib/audit-log'
 
 function parseBase64DataUrl(dataUrl) {
   const match = /^data:([^;]+);base64,(.+)$/i.exec(dataUrl || '')
@@ -58,7 +59,7 @@ export async function POST(request) {
 
     if (!isAllowedMimeType(mimeType)) {
       return NextResponse.json(
-        { error: `Unsupported file type '${mimeType}'. Allowed: WebP, PNG, JPG, GIF, SVG, PDF.` },
+        { error: `Unsupported file type '${mimeType}'. Allowed: WebP, AVIF, PNG, JPG, GIF, SVG, PDF, MP4, WebM, MOV, OGG.` },
         { status: 400 }
       )
     }
@@ -81,6 +82,13 @@ export async function POST(request) {
 
     await connectToDatabase()
 
+    const mediaType = saved.mimeType.startsWith('video/')
+      ? 'video'
+      : saved.mimeType === 'application/pdf'
+      ? 'pdf'
+      : 'image'
+    const source = process.env.NODE_ENV === 'production' ? 'production' : 'dev'
+
     const assetId = `asset-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
     const asset = await MediaAsset.create({
       assetId,
@@ -88,6 +96,8 @@ export async function POST(request) {
       storedPath: saved.storedPath,
       url: saved.url,
       mimeType: saved.mimeType,
+      mediaType,
+      source,
       sizeBytes: saved.sizeBytes,
       scope,
       slotKey,
@@ -122,6 +132,15 @@ export async function POST(request) {
       // ignore
     }
 
+    await logAdminAction({
+      user,
+      action: 'upload',
+      resourceType: 'media',
+      resourceId: asset.assetId,
+      scope: asset.scope,
+      summary: `Uploaded ${asset.mediaType} "${asset.filename}"`,
+    })
+
     return NextResponse.json({
       success: true,
       url: asset.url,
@@ -131,6 +150,8 @@ export async function POST(request) {
         filename: asset.filename,
         url: asset.url,
         mimeType: asset.mimeType,
+        mediaType: asset.mediaType,
+        source: asset.source,
         sizeBytes: asset.sizeBytes,
         scope: asset.scope,
         slotKey: asset.slotKey,

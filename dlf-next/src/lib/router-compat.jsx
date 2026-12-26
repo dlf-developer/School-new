@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useCallback } from 'react'
 import NextLink from 'next/link'
 import {
   usePathname,
@@ -95,24 +95,27 @@ export function useParams() {
 
 export function useNavigate() {
   const router = useRouter()
-  return (to, options) => {
-    if (!to) return
-    if (typeof to === 'number') {
-      if (to === -1) router.back()
-      return
-    }
-    const target = resolvePortalHref(to)
-    if (typeof target === 'string' && /^https?:\/\//i.test(target)) {
-      if (options?.replace) window.location.replace(target)
-      else window.location.assign(target)
-      return
-    }
-    if (options?.replace) {
-      router.replace(target)
-    } else {
-      router.push(target)
-    }
-  }
+  return useCallback(
+    (to, options) => {
+      if (!to) return
+      if (typeof to === 'number') {
+        if (to === -1) router.back()
+        return
+      }
+      const target = resolvePortalHref(to)
+      if (typeof target === 'string' && /^https?:\/\//i.test(target)) {
+        if (options?.replace) window.location.replace(target)
+        else window.location.assign(target)
+        return
+      }
+      if (options?.replace) {
+        router.replace(target)
+      } else {
+        router.push(target)
+      }
+    },
+    [router]
+  )
 }
 
 export function useSearchParams() {

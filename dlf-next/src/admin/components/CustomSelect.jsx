@@ -10,16 +10,16 @@ export function SelectOption({ option, isSelected, isHighlighted, onSelect }) {
       role="option"
       aria-selected={isSelected}
       onClick={() => onSelect(option.value)}
-      className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-left text-sm transition-colors ${
+      className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-left text-sm transition-colors cursor-pointer ${
         isSelected
-          ? 'bg-brand-gold/15 text-brand-gold font-semibold'
+          ? 'bg-brand-greenDeep/10 text-brand-greenDeep font-semibold'
           : isHighlighted
-          ? 'bg-gray-800/70 text-white'
-          : 'text-gray-200 hover:bg-gray-800/50 hover:text-white'
+          ? 'bg-brand-bg text-brand-charcoal'
+          : 'text-brand-charcoal hover:bg-brand-bg'
       }`}
     >
       <span className="truncate">{option.label}</span>
-      {isSelected && <Check className="h-3.5 w-3.5 text-brand-gold shrink-0" />}
+      {isSelected && <Check className="h-3.5 w-3.5 text-brand-greenDeep shrink-0" />}
     </button>
   )
 }
@@ -107,18 +107,18 @@ export default function CustomSelect({
         aria-expanded={isOpen}
         onClick={handleToggle}
         onKeyDown={handleKeyDown}
-        className={`w-full flex items-center justify-between gap-2 bg-[#12121a]/95 text-white border rounded-lg px-3.5 py-2.5 text-sm transition-all text-left ${
+        className={`w-full flex items-center justify-between gap-2 bg-white text-brand-charcoal border rounded-xl px-3.5 py-2.5 text-sm transition-colors text-left ${
           isOpen
-            ? 'border-brand-gold/60 ring-1 ring-brand-gold/40'
-            : 'border-gray-800 hover:border-gray-700'
+            ? 'border-brand-greenDeep ring-2 ring-brand-greenDeep/15'
+            : 'border-gray-200 hover:border-brand-greenDeep/40'
         } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
       >
-        <span className={`truncate ${selectedOption ? 'text-white' : 'text-gray-500'}`}>
+        <span className={`truncate ${selectedOption ? 'text-brand-charcoal' : 'text-brand-muted'}`}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         <ChevronDown
-          className={`h-4 w-4 text-gray-400 shrink-0 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-brand-gold' : ''
+          className={`h-4 w-4 text-brand-muted shrink-0 transition-transform duration-150 ${
+            isOpen ? 'rotate-180 text-brand-greenDeep' : ''
           }`}
         />
       </button>
@@ -126,10 +126,10 @@ export default function CustomSelect({
       {isOpen && (
         <div
           role="listbox"
-          className="absolute left-0 right-0 mt-1.5 z-50 max-h-60 overflow-y-auto rounded-xl bg-[#0e0e16] border border-gray-800 shadow-[0_16px_40px_rgba(0,0,0,0.75)] py-1"
+          className="absolute left-0 right-0 mt-1.5 z-50 max-h-60 overflow-y-auto rounded-xl bg-white border border-brand-greenDeep/15 shadow-lg shadow-brand-greenDeep/10 py-1"
         >
           {options.length === 0 ? (
-            <div className="px-3.5 py-2.5 text-xs text-gray-500">No options available</div>
+            <div className="px-3.5 py-2.5 text-xs text-brand-muted">No options available</div>
           ) : (
             options.map((opt, idx) => (
               <SelectOption

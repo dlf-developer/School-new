@@ -4,6 +4,8 @@ import { connectToDatabase } from '@/lib/mongodb'
 import GlobalSection from '@/models/GlobalSection'
 import { requireAdminUser } from '@/lib/auth'
 import { globalData as defaultGlobal } from '@/data/siteData'
+import { logAdminAction } from '@/lib/audit-log'
+import { isSafeUrl } from '@/lib/url-validation'
 
 export async function GET(request, { params }) {
   try {
@@ -39,6 +41,20 @@ export async function PUT(request, { params }) {
     if (errorResponse) return errorResponse
 
     const body = await request.json()
+    const payloadData = body.data !== undefined ? body.data : body
+
+    if (key === 'siteSettings' && payloadData && typeof payloadData === 'object') {
+      const urlFields = ['announcementLink', 'facebook', 'instagram', 'youtube', 'linkedin', 'twitter']
+      for (const f of urlFields) {
+        const val = String(payloadData[f] || '').trim()
+        if (val && !isSafeUrl(val)) {
+          return NextResponse.json(
+            { error: `Invalid URL protocol in siteSettings.${f}.` },
+            { status: 400 }
+          )
+        }
+      }
+    }
 
     await connectToDatabase()
 
@@ -46,7 +62,7 @@ export async function PUT(request, { params }) {
       { key },
       {
         key,
-        data: body.data !== undefined ? body.data : body,
+        data: payloadData,
         updatedBy: user.email || 'admin',
       },
       { upsert: true, new: true }
@@ -59,6 +75,15 @@ export async function PUT(request, { params }) {
     } catch (revalErr) {
       console.warn('Revalidation warning:', revalErr.message)
     }
+
+    await logAdminAction({
+      user,
+      action: 'update',
+      resourceType: 'section',
+      resourceId: key,
+      scope: key === 'imageLibrary' ? 'all' : 'master',
+      summary: `Updated global section '${key}'`,
+    })
 
     return NextResponse.json({
       success: true,

@@ -80,6 +80,8 @@ export async function GET(request) {
         category: r.category,
         notes: r.notes,
         status: r.status,
+        adminNotes: r.adminNotes || '',
+        updatedBy: r.updatedBy || '',
         createdAt: r.createdAt,
       })),
     })

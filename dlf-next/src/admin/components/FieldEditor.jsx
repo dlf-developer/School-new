@@ -7,22 +7,23 @@ export default function FieldEditor({
   onChange,
   type = 'text',
   placeholder = '',
-  options = [], // For type === 'select'
-  rows = 4, // For type === 'textarea'
+  options = [],
+  rows = 4,
   className = '',
-  description = ''
+  description = '',
 }) {
-  const baseInputClass = "w-full bg-[#12121a]/90 text-white border border-gray-800 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand-gold/60 focus:ring-1 focus:ring-brand-gold/40 transition-all placeholder-gray-600"
+  const baseInputClass =
+    'w-full bg-white text-brand-charcoal border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-greenDeep focus:ring-2 focus:ring-brand-greenDeep/15 transition-colors placeholder:text-brand-muted/70'
 
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       {label && (
-        <label className="text-xs font-semibold text-gray-300 tracking-wider uppercase">
+        <label className="text-xs font-semibold text-brand-charcoal">
           {label}
         </label>
       )}
       {description && (
-        <span className="text-xs text-gray-500 mb-1">{description}</span>
+        <span className="text-xs text-brand-muted">{description}</span>
       )}
 
       {type === 'textarea' ? (

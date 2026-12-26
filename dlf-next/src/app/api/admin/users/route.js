@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { connectToDatabase } from '@/lib/mongodb'
 import AdminUser from '@/models/AdminUser'
 import { hashPassword, requireAdminUser } from '@/lib/auth'
+import { logAdminAction } from '@/lib/audit-log'
 
 const VALID_ROLES = ['superadmin', 'editor']
 const VALID_SCOPES = ['all', 'master', 'dlf-sahibabad', 'dlf-greater-noida']
@@ -36,7 +37,7 @@ export async function GET() {
 }
 
 export async function POST(request) {
-  const { errorResponse } = await requireAdminUser({ roles: ['superadmin'] })
+  const { user: currentUser, errorResponse } = await requireAdminUser({ roles: ['superadmin'] })
   if (errorResponse) return errorResponse
 
   try {
@@ -68,6 +69,15 @@ export async function POST(request) {
       role,
       schoolScope,
       isActive: true,
+    })
+
+    await logAdminAction({
+      user: currentUser,
+      action: 'create',
+      resourceType: 'user',
+      resourceId: created._id.toString(),
+      scope: created.schoolScope,
+      summary: `Created ${created.role} account ${created.email} (scope: ${created.schoolScope})`,
     })
 
     return NextResponse.json(
@@ -130,6 +140,15 @@ export async function PATCH(request) {
     }
 
     await target.save()
+
+    await logAdminAction({
+      user: currentUser,
+      action: 'update',
+      resourceType: 'user',
+      resourceId: target._id.toString(),
+      scope: target.schoolScope,
+      summary: `Updated admin account ${target.email} (active: ${target.isActive})`,
+    })
 
     return NextResponse.json({
       success: true,

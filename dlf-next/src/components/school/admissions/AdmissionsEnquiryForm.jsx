@@ -3,9 +3,12 @@ import { ExternalLink, ShieldCheck, ArrowRight } from 'lucide-react'
 
 export default function AdmissionsEnquiryForm({ theme, currentSchool }) {
   const isDLWS = currentSchool?.id === 'dlf-greater-noida'
-  const enquiryUrl = isDLWS
+  const defaultEnquiryUrl = isDLWS
     ? 'https://dlws.edunexttechnologies.com/mvc/std/DynamicEnquiryForm'
     : 'https://dlps.edunexttechnologies.com/mvc/std/DynamicEnquiryForm'
+  const customUrl = String(currentSchool?.admissionsDetails?.registrationUrl || '').trim()
+  const isSafeExternal = /^https?:\/\//i.test(customUrl)
+  const enquiryUrl = isSafeExternal ? customUrl : defaultEnquiryUrl
 
   return (
     <div className="space-y-8">

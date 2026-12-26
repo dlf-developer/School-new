@@ -10,6 +10,15 @@ import {
 
 export default function CurriculumCbsePathway({ theme, currentSchool, curriculumStats = [] }) {
   const [activeTab, setActiveTab] = useState('skill-overview')
+  const details = currentSchool?.curriculumDetails || {}
+  const activeKaushalVikas =
+    Array.isArray(details.kaushalVikasCourses) && details.kaushalVikasCourses.length > 0
+      ? details.kaushalVikasCourses
+      : kaushalVikasCourses
+  const activeStreams =
+    Array.isArray(details.cbseStreamsData) && details.cbseStreamsData.length > 0
+      ? details.cbseStreamsData
+      : cbseStreamsData
 
   return (
     <div className="space-y-6">
@@ -210,7 +219,7 @@ export default function CurriculumCbsePathway({ theme, currentSchool, curriculum
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
-              {kaushalVikasCourses.map((c, idx) => (
+              {activeKaushalVikas.map((c, idx) => (
                 <div
                   key={idx}
                   className="bg-gray-50 p-6 rounded-2xl border border-gray-150 space-y-2 hover:border-brand-gold/40 transition-colors"
@@ -249,7 +258,7 @@ export default function CurriculumCbsePathway({ theme, currentSchool, curriculum
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-              {cbseStreamsData.map((st, idx) => (
+              {activeStreams.map((st, idx) => (
                 <div
                   key={idx}
                   className="bg-gray-50 rounded-3xl p-6 sm:p-7 border border-gray-150 shadow-sm space-y-4 flex flex-col justify-between hover:border-brand-gold/50 transition-colors"

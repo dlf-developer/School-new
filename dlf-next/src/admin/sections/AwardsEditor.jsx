@@ -4,48 +4,89 @@ import FieldEditor from '../components/FieldEditor'
 import CardRepeater from '../components/CardRepeater'
 import ImageUrlPicker from '../components/ImageUrlPicker'
 import SaveBar from '../components/SaveBar'
-import { Trophy, CalendarDays } from 'lucide-react'
+import AdminModal from '../components/AdminModal'
+import SectionSummaryCard from '../components/SectionSummaryCard'
+import { Trophy } from 'lucide-react'
+import { useFeedback } from '../context/FeedbackContext'
 
 export default function AwardsEditor() {
-  const { global, saveGlobal, resetGlobal } = useSiteData()
+  const { toast, confirm } = useFeedback()
+  const { global, saveGlobal, resetGlobal, setSectionDirty, lastSavedMap } = useSiteData()
   const [awardsData, setAwardsData] = useState(global.awards)
   const [isDirty, setIsDirty] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
+  const [saveError, setSaveError] = useState('')
+  const [lastSavedAt, setLastSavedAt] = useState(lastSavedMap?.['global:awards'] || null)
+  const [isIntroModalOpen, setIsIntroModalOpen] = useState(false)
+  const [introDraft, setIntroDraft] = useState(null)
 
   useEffect(() => {
-    setAwardsData(global.awards)
-    setIsDirty(false)
-  }, [global.awards])
+    if (!isDirty) {
+      setAwardsData(global.awards)
+    }
+  }, [global.awards, isDirty])
+
+  useEffect(() => {
+    setSectionDirty('awards', isDirty)
+    return () => setSectionDirty('awards', false)
+  }, [isDirty, setSectionDirty])
 
   const handleFieldChange = (field, value) => {
     setAwardsData(prev => ({ ...prev, [field]: value }))
     setIsDirty(true)
+    setSaveError('')
   }
 
   const handleUpdateHallOfFame = (updatedHof) => {
     setAwardsData(prev => ({ ...prev, hallOfFame: updatedHof }))
     setIsDirty(true)
+    setSaveError('')
   }
 
   const handleUpdateTimeline = (updatedTimeline) => {
     setAwardsData(prev => ({ ...prev, timeline: updatedTimeline }))
     setIsDirty(true)
+    setSaveError('')
   }
 
-  const handleSave = () => {
-    setIsSaving(true)
-    setTimeout(() => {
-      saveGlobal('awards', awardsData)
+  const handleSave = async () => {
+    try {
+      setIsSaving(true)
+      setSaveError('')
+      const res = await saveGlobal('awards', awardsData)
+      if (res?.data !== undefined) setAwardsData(res.data)
+      setLastSavedAt(res?.savedAt || new Date())
+      setIsDirty(false)
+      toast.success('Awards & Recognitions saved.')
+    } catch (err) {
+      setSaveError(err.message || 'Failed to save Awards & Recognitions.')
+      toast.error(err.message || 'Failed to save Awards & Recognitions.')
+    } finally {
       setIsSaving(false)
-      setIsDirty(false)
-    }, 400)
+    }
   }
 
-  const handleReset = () => {
-    if (confirm('Reset Awards & Recognitions section defaults?')) {
-      resetGlobal('awards')
-      setAwardsData(global.awards)
+  const handleReset = async () => {
+    const ok = await confirm({
+      title: 'Reset Awards & Recognitions?',
+      message: 'Restore default Awards & Recognitions content and overwrite current saved data?',
+      confirmLabel: 'Reset Defaults',
+      tone: 'danger',
+    })
+    if (!ok) return
+    try {
+      setIsSaving(true)
+      setSaveError('')
+      const res = await resetGlobal('awards')
+      if (res?.data !== undefined) setAwardsData(res.data)
+      setLastSavedAt(res?.savedAt || new Date())
       setIsDirty(false)
+      toast.success('Awards & Recognitions reset to defaults.')
+    } catch (err) {
+      setSaveError(err.message || 'Failed to reset Awards & Recognitions.')
+      toast.error(err.message || 'Failed to reset Awards & Recognitions.')
+    } finally {
+      setIsSaving(false)
     }
   }
 
@@ -57,55 +98,111 @@ export default function AwardsEditor() {
 
   return (
     <div className="space-y-6 pb-28">
-      <div className="flex items-center justify-between pb-4 border-b border-gray-800">
+      <div className="flex items-center justify-between pb-4 border-b border-gray-200">
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-brand-gold" />
+          <h2 className="text-xl font-bold text-brand-charcoal flex items-center gap-2">
+            <Trophy className="h-5 w-5 text-brand-greenDeep" />
             Awards & Legacy Editor
           </h2>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-brand-muted mt-1">
             Manage page introductions, the primary Hall of Fame cards, and the historic awards timeline list.
           </p>
         </div>
       </div>
 
-      {/* Hero Header */}
-      <div className="bg-[#0c0c14]/80 backdrop-blur-md border border-gray-800 rounded-xl p-6 space-y-4">
-        <h3 className="text-xs font-bold text-brand-gold uppercase tracking-wider mb-2">Intro Details</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <FieldEditor
-            label="Hero Title"
-            value={awardsData?.heroTitle}
-            onChange={(val) => handleFieldChange('heroTitle', val)}
-            placeholder="e.g. School Awards & Recognition"
-          />
-          <FieldEditor
-            label="Awards Categories (Comma Separated)"
-            value={categoriesList.join(', ')}
-            onChange={(val) => {
-              const list = val.split(',').map(s => s.trim()).filter(s => s !== '')
-              // Ensure 'All' is always at start
-              if (!list.includes('All')) {
-                list.unshift('All')
-              }
-              handleFieldChange('categories', list)
-            }}
-            placeholder="All, Ranking, Academic, Sustainability..."
-            description="Used for timelines filter tags"
-          />
-        </div>
-        <FieldEditor
-          label="Hero Subtitle / Description"
-          type="textarea"
-          value={awardsData?.heroSubtitle}
-          onChange={(val) => handleFieldChange('heroSubtitle', val)}
-          placeholder="Brief intro details..."
-          rows={2}
-        />
-      </div>
+      {/* Hero Header Summary Card */}
+      <SectionSummaryCard
+        title="Intro Details & Categories"
+        subtitle="Heading, description, and filter categories for the Awards timeline."
+        icon={Trophy}
+        actionLabel="Edit Intro"
+        onEdit={() => {
+          setIntroDraft({
+            heroTitle: awardsData?.heroTitle || '',
+            heroSubtitle: awardsData?.heroSubtitle || '',
+            categoriesText: categoriesList.join(', '),
+          })
+          setIsIntroModalOpen(true)
+        }}
+        fields={[
+          { label: 'Hero Title', value: awardsData?.heroTitle },
+          { label: 'Categories', value: categoriesList.join(', ') },
+          { label: 'Subtitle', value: awardsData?.heroSubtitle, full: true },
+        ]}
+      />
+
+      <AdminModal
+        isOpen={isIntroModalOpen && introDraft !== null}
+        onClose={() => setIsIntroModalOpen(false)}
+        isDirty={
+          Boolean(introDraft) &&
+          (introDraft.heroTitle !== (awardsData?.heroTitle || '') ||
+            introDraft.heroSubtitle !== (awardsData?.heroSubtitle || '') ||
+            introDraft.categoriesText !== categoriesList.join(', '))
+        }
+        title="Edit Awards Intro Details"
+        size="lg"
+        footer={
+          <>
+            <button
+              type="button"
+              onClick={() => setIsIntroModalOpen(false)}
+              className="px-4 py-2 rounded-xl border border-gray-200 bg-white hover:bg-brand-bg text-xs font-semibold text-brand-charcoal cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const list = String(introDraft.categoriesText || '')
+                  .split(',')
+                  .map((s) => s.trim())
+                  .filter(Boolean)
+                if (!list.includes('All')) list.unshift('All')
+                setAwardsData((prev) => ({
+                  ...prev,
+                  heroTitle: introDraft.heroTitle,
+                  heroSubtitle: introDraft.heroSubtitle,
+                  categories: list,
+                }))
+                setIsDirty(true)
+                setSaveError('')
+                setIsIntroModalOpen(false)
+              }}
+              className="px-5 py-2 rounded-xl bg-brand-greenDeep hover:bg-[#22421e] text-white text-xs font-semibold cursor-pointer"
+            >
+              Apply Changes
+            </button>
+          </>
+        }
+      >
+        {introDraft && (
+          <div className="space-y-4">
+            <FieldEditor
+              label="Hero Title"
+              value={introDraft.heroTitle}
+              onChange={(val) => setIntroDraft((p) => ({ ...p, heroTitle: val }))}
+              placeholder="e.g. School Awards & Recognition"
+            />
+            <FieldEditor
+              label="Awards Categories (Comma Separated)"
+              value={introDraft.categoriesText}
+              onChange={(val) => setIntroDraft((p) => ({ ...p, categoriesText: val }))}
+              placeholder="All, Ranking, Academic, Sustainability..."
+            />
+            <FieldEditor
+              label="Hero Subtitle / Description"
+              type="textarea"
+              value={introDraft.heroSubtitle}
+              onChange={(val) => setIntroDraft((p) => ({ ...p, heroSubtitle: val }))}
+              rows={3}
+            />
+          </div>
+        )}
+      </AdminModal>
 
       {/* Hall of Fame Featured Awards */}
-      <div className="bg-[#0c0c14]/80 backdrop-blur-md border border-gray-800 rounded-xl p-6">
+      <div className="bg-white border border-brand-greenDeep/12 shadow-sm rounded-xl p-6">
         <CardRepeater
           items={awardsData?.hallOfFame || []}
           onUpdate={handleUpdateHallOfFame}
@@ -157,7 +254,7 @@ export default function AwardsEditor() {
       </div>
 
       {/* Historic Timeline List */}
-      <div className="bg-[#0c0c14]/80 backdrop-blur-md border border-gray-800 rounded-xl p-6">
+      <div className="bg-white border border-brand-greenDeep/12 shadow-sm rounded-xl p-6">
         <CardRepeater
           items={awardsData?.timeline || []}
           onUpdate={handleUpdateTimeline}
@@ -215,6 +312,8 @@ export default function AwardsEditor() {
         onReset={handleReset}
         isDirty={isDirty}
         isSaving={isSaving}
+        error={saveError}
+        lastSavedAt={lastSavedAt}
       />
     </div>
   )

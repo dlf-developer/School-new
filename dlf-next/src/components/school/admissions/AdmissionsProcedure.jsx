@@ -74,7 +74,13 @@ export default function AdmissionsProcedure({ theme, currentSchool }) {
     },
   ]
 
-  const importantDocuments = isDLWS ? dlwsAdmissionDocuments : dlpsAdmissionDocuments
+  const dbDocs = currentSchool?.admissionsDetails?.documents
+  const importantDocuments =
+    Array.isArray(dbDocs) && dbDocs.length > 0
+      ? dbDocs
+      : isDLWS
+      ? dlwsAdmissionDocuments
+      : dlpsAdmissionDocuments
 
   return (
     <div className="space-y-10">

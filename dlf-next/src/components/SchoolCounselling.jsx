@@ -54,10 +54,14 @@ export default function SchoolCounselling() {
         </div>
 
         {/* 9 Pillars and Media Highlights */}
-        <CounsellingPillars theme={theme} onSelectImage={setSelectedImage} />
+        <CounsellingPillars
+          theme={theme}
+          currentSchool={currentSchool}
+          onSelectImage={setSelectedImage}
+        />
 
         {/* Child Protection Policy Accordion */}
-        <CounsellingChildProtection theme={theme} />
+        <CounsellingChildProtection theme={theme} currentSchool={currentSchool} />
 
         {/* Lower Consultation Form & Quote */}
         <CounsellingConsultationForm theme={theme} currentSchool={currentSchool} />

@@ -4,6 +4,16 @@ import { dlpsSponsoredScholarships, dlpsConcessionsList } from '../../../data/sc
 
 export default function AdmissionsScholarships({ theme, currentSchool }) {
   const isDLWS = currentSchool?.id === 'dlf-greater-noida'
+  const dbScholarships = currentSchool?.admissionsDetails?.scholarships
+  const dbConcessions = currentSchool?.admissionsDetails?.concessions
+  const scholarshipsList =
+    Array.isArray(dbScholarships) && dbScholarships.length > 0
+      ? dbScholarships
+      : dlpsSponsoredScholarships
+  const concessionsList =
+    Array.isArray(dbConcessions) && dbConcessions.length > 0
+      ? dbConcessions
+      : dlpsConcessionsList
 
   return (
     <div className="space-y-10">
@@ -121,7 +131,7 @@ export default function AdmissionsScholarships({ theme, currentSchool }) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            {dlpsSponsoredScholarships.map((award, idx) => (
+            {scholarshipsList.map((award, idx) => (
               <div
                 key={idx}
                 className="bg-gray-50 hover:bg-white rounded-2xl border border-gray-150 hover:border-brand-gold/40 p-4 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-3"
@@ -160,7 +170,7 @@ export default function AdmissionsScholarships({ theme, currentSchool }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {dlpsConcessionsList.map((conc, i) => (
+          {concessionsList.map((conc, i) => (
             <div key={i} className="bg-gray-50 rounded-2xl border border-gray-150 p-6 space-y-3">
               <div className="flex items-center justify-between">
                 <span

@@ -29,6 +29,18 @@ const MediaAssetSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    mediaType: {
+      type: String,
+      enum: ['image', 'video', 'pdf'],
+      default: 'image',
+      index: true,
+    },
+    source: {
+      type: String,
+      enum: ['dlf-media', 'production', 'dev'],
+      default: 'production',
+      index: true,
+    },
     sizeBytes: {
       type: Number,
       default: 0,

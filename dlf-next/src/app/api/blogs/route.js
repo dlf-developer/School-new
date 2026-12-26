@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache'
 import { connectToDatabase } from '@/lib/mongodb'
 import { requireAdminUser } from '@/lib/auth'
 import BlogPost from '@/models/BlogPost'
+import { logAdminAction } from '@/lib/audit-log'
 
 function slugify(input) {
   return String(input || '')
@@ -108,6 +109,15 @@ export async function POST(request) {
       // ignore
     }
 
+    await logAdminAction({
+      user,
+      action: 'create',
+      resourceType: 'blog',
+      resourceId: created.blogId,
+      scope: schoolId,
+      summary: `Created blog "${created.title}" (${created.status})`,
+    })
+
     return NextResponse.json(
       {
         success: true,
@@ -124,6 +134,9 @@ export async function POST(request) {
           readTime: created.readTime,
           image: created.image,
           contentHtml: created.contentHtml,
+          metaTitle: created.metaTitle || '',
+          metaDescription: created.metaDescription || '',
+          metaKeywords: created.metaKeywords || '',
           status: created.status,
         },
       },

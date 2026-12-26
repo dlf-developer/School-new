@@ -1,8 +1,18 @@
 import React from 'react'
-import { CheckCircle2, Camera } from 'lucide-react'
-import { counsellingPillars } from '../../../data/schools/dlps/counsellingData'
+import { CheckCircle2, Camera, Heart, Award, ShieldAlert, Compass } from 'lucide-react'
+import { counsellingPillars as defaultPillars } from '../../../data/schools/dlps/counsellingData'
 
-export default function CounsellingPillars({ theme, onSelectImage }) {
+const ICON_BY_NAME = {
+  heart: Heart,
+  award: Award,
+  shield: ShieldAlert,
+  compass: Compass,
+}
+
+export default function CounsellingPillars({ theme, currentSchool, onSelectImage }) {
+  const dbPillars = currentSchool?.counsellingContent?.pillars
+  const counsellingPillars =
+    Array.isArray(dbPillars) && dbPillars.length > 0 ? dbPillars : defaultPillars
   const photoSlots = [
     {
       id: 'slot-1',
@@ -101,7 +111,8 @@ export default function CounsellingPillars({ theme, onSelectImage }) {
       {/* 9 Pillars Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
         {counsellingPillars.map((pillar, idx) => {
-          const PillarIcon = pillar.icon
+          const PillarIcon =
+            pillar.icon || ICON_BY_NAME[pillar.iconName] || Heart
           return (
             <div
               key={idx}

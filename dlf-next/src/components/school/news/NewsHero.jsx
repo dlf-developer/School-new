@@ -1,8 +1,16 @@
 import React from 'react'
-import { Newspaper, Eye, Mail } from 'lucide-react'
-import { newsStats } from '../../../data/schools/dlps/newsData'
+import { Newspaper, Eye, Mail, Award, Trophy } from 'lucide-react'
+import { newsStats as defaultNewsStats } from '../../../data/schools/dlps/newsData'
 
-export default function NewsHero() {
+const STAT_ICONS = {
+  award: Award,
+  trophy: Trophy,
+  newspaper: Newspaper,
+}
+
+export default function NewsHero({ stats }) {
+  const newsStats =
+    Array.isArray(stats) && stats.length > 0 ? stats : defaultNewsStats
   return (
     <div className="space-y-12">
       <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0e271a] via-[#143e29] to-[#0a1e14] text-white p-8 sm:p-14 lg:p-20 shadow-2xl border border-brand-gold/30">
@@ -47,7 +55,7 @@ export default function NewsHero() {
       {/* Stats Banner */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         {newsStats.map((stat, idx) => {
-          const Icon = stat.icon
+          const Icon = stat.icon || STAT_ICONS[stat.iconName] || Award
           return (
             <div
               key={idx}

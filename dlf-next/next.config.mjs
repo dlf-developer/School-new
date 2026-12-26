@@ -14,6 +14,15 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async rewrites() {
+    if (process.env.NODE_ENV === 'production') return [];
+    return [
+      {
+        source: '/media/:path*',
+        destination: 'http://148.135.136.129:3012/media/:path*',
+      },
+    ];
+  },
   webpack: (config) => {
     config.resolve.alias = {
       ...config.resolve.alias,

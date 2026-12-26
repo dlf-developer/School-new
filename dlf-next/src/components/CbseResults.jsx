@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { Trophy, Star, Award } from 'lucide-react'
 import { useSiteData } from '../hooks/useSiteData'
-import { dlpsBoardResultsMap } from '../data/schools/dlps/academicResultsData'
-import { dlwsBoardResultsMap } from '../data/schools/dlws/academicResultsData'
+import { dlpsBoardResults2026 } from '../data/schools/dlps/academicResultsData'
+import { dlwsBoardResults2026 } from '../data/schools/dlws/academicResultsData'
 import AcademicShowcaseCard from './school/academic-results/AcademicShowcaseCard'
 import AcademicPosterModal from './school/academic-results/AcademicPosterModal'
 
@@ -14,18 +14,26 @@ export default function CbseResults() {
   const currentSchool = schools[activeBranch]
   const isDLWS = activeBranch === 'dlf-greater-noida'
 
-  // Tab State: 'class-xii' or 'class-x' (Default to 'class-x' for DLWS, 'class-xii' for DLPS)
-  const [activeTab, setActiveTab] = useState(isDLWS ? 'class-x' : 'class-xii')
+  const fallbackList = isDLWS ? dlwsBoardResults2026 : dlpsBoardResults2026
+  const activeResultsList =
+    Array.isArray(currentSchool?.boardResults) && currentSchool.boardResults.length > 0
+      ? currentSchool.boardResults
+      : fallbackList
+
+  // Tab State: defaults to first result in active list
+  const [activeTab, setActiveTab] = useState(
+    activeResultsList[0]?.id || (isDLWS ? 'class-x' : 'class-xii')
+  )
   const [isPaused, setIsPaused] = useState(false)
   const [progress, setProgress] = useState(0)
   const [selectedPoster, setSelectedPoster] = useState(null)
 
-  const activeDataset = isDLWS ? dlwsBoardResultsMap : dlpsBoardResultsMap
-  const currentResult = activeDataset[activeTab] || (isDLWS ? activeDataset['class-x'] : activeDataset['class-xii'])
+  const currentResult =
+    activeResultsList.find((item) => item.id === activeTab) || activeResultsList[0]
 
   // 5-Second Auto-Rotation Timer for both schools
   useEffect(() => {
-    if (isPaused) return
+    if (isPaused || activeResultsList.length <= 1) return
 
     const intervalTime = 100 // update every 100ms for smooth progress bar
     const totalTime = 5000 // 5 seconds
@@ -34,7 +42,11 @@ export default function CbseResults() {
     const timer = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
-          setActiveTab((current) => (current === 'class-xii' ? 'class-x' : 'class-xii'))
+          setActiveTab((current) => {
+            const idx = activeResultsList.findIndex((item) => item.id === current)
+            const nextIdx = idx === -1 ? 0 : (idx + 1) % activeResultsList.length
+            return activeResultsList[nextIdx]?.id
+          })
           return 0
         }
         return prev + step
@@ -42,7 +54,7 @@ export default function CbseResults() {
     }, intervalTime)
 
     return () => clearInterval(timer)
-  }, [isPaused, activeTab])
+  }, [isPaused, activeTab, activeResultsList])
 
   const handleTabChange = (tabKey) => {
     setActiveTab(tabKey)
@@ -82,53 +94,42 @@ export default function CbseResults() {
           {/* Tab Switcher Buttons (Auto rotates every 5s) */}
           <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
             <div
-              className="inline-flex p-1.5 rounded-2xl bg-gray-100 border border-gray-200/80 shadow-inner"
+              className="inline-flex flex-wrap p-1.5 rounded-2xl bg-gray-100 border border-gray-200/80 shadow-inner gap-1"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              <button
-                type="button"
-                onClick={() => handleTabChange('class-x')}
-                className={`relative px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center gap-2 ${
-                  activeTab === 'class-x'
-                    ? isDLWS
-                      ? 'bg-brand-purpleDeep text-white shadow-md'
-                      : 'bg-brand-greenDeep text-white shadow-md'
-                    : 'text-brand-charcoal hover:bg-white/80'
-                }`}
-              >
-                <Star
-                  className={`w-3.5 h-3.5 ${
-                    activeTab === 'class-x' ? 'text-brand-gold fill-brand-gold' : 'text-gray-400'
-                  }`}
-                />
-                Class X Boards
-                {activeTab === 'class-x' && (
-                  <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse" />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleTabChange('class-xii')}
-                className={`relative px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center gap-2 ${
-                  activeTab === 'class-xii'
-                    ? isDLWS
-                      ? 'bg-brand-purpleDeep text-white shadow-md'
-                      : 'bg-brand-greenDeep text-white shadow-md'
-                    : 'text-brand-charcoal hover:bg-white/80'
-                }`}
-              >
-                <Award
-                  className={`w-3.5 h-3.5 ${
-                    activeTab === 'class-xii' ? 'text-brand-gold' : 'text-gray-400'
-                  }`}
-                />
-                Class XII Boards
-                {activeTab === 'class-xii' && (
-                  <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse" />
-                )}
-              </button>
+              {activeResultsList.map((item, idx) => {
+                const isSelected = (currentResult?.id || activeResultsList[0]?.id) === item.id
+                const TabIcon = idx === 0 ? Star : Award
+                return (
+                  <button
+                    key={item.id || idx}
+                    type="button"
+                    onClick={() => handleTabChange(item.id)}
+                    className={`relative px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center gap-2 ${
+                      isSelected
+                        ? isDLWS
+                          ? 'bg-brand-purpleDeep text-white shadow-md'
+                          : 'bg-brand-greenDeep text-white shadow-md'
+                        : 'text-brand-charcoal hover:bg-white/80'
+                    }`}
+                  >
+                    <TabIcon
+                      className={`w-3.5 h-3.5 ${
+                        isSelected
+                          ? idx === 0
+                            ? 'text-brand-gold fill-brand-gold'
+                            : 'text-brand-gold'
+                          : 'text-gray-400'
+                      }`}
+                    />
+                    {item.grade ? `${item.grade} Boards` : item.shortLabel || item.label}
+                    {isSelected && (
+                      <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse" />
+                    )}
+                  </button>
+                )
+              })}
             </div>
 
             {/* Subtle 5-Second Timer Bar */}

@@ -4,6 +4,8 @@ import { connectToDatabase } from '@/lib/mongodb'
 import School from '@/models/School'
 import { requireAdminUser } from '@/lib/auth'
 import { schoolsData as defaultSchools } from '@/data/schoolsData'
+import { logAdminAction } from '@/lib/audit-log'
+import { isSafeUrl } from '@/lib/url-validation'
 
 export async function GET(request, { params }) {
   try {
@@ -37,6 +39,29 @@ export async function PUT(request, { params }) {
     if (errorResponse) return errorResponse
 
     const body = await request.json()
+    const payloadData = body.data !== undefined ? body.data : body
+
+    // Validate unsafe URLs in contactInfo and admissionsDetails before saving
+    const regUrl = String(payloadData?.admissionsDetails?.registrationUrl || '').trim()
+    if (regUrl && !isSafeUrl(regUrl, { allowRelative: false })) {
+      return NextResponse.json(
+        { error: 'Invalid admissions registration URL. Use http:// or https://.' },
+        { status: 400 }
+      )
+    }
+    const contact = payloadData?.contactInfo
+    if (contact && typeof contact === 'object') {
+      const urlFields = ['mapUrl', 'registrationUrl', 'facebook', 'instagram', 'youtube', 'linkedin', 'twitter']
+      for (const f of urlFields) {
+        const val = String(contact[f] || '').trim()
+        if (val && !isSafeUrl(val)) {
+          return NextResponse.json(
+            { error: `Invalid URL protocol in contactInfo.${f}.` },
+            { status: 400 }
+          )
+        }
+      }
+    }
 
     await connectToDatabase()
 
@@ -44,8 +69,8 @@ export async function PUT(request, { params }) {
       { schoolId },
       {
         schoolId,
-        name: body.data?.name || body.name || schoolId,
-        data: body.data !== undefined ? body.data : body,
+        name: payloadData?.name || body.name || schoolId,
+        data: payloadData,
         updatedBy: user.email || 'admin',
       },
       { upsert: true, new: true }
@@ -57,6 +82,15 @@ export async function PUT(request, { params }) {
     } catch (revalErr) {
       console.warn('Revalidation warning:', revalErr.message)
     }
+
+    await logAdminAction({
+      user,
+      action: 'update',
+      resourceType: 'school',
+      resourceId: schoolId,
+      scope: schoolId,
+      summary: `Updated branch data for ${updated.name || schoolId}`,
+    })
 
     return NextResponse.json({
       success: true,

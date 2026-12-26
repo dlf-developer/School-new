@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache'
 import { connectToDatabase } from '@/lib/mongodb'
 import { requireAdminUser } from '@/lib/auth'
 import Achievement from '@/models/Achievement'
+import { logAdminAction } from '@/lib/audit-log'
 
 export async function GET(request) {
   try {
@@ -78,6 +79,15 @@ export async function POST(request) {
     } catch {
       // ignore
     }
+
+    await logAdminAction({
+      user,
+      action: 'create',
+      resourceType: 'achievement',
+      resourceId: created.achievementId,
+      scope: schoolId,
+      summary: `Created achievement (${created.category}): "${created.caption.slice(0, 80)}"`,
+    })
 
     return NextResponse.json(
       {
